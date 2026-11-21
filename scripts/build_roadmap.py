@@ -3,7 +3,7 @@
     python3 scripts/build_roadmap.py  -> public/career/cpp-roadmap/index.html, pdf/print.html
     then render the PDF with Chrome (see render_pdf.sh)
 
-Content source: ../roadmap-research/COMBINED-Cpp-Roadmap-2027.md (edit the data here when it changes).
+Content source: ../research/roadmap-research/COMBINED-Cpp-Roadmap-2027.md (edit the data here when it changes).
 """
 import html, re, sys
 from pathlib import Path
