@@ -99,7 +99,8 @@ def head(title, description, path, extra_css="", og_image=None, og_image_alt=Non
 def header(current):
     items = [("/career", "Career"), ("/blog", "Blog"), ("/projects", "Projects"), ("/consulting", "Consulting"), (YT, "YouTube")]
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{h}"{cur if h == current else ""}>{n}</a>' for h, n in items)
+    # Internal links end in "/" so they don't go through a 308 redirect first.
+    links = "".join(f'<a href="{h + "/" if h.startswith("/") else h}"{cur if h == current else ""}>{n}</a>' for h, n in items)
     return f"""<header class="site-head"><div class="wrap">
   <a class="mark" href="/">{MARK_SVG}morebyt</a>
   <div class="head-right"><nav class="nav" aria-label="Main">{links}</nav>{TOGGLE_BUTTON}</div>
@@ -327,7 +328,7 @@ def home():
   <h2 id="hire-h">Need help with C++?</h2>
   <div>
     <p class="lede">I review C++ code, track down slow or crashing programs, mentor learners and run workshops for teams.</p>
-    <a class="btn btn-ghost" href="/consulting">See how I can help</a>
+    <a class="btn btn-ghost" href="/consulting/">See how I can help</a>
   </div>
 </div></section>
 </main>
