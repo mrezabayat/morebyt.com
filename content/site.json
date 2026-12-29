@@ -257,17 +257,22 @@
       {
         "company": "University of Tehran",
         "role": "PhD, Mechanical Engineering",
-        "dates": "2015 to 2019"
+        "dates": "2015 to 2019",
+        "logo": "ut.svg",
+        "text": "Material models and finite element simulations of pH-sensitive hydrogels, used on a microvalve and on parts that bend and twist when they swell. See the [papers](/research/)."
       },
       {
         "company": "University of Tehran",
         "role": "MSc, Mechanical Engineering",
-        "dates": "2013 to 2015"
+        "dates": "2013 to 2015",
+        "logo": "ut.svg",
+        "text": "Low-velocity impact on composite shells reinforced with carbon nanotubes, published in Polymer Composites and The Aeronautical Journal."
       },
       {
         "company": "Zanjan University",
         "role": "BSc, Mechanical Engineering",
-        "dates": "2010 to 2013"
+        "dates": "2010 to 2013",
+        "logo": "znu.png"
       }
     ]
   },
