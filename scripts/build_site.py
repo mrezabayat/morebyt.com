@@ -201,6 +201,14 @@ def latest_posts(n):
     return sorted(posts, reverse=True)[:n]
 
 
+def software(s):
+    """The box under a job for the software built there."""
+    links = "".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in s["links"])
+    points = "".join(f"<li>{escape(x)}</li>" for x in s["points"])
+    return (f'<div class="soft"><span class="tile"><img src="/assets/logos/{escape(s["logo"])}" alt="" loading="lazy"></span>'
+            f'<div><h4>{escape(s["name"])}</h4><p>{escape(s["text"])}</p><ul>{points}</ul><p class="links">{links}</p></div></div>')
+
+
 def rows(items, text=True):
     """Work or education entries; text=False leaves out the descriptions."""
     return "".join(
@@ -208,7 +216,8 @@ def rows(items, text=True):
         + f'<h3>{escape(j["company"])}</h3>'
         + (f'<span class="dates">{escape(j["dates"])}</span>' if j.get("dates") else "")
         + f'<span class="role">{escape(j["role"])}</span>'
-        + (f'<p>{md_links(j["text"])}</p>' if text and j.get("text") else "") + "</div>"
+        + (f'<p>{md_links(j["text"])}</p>' if text and j.get("text") else "")
+        + (software(j["software"]) if text and j.get("software") else "") + "</div>"
         for j in items)
 
 
@@ -248,7 +257,7 @@ def home():
 <section class="section om" id="omsys"><div class="wrap row">
   <h2>{escape(DATA["omsys"]["title"])}</h2>
   <div><p>{escape(DATA["omsys"]["text"])}</p><dl>{facts}</dl>
-  <p><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a></p></div>
+  <p class="actions"><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a><a href="{escape(DATA["omsys"]["site"])}">Read the documentation</a></p></div>
 </div></section>
 
 <section class="section" id="work"><div class="wrap row">
@@ -434,19 +443,20 @@ EPISODES = '<ol class="eps">' + "".join(
 def projects():
     items = []
     for pr in DATA["projects"]:
-        icon = PROJECT_ICONS.get(pr.get("icon"), PROJECT_ICONS["chip8"])
+        icon = (f'<div class="picon logo-tile"><img src="/assets/logos/{escape(pr["logo"])}" alt="" loading="lazy"></div>' if pr.get("logo") else
+                f'<div class="picon"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{PROJECT_ICONS.get(pr.get("icon"), PROJECT_ICONS["chip8"])}</svg></div>')
         links = "".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in pr.get("links", []))
         items.append(
-            f'<li><div class="picon"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{icon}</svg></div>'
+            f'<li>{icon}'
             f'<div><h2>{nb(pr["name"])}</h2><p class="st">{escape(pr["status"])}</p><p>{escape(pr["text"])}</p>'
             + (EPISODES if pr.get("show_episodes") else "")
             + (f'<p class="links">{links}</p>' if links else "") + "</div></li>")
     return (head(f"Projects | {NAME}",
-                 "Software by Mohammad Reza Bayat: OMSYS for engineering simulation, MediaXray for video streams, a CHIP-8 emulator in C++ and more.",
+                 "Software by Mohammad Reza Bayat: OMSYS for engineering simulation, the hiperlife finite element library, MediaXray for video streams, a CHIP-8 emulator in C++ and more.",
                  "/projects/") + PROJECTS_CSS + header("/projects") + f"""
 <main id="main"><div class="wrap"><div class="page">
   <h1>Projects</h1>
-  <p class="lede">Things I've built or am building in the open. The code is on GitHub, so you can read it and run it.</p>
+  <p class="lede">Things I've built or am building in the open. The code is public, so you can read it and run it.</p>
   <ul class="plist">{"".join(items)}</ul>
 </div></div></main>
 """ + footer())

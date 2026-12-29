@@ -149,6 +149,14 @@ main:has(> .section:last-child) + .site-foot{margin-top:0}
 .job.has-logo .role,.job.has-logo p{grid-column:2/-1}
 @media (max-width:640px){.job.has-logo{grid-template-columns:64px minmax(0,1fr);column-gap:14px}.job .tile{width:64px;height:48px;grid-row:1/span 3}.job .tile img{max-width:50px;max-height:36px}
   .job.has-logo .dates{grid-column:2}.job.has-logo p{grid-column:1/-1}}
+/* software built in a job */
+.job .soft{grid-column:2/-1;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin-top:16px;padding:18px 20px;background:var(--panel);border-radius:4px;max-width:66ch}
+.soft .tile{width:64px;height:64px}.soft .tile img{max-width:48px;max-height:48px}
+.soft h4{margin:0;font-size:18px}
+.soft ul{margin:8px 0 12px;padding-left:20px}.soft li{margin-bottom:6px}
+.soft .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.picon.logo-tile{display:grid;place-items:center;background:#fff}.logo-tile img{width:62%;height:auto}
+@media (max-width:640px){.job .soft{grid-column:1/-1;grid-template-columns:1fr;padding:16px}.job .soft .tile{grid-row:auto}}
 /* a small sketch beside each paper */
 .items .paper{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:center;max-width:none;padding-bottom:24px}
 .sketch{width:100%;height:auto;color:var(--line);background:var(--panel);border:1px solid var(--rule);border-radius:4px}

@@ -2,7 +2,7 @@
   "_help": "Edit this file to change what the home page, /projects and /career show, then run the build. Empty 'dates' and empty link 'url' values are left out of the page. scripts/update_home_videos.py can refresh 'episodes' from the YouTube playlist.",
   "profile": {
     "description": "Computational engineer with a PhD in mechanical engineering: simulation, high-performance C++ and OMSYS, an open-source simulation tool for AI agents.",
-    "headline": "I write software that finds where things break.",
+    "headline": "I used to run simulations. Now I build the software that runs them.",
     "intro": "I'm a computational engineer with a PhD in mechanical engineering. I've worked on power-plant generators, parallel finite element code and low-latency video. Now I'm a senior software engineer, and I'm building OMSYS, an open-source simulation tool for AI agents.",
     "figure_caption": "A steel membrane pulled at its outer edge, solved with OMSYS. Stress piles up at the tip of the hole, as it does around openings in pressure vessels and aircraft windows. This is LE1, a standard test for finite element codes.",
     "links": [
@@ -44,7 +44,7 @@
         {
           "title": "From using solvers to writing them",
           "text": [
-            "In 2020 I moved to Barcelona for a postdoc at Universitat Politècnica de Catalunya, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and we needed our own parallel C++ library to simulate them. I spent my days turning complicated numerical methods into code.",
+            "In 2020 I moved to Barcelona for a postdoc at Universitat Politècnica de Catalunya, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and we simulated them with [hiperlife](https://gitlab.com/hiperlife-org/hiperlife), the group's own parallel C++ library. I became one of its main contributors, and spent my days turning complicated numerical methods into code.",
             "Getting the right answer was only half of it. I wanted to write that code properly, so that other people could read it, test it and build on it. When I understood that this was a field of its own, software engineering, I moved into it: first at Siemens, then on low-latency video at V-Nova, and now at Cisco ThousandEyes. The [work page](/work/) has the details."
           ]
         },
@@ -83,7 +83,8 @@
         "Next",
         "Fluid flow with OpenFOAM, then coupled multiphysics through preCICE"
       ]
-    ]
+    ],
+    "site": "https://omsys-project.github.io/omsys/"
   },
   "work": [
     {
@@ -111,8 +112,33 @@
       "company": "Universitat Politècnica de Catalunya",
       "role": "Postdoctoral researcher and software developer, Barcelona",
       "dates": "July 2020 to January 2022",
-      "text": "High-performance computing for coupled physics, in a project funded by the European Research Council. Built parallel C++ for trimmed isogeometric analysis and multiphysics models of flexoelectric materials, and co-authored [hiperlife](https://doi.org/10.5821/data-2117-347460-42), an MPI finite element library.",
-      "logo": "upc.svg"
+      "text": "High-performance computing for coupled physics, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and I wrote parallel C++ to simulate them.",
+      "logo": "upc.svg",
+      "software": {
+        "name": "hiperlife",
+        "logo": "hiperlife.svg",
+        "text": "An open-source finite element library in C++ and MPI, used to simulate cells, tissues and other multiphysics problems. I'm listed as one of its main contributors. My part:",
+        "points": [
+          "An immersed method in 2D and 3D, which simulates a complicated shape on a simple regular mesh by letting the shape cut through it",
+          "Accurate integration over the elements the shape cuts, including shapes defined by NURBS",
+          "A stabilisation method that keeps the solution reliable when a cut leaves only a sliver of an element, running in parallel",
+          "Material models for flexoelectricity, coupling deformation and electric fields"
+        ],
+        "links": [
+          {
+            "label": "Source code",
+            "url": "https://gitlab.com/hiperlife-org/hiperlife"
+          },
+          {
+            "label": "Contributors",
+            "url": "https://gitlab.com/hiperlife-org/hiperlife/-/blob/main/AUTHORS"
+          },
+          {
+            "label": "Citation",
+            "url": "https://doi.org/10.5821/data-2117-347460-42"
+          }
+        ]
+      }
     },
     {
       "company": "MAPNA Generator",
@@ -267,8 +293,28 @@
       "text": "Engineering simulation that an AI agent can run. You or the agent write one problem file; OMSYS checks it, picks an engine, runs it and tests the result. Heat conduction and linear elasticity work today on FEniCSx and MFEM.",
       "links": [
         {
+          "label": "Documentation",
+          "url": "https://omsys-project.github.io/omsys/"
+        },
+        {
           "label": "Source code",
           "url": "https://github.com/omsys-project/omsys"
+        }
+      ]
+    },
+    {
+      "name": "hiperlife",
+      "status": "Open source (GPL 3), a team project at UPC Barcelona",
+      "logo": "hiperlife.svg",
+      "text": "A parallel finite element library in C++ and MPI. During my postdoc I built its immersed method for 2D and 3D shapes, the integration and stabilisation that method needs, and models of flexoelectric materials.",
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://gitlab.com/hiperlife-org/hiperlife"
+        },
+        {
+          "label": "Citation",
+          "url": "https://doi.org/10.5821/data-2117-347460-42"
         }
       ]
     },
