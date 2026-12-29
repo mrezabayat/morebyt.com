@@ -281,8 +281,6 @@ PAGE_CSS = """
 .steps li::marker{font-family:var(--sans);color:var(--ink-2)}
 .block{margin:var(--s5) 0 0}
 .page h3{font-size:19px;letter-spacing:-.005em}
-.page .about{align-items:start}
-.page .about h2{margin:28px 0 12px}
 .story p{max-width:var(--measure)}
 .contact div{display:grid;grid-template-columns:140px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule)}
 .contact div:last-child{border-bottom:1px solid var(--rule)}
@@ -338,12 +336,11 @@ def about():
     me = DATA["profile"]
     a = me["about"]
     paras = lambda s: "".join(f"<p>{md_links(x)}</p>" for x in s["text"])
-    first, *rest = a["sections"]
-    story = "".join(f'<section class="block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>' for s in rest)
+    story = "".join(f'<section class="block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>' for s in a["sections"])
     return simple_page("About", "Mohammad Reza Bayat: from hydrogels and power-plant generators to parallel simulation code, software engineering and OMSYS.", "/about", f"""
   <div class="about">
     <img src="/assets/portrait.jpg" width="660" height="825" alt="{NAME}">
-    <div><h1>About</h1><p class="lede">{escape(a["lede"])}</p><h2>{escape(first["title"])}</h2>{paras(first)}</div>
+    <div><h1>About</h1><p class="lede">{escape(a["lede"])}</p></div>
   </div>
   {story}
   <section class="block"><h2>Education</h2><p class="muted">{escape(DATA["education"]["text"])}</p>{rows(DATA["education"]["items"])}</section>
