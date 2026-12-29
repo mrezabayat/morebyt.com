@@ -6,6 +6,7 @@
 The C++ roadmap page (/career/cpp-roadmap/) has its own generator (build_roadmap.py) but uses the same
 head(), header() and footer() from here.
 """
+import hashlib
 import re
 from datetime import date
 from html import escape
@@ -35,6 +36,11 @@ def nb(text):
 # the logo: a rotor with one hot blade (drawn by brand/logo/make.py, outside this repo)
 ROTOR = '''<path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>'''
 LOGO = f'<svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">{ROTOR}</svg>'
+
+
+def asset(name):
+    """URL of a file in public/assets that changes with its content, so browsers never keep an old copy."""
+    return f"/assets/{name}?v={hashlib.sha256((ROOT / 'public' / 'assets' / name).read_bytes()).hexdigest()[:8]}"
 
 
 def md_links(text):
@@ -74,7 +80,7 @@ TOGGLE_BUTTON = ('<button class="theme-toggle" type="button" aria-label="Switch 
 
 def head(title, description, path, extra_css="", og_image=None, og_image_alt=None, og_type="website"):
     url = "https://morebyt.com" + path
-    css = '<link rel="stylesheet" href="/assets/site.css">' + (
+    css = f'<link rel="stylesheet" href="{asset("site.css")}">' + (
         f'\n<link rel="stylesheet" href="{extra_css}">' if extra_css else "")
     if not og_image:
         og_image, og_image_alt = "/assets/og-home.png", f"{NAME}, computational engineer"

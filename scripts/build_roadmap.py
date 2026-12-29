@@ -250,7 +250,7 @@ def web():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{site.FONTS}">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{site.asset("site.css")}">
 <style>
 {CSS_TOKENS}
 html{{scroll-behavior:smooth}}
