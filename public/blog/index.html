@@ -15,13 +15,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <meta property="og:url" content="https://morebyt.com/blog/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://morebyt.com/blog/">
-<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=3db3c765">
+<link rel="stylesheet" href="/assets/site.css?v=ca0a61d7">
 <meta property="og:image" content="https://morebyt.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,12 +33,15 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <a class="skip-link" href="#main">Skip to content</a>
 <style>
 .posts{list-style:none;margin:0;padding:0;display:contents}
-.posts li{display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
+.posts li{position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
 .posts li > div{padding:0 10px;display:flex;flex-direction:column;flex:1}
 .thumb{display:block;background:var(--panel);border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:var(--line)}
 .thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .posts h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
 .posts h2 a{color:var(--ink);text-decoration:none}
+.posts h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.posts .thumb svg{transition:transform .25s ease}
+.posts li:hover .thumb svg{transform:scale(1.04)}
 .posts h2 a:hover{text-decoration:underline;text-underline-offset:4px}
 .posts p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
 .posts .meta{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;margin:auto 0 0}

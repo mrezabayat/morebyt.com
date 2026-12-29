@@ -226,7 +226,7 @@ LAYOUT_CSS = """
 <style>
 @media (max-width:1099px){.post{margin:0 auto}}
 .post-grid{display:block}
-.post{grid-column:1;max-width:876px;min-width:0}
+.post{--panel:var(--read-in);background:var(--read);grid-column:1;max-width:876px;min-width:0}
 .cover{overflow:hidden;margin:0 0 var(--s4);background:var(--panel);border-radius:18px;aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
@@ -254,12 +254,15 @@ LAYOUT_CSS = """
 LIST_CSS = """
 <style>
 .posts{list-style:none;margin:0;padding:0;display:contents}
-.posts li{display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
+.posts li{position:relative;display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
 .posts li > div{padding:0 10px;display:flex;flex-direction:column;flex:1}
 .thumb{display:block;background:var(--panel);border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:var(--line)}
 .thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .posts h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
 .posts h2 a{color:var(--ink);text-decoration:none}
+.posts h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.posts .thumb svg{transition:transform .25s ease}
+.posts li:hover .thumb svg{transform:scale(1.04)}
 .posts h2 a:hover{text-decoration:underline;text-underline-offset:4px}
 .posts p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
 .posts .meta{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;margin:auto 0 0}

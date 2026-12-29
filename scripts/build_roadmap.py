@@ -244,7 +244,7 @@ def web():
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://morebyt.com/career/cpp-roadmap/">
 <link rel="canonical" href="https://morebyt.com/career/cpp-roadmap/">
-<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

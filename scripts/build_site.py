@@ -22,6 +22,7 @@ KIT_ACTION = "https://app.kit.com/forms/10219372/subscriptions"
 FONTS = ("https://fonts.googleapis.com/css2?family=Onest:wght@400..800"
          "&family=IBM+Plex+Mono:wght@400;500;600&display=swap")
 import json as _json
+from itertools import cycle
 DATA = _json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
 NOW = DATA["now_building"]
 PLAYLIST_URL = f"https://www.youtube.com/playlist?list={NOW['playlist_id']}"
@@ -41,6 +42,10 @@ LOGO = f'<svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidde
 def asset(name):
     """URL of a file in public/assets that changes with its content, so browsers never keep an old copy."""
     return f"/assets/{name}?v={hashlib.sha256((ROOT / 'public' / 'assets' / name).read_bytes()).hexdigest()[:8]}"
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def md_links(text):
@@ -115,7 +120,7 @@ def head(title, description, path, extra_css="", og_image=None, og_image_alt=Non
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="{og_type}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,9 +144,12 @@ def header(current):
 </div></header>"""
 
 
-def footer():
+def footer(contact=True):
+    """contact=False leaves out the email block, on the page that already is the contact page."""
+    first = (f'<div><h2>Contact</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>' if contact else
+             f'<div class="plain">{NAME}<br>Computational engineer</div>')
     return f"""<footer class="site-foot"><div class="wrap"><div class="foot">
-  <div><h2>Contact</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>
+  {first}
   <nav aria-label="Profiles">{profile_links()}</nav>
   <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
 </div></div></footer>
@@ -172,9 +180,10 @@ HOME_CSS = """
 .actions{gap:12px 24px}
 figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}
 .mesh{display:block;width:100%;height:auto;font-family:var(--sans)}
-.tri{stroke:var(--sheet)}
+.tri{stroke:#fff}
+:root[data-theme-now="dark"] .tri{stroke:var(--tile)}
 .mesh .ln{stroke:var(--ink)}
-.mesh .soft{stroke:var(--rule-2)}
+.mesh .soft{stroke:var(--ink-2)}
 .mesh .fill{fill:var(--ink)}
 .mesh .note{fill:var(--ink-2)}
 .mesh .curve{stroke-dasharray:1;animation:draw 1.4s ease-out}
@@ -237,6 +246,9 @@ def home():
     papers = "".join(paper(by_doi[doi]) for doi in DATA["research"]["home"])
     posts = "".join(f'<li><a href="/blog/{slug}/">{escape(title)}</a><span>{d.day} {d:%B %Y}</span></li>'
                     for d, slug, title in latest_posts(4))
+    # OMSYS has its own tile, and the last one isn't out yet
+    built = "".join(f'<li><a href="/projects/#{slug(p["name"])}">{nb(p["name"])}</a><span>{escape(p["status"])}</span></li>'
+                    for p in DATA["projects"] if p.get("links") and p["name"] != "OMSYS")
     facts = "".join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k, v in DATA["omsys"]["facts"])
     ld = _json.dumps({"@context": "https://schema.org", "@type": "Person", "name": NAME, "url": "https://morebyt.com/",
                       "image": "https://morebyt.com/assets/portrait.jpg",
@@ -251,7 +263,7 @@ def home():
   <div><p class="lede">{escape(me["intro"])}</p>
   <div class="actions"><a class="btn btn-primary" href="/contact/">Get in touch</a>{profile_links(skip=("YouTube",))}</div></div>
 </section>
-<figure class="t t5">{mesh}
+<figure class="t t5 pink">{mesh}
   <figcaption>{md_links(me["figure_caption"])}</figcaption></figure>
 
 <section class="t t5 yellow om" id="omsys">
@@ -260,7 +272,7 @@ def home():
   <p class="actions"><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a><a href="{escape(DATA["omsys"]["site"])}">Read the documentation</a></p>
 </section>
 
-<section class="t t7 col" id="work">
+<section class="t t7 lilac col" id="work">
   <h2>Work</h2>
   <div>{jobs}</div><p><a href="/work/">What I did in each job</a></p>
 </section>
@@ -275,9 +287,14 @@ def home():
   <ul class="items">{posts}</ul><p><a href="/blog/">All posts</a></p>
 </section>
 
-<section class="t pink about" id="about">
+<section class="t t7 pink about" id="about">
   <img src="/assets/portrait.jpg" width="660" height="825" loading="lazy" alt="{NAME}">
   <div><h2>About</h2><p>{md_links(me["about"]["short"])}</p><p><a href="/about/">More about me</a></p></div>
+</section>
+
+<section class="t t5 peach col" id="projects">
+  <h2>Projects</h2>
+  <ul class="items">{built}</ul><p><a href="/projects/">All projects</a></p>
 </section>
 </div></main>
 """ + footer())
@@ -329,12 +346,12 @@ def simple_page(title, description, path, body, css=""):
 <main id="main"><div class="wrap tiles">
 {body}
 </div></main>
-""" + footer())
+""" + footer(contact=path != "/contact"))
 
 
 def work():
     return simple_page("Work", "Where Mohammad Reza Bayat has worked: Cisco ThousandEyes, V-Nova, Siemens, UPC Barcelona and MAPNA Generator.", "/work", f"""
-  {lead("Work", escape(DATA["profile"]["work_intro"]), "yellow")}
+  {lead("Work", escape(DATA["profile"]["work_intro"]), "lilac")}
   <div class="t">{rows(DATA["work"])}</div>""")
 
 
@@ -352,14 +369,17 @@ def about():
     me = DATA["profile"]
     a = me["about"]
     paras = lambda s: "".join(f"<p>{md_links(x)}</p>" for x in s["text"])
-    story = "".join(f'<section class="t t6 block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>' for s in a["sections"])
+    # wide tiles for the longer texts; colours follow the topic where there is one
+    looks = ("t7 blue", "t5 peach", "t7 lilac", "t5 yellow", "t7 green")
+    story = "".join(f'<section class="t {look} block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>'
+                    for s, look in zip(a["sections"], looks, strict=True))
     return simple_page("About", "Mohammad Reza Bayat: from hydrogels and power-plant generators to parallel simulation code, software engineering and OMSYS.", "/about", f"""
   <div class="t lead pink about">
     <img src="/assets/portrait.jpg" width="660" height="825" alt="{NAME}">
     <div><h1>About</h1><p class="lede">{escape(a["lede"])}</p></div>
   </div>
   {story}
-  <section class="t t6 block"><h2>Languages</h2><p>{escape(me["languages"])}</p></section>
+  <section class="t t5 pink block"><h2>Languages</h2><p>{escape(me["languages"])}</p></section>
   <section class="t block"><h2>Education</h2><p class="muted">{escape(DATA["education"]["text"])}</p>{rows(DATA["education"]["items"])}</section>""")
 
 
@@ -376,7 +396,8 @@ def contact():
 
 
 def consulting():
-    svc = "".join(f'<li class="t t6"><h2>{escape(n)}</h2><p>{escape(d)}</p><p class="fit">{escape(f)}</p></li>' for n, d, f in SERVICES)
+    svc = "".join(f'<li class="t t6 {tone}"><h2>{escape(n)}</h2><p>{escape(d)}</p><p class="fit">{escape(f)}</p></li>'
+                  for (n, d, f), tone in zip(SERVICES, ("lilac", "yellow", "peach", "blue"), strict=True))
     subject = "C%2B%2B%20help"
     return (head(f"C++ consulting and mentoring | {NAME}",
                  "C++ code review, performance and debugging, one-to-one mentoring and team workshops from Mohammad Reza Bayat, a senior software engineer.",
@@ -439,12 +460,13 @@ EPISODES = '<ol class="eps">' + "".join(
 
 def projects():
     items = []
-    for pr in DATA["projects"]:
+    tones = cycle(("yellow", "lilac", "blue", "peach", "pink", "green"))
+    for pr, tone in zip(DATA["projects"], tones):
         icon = (f'<div class="picon logo-tile"><img src="/assets/logos/{escape(pr["logo"])}" alt="" loading="lazy"></div>' if pr.get("logo") else
                 f'<div class="picon"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{PROJECT_ICONS.get(pr.get("icon"), PROJECT_ICONS["chip8"])}</svg></div>')
         links = "".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in pr.get("links", []))
         items.append(
-            f'<li class="t t6">{icon}'
+            f'<li class="t t6 {tone}" id="{slug(pr["name"])}">{icon}'
             f'<div><h2>{nb(pr["name"])}</h2><p class="st">{escape(pr["status"])}</p><p>{escape(pr["text"])}</p>'
             + (EPISODES if pr.get("show_episodes") else "")
             + (f'<p class="links">{links}</p>' if links else "") + "</div></li>")
@@ -452,7 +474,7 @@ def projects():
                  "Software by Mohammad Reza Bayat: OMSYS for engineering simulation, the hiperlife finite element library, MediaXray for video streams, a CHIP-8 emulator in C++ and more.",
                  "/projects/") + PROJECTS_CSS + header("/projects") + f"""
 <main id="main"><div class="wrap tiles">
-  {lead("Projects", "Things I've built or am building in the open. The code is public, so you can read it and run it.", "yellow")}
+  {lead("Projects", "Things I've built or am building in the open. The code is public, so you can read it and run it.", "indigo")}
   <ul class="plist">{"".join(items)}</ul>
 </div></main>
 """ + footer())
@@ -472,8 +494,8 @@ CAREER_CSS = """
 
 def career():
     items = "".join(
-        f'<li class="t t6"><h2><a href="{escape(c["url"])}">{nb(c["name"])}</a></h2><p class="st">{escape(c["status"])}</p><p>{escape(c["text"])}</p></li>'
-        for c in DATA.get("career", []))
+        f'<li class="t t6 {tone}"><h2><a href="{escape(c["url"])}">{nb(c["name"])}</a></h2><p class="st">{escape(c["status"])}</p><p>{escape(c["text"])}</p></li>'
+        for c, tone in zip(DATA.get("career", []), cycle(("yellow", "lilac"))))
     return (head(f"Career guides | {NAME}",
                  "Plans and roadmaps for growing as a software engineer: the free C++ Roadmap 2027 and project lists for experienced engineers.",
                  "/career/") + CAREER_CSS + header("/career") + f"""

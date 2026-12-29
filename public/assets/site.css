@@ -1,9 +1,11 @@
 /* morebyt.com: shared styles, light and dark. */
 
 :root{
-  --paper:#EEF0F5;      /* page */
-  --sheet:#FFFFFF;      /* plain tiles */
-  --panel:#F1F3FA;      /* boxes inside a plain tile */
+  --paper:#F7F8FC;      /* page */
+  --sheet:#E3E7F3;      /* plain tiles */
+  --read:#FFFFFF;       /* long text and menus */
+  --read-in:#EEF1F9;    /* boxes inside long text */
+  --panel:#FFFFFF;      /* boxes inside a tile */
   --ink:#161B3D;        /* main text */
   --ink-2:#4A5176;      /* secondary text */
   --rule:#DDE1EE;       /* hairlines */
@@ -21,9 +23,11 @@
   --blue:#CFE0FF; --blue-h:#161B3D;
   --green:#BFEBD6; --green-h:#161B3D;
   --pink:#FFC9BF; --pink-h:#161B3D;
+  --lilac:#DACFFF; --lilac-h:#161B3D;
+  --peach:#FFD3A1; --peach-h:#161B3D;
   --foot:#161B3D;
   --btn:#161B3D; --on-btn:#FFFFFF;
-  --logo-bg:#F3F5FA; --logo-mix:multiply;
+  --logo-bg:#FFFFFF; --logo-mix:normal;
   /* code highlighting */
   --hl-kw:#7a2e8a; --hl-str:#1f6a3a; --hl-com:#5f6884; --hl-num:#a3501a; --hl-fn:#2C45C4;
 
@@ -40,21 +44,21 @@
    or when the visitor chose dark with the header button (data-theme="dark"). */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0C0F22; --sheet:#171B36; --panel:#20264A; --ink:#ECEEFB; --ink-2:#B0B7D8;
+    --paper:#0C0F22; --sheet:#171B36; --read:#171B36; --read-in:#20264A; --panel:#20264A; --ink:#ECEEFB; --ink-2:#B0B7D8;
   --rule:#2B3159; --rule-2:#6871A3; --line:#A9BCFF; --hot:#FF8274; --amber:#FF8274; --on-amber:#0C0F22;
   --good:#74D8A8; --focus:#FFD95A; --warn:#FF9A8C;
   --indigo:#343AA8; --yellow:#4A3509; --yellow-h:#FFD95A; --blue:#1C2E5E; --blue-h:#CFE0FF;
-  --green:#123C33; --green-h:#BFEBD6; --pink:#4A2630; --pink-h:#FFC9BF; --foot:#20264A;
+  --green:#123C33; --green-h:#BFEBD6; --pink:#4A2630; --pink-h:#FFC9BF; --lilac:#33285F; --lilac-h:#DACFFF; --peach:#573019; --peach-h:#FFD3A1; --foot:#20264A;
   --btn:#ECEEFB; --on-btn:#161B3D; --logo-bg:#FFFFFF; --logo-mix:normal;
   --hl-kw:#d6a3f0; --hl-str:#8fd9a8; --hl-com:#9AA2C4; --hl-num:#f0b07a; --hl-fn:#A9BCFF;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0C0F22; --sheet:#171B36; --panel:#20264A; --ink:#ECEEFB; --ink-2:#B0B7D8;
+  --paper:#0C0F22; --sheet:#171B36; --read:#171B36; --read-in:#20264A; --panel:#20264A; --ink:#ECEEFB; --ink-2:#B0B7D8;
   --rule:#2B3159; --rule-2:#6871A3; --line:#A9BCFF; --hot:#FF8274; --amber:#FF8274; --on-amber:#0C0F22;
   --good:#74D8A8; --focus:#FFD95A; --warn:#FF9A8C;
   --indigo:#343AA8; --yellow:#4A3509; --yellow-h:#FFD95A; --blue:#1C2E5E; --blue-h:#CFE0FF;
-  --green:#123C33; --green-h:#BFEBD6; --pink:#4A2630; --pink-h:#FFC9BF; --foot:#20264A;
+  --green:#123C33; --green-h:#BFEBD6; --pink:#4A2630; --pink-h:#FFC9BF; --lilac:#33285F; --lilac-h:#DACFFF; --peach:#573019; --peach-h:#FFD3A1; --foot:#20264A;
   --btn:#ECEEFB; --on-btn:#161B3D; --logo-bg:#FFFFFF; --logo-mix:normal;
   --hl-kw:#d6a3f0; --hl-str:#8fd9a8; --hl-com:#9AA2C4; --hl-num:#f0b07a; --hl-fn:#A9BCFF;
   color-scheme:dark;
@@ -104,7 +108,8 @@ code{font:.88em var(--mono)}
 .nav{display:flex;align-items:center;gap:4px;font:500 16px var(--sans)}
 .nav a{color:var(--ink);text-decoration:none;padding:10px 13px;border-radius:99px;white-space:nowrap}
 .nav a:hover{background:var(--sheet)}
-.nav a[aria-current="page"]{background:var(--sheet);font-weight:650}
+.nav a[aria-current="page"]{background:var(--here,var(--sheet));font-weight:650}
+.nav a[href="/work/"]{--here:var(--lilac)}.nav a[href="/research/"]{--here:var(--blue)}.nav a[href="/projects/"]{--here:var(--peach)}.nav a[href="/blog/"]{--here:var(--green)}.nav a[href="/about/"]{--here:var(--pink)}
 .nav a[href="/contact/"]{background:var(--btn);color:var(--on-btn);padding:10px 20px;margin-left:8px}
 .menu-btn{display:none;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--btn);color:var(--on-btn);cursor:pointer}
 .menu-btn svg{width:22px;height:22px}
@@ -114,10 +119,11 @@ code{font:.88em var(--mono)}
   .site-head .wrap{min-height:72px}
   .js .menu-btn{display:grid}
   .js .nav{display:none;position:absolute;z-index:20;top:calc(100% - 4px);right:20px;width:min(300px,calc(100% - 40px));flex-direction:column;align-items:stretch;gap:2px;
-    padding:14px;background:var(--sheet);border-radius:24px;box-shadow:0 0 0 1px var(--rule),0 18px 48px rgb(12 15 34 / .28);font-size:18px}
+    padding:14px;background:var(--read);border-radius:24px;box-shadow:0 0 0 1px var(--rule),0 18px 48px rgb(12 15 34 / .28);font-size:18px}
   .js .nav.open{display:flex}
   .js .nav a{padding:12px 16px}
-  .js .nav a:hover,.js .nav a[aria-current="page"]{background:var(--panel)}
+  .js .nav a:hover{background:var(--sheet)}
+  .js .nav a[aria-current="page"]{background:var(--here,var(--sheet))}
   .js .nav a[href="/contact/"]{background:var(--btn);color:var(--on-btn);margin:8px 0 0;text-align:center}
   html:not(.js) .site-head .wrap,html:not(.js) .head-right,html:not(.js) .nav{flex-wrap:wrap}
 }
@@ -129,9 +135,11 @@ code{font:.88em var(--mono)}
 .t{grid-column:1/-1;min-width:0;background:var(--sheet);border-radius:var(--r);padding:36px;scroll-margin-top:16px}
 .t > :last-child{margin-bottom:0}
 @media (min-width:901px){.t5{grid-column:span 5}.t6{grid-column:span 6}.t7{grid-column:span 7}.t4{grid-column:span 4}.t8{grid-column:span 8}}
-.yellow,.blue,.green,.pink{--ink-2:color-mix(in srgb,var(--ink) 82%,var(--tile));--line:var(--ink);--focus:var(--ink);background:var(--tile)}
-.yellow{--tile:var(--yellow)}.blue{--tile:var(--blue)}.green{--tile:var(--green)}.pink{--tile:var(--pink)}
-.yellow :is(h1,h2){color:var(--yellow-h)}.blue :is(h1,h2){color:var(--blue-h)}.green :is(h1,h2){color:var(--green-h)}.pink :is(h1,h2){color:var(--pink-h)}
+/* each colour belongs to a topic: Work lilac, Research blue, OMSYS yellow, Projects peach, Blog green, About pink */
+.yellow{--tile:var(--yellow);--head:var(--yellow-h)}.blue{--tile:var(--blue);--head:var(--blue-h)}.green{--tile:var(--green);--head:var(--green-h)}.pink{--tile:var(--pink);--head:var(--pink-h)}.lilac{--tile:var(--lilac);--head:var(--lilac-h)}.peach{--tile:var(--peach);--head:var(--peach-h)}
+:is(.yellow,.blue,.green,.pink,.lilac,.peach){--ink-2:color-mix(in srgb,var(--ink) 82%,var(--tile));--line:var(--ink);--focus:var(--ink);--good:var(--ink);--rule:color-mix(in srgb,var(--ink) 18%,var(--tile));background:var(--tile)}
+:root[data-theme-now="dark"] :is(.yellow,.blue,.green,.pink,.lilac,.peach){--panel:color-mix(in srgb,var(--tile) 55%,#0C0F22)}
+.t :is(h1,h2){color:var(--head,var(--ink))}
 .indigo{--ink:#fff;--ink-2:#DADDFB;--line:#fff;--focus:#FFD95A;--btn:#FFD95A;--on-btn:#161B3D;background:var(--indigo);color:#fff}
 .lead{padding:clamp(28px,4vw,60px)}
 .lead .lede{margin:20px 0 0}
@@ -168,6 +176,7 @@ code{font:.88em var(--mono)}
 .foot .mail{font-size:clamp(20px,2.2vw,30px);overflow-wrap:anywhere}
 .foot nav{display:grid;gap:6px;align-content:start}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr;padding:28px 24px;gap:28px 20px}.foot > div{grid-column:1/-1}}
+.foot > .plain{align-self:center}
 /* work history and paper lists */
 .job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding-bottom:28px}
 .job:last-child{padding-bottom:0}
@@ -198,10 +207,11 @@ code{font:.88em var(--mono)}
 /* a small sketch beside each paper */
 .items a{color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
 .items a:hover{text-decoration:underline}
+.items a span{display:inline;color:inherit;font-size:inherit}
 .items .paper{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;max-width:none;padding-bottom:24px}
 .sketch{width:100%;height:auto;color:var(--art-line,var(--line));background:var(--art,var(--panel));border-radius:16px;padding:6px}
-.blue .sketch{--art:var(--sheet);--art-line:#2B2F8F}
-:root[data-theme-now="dark"] .blue .sketch{--art-line:#A9BCFF}
+.t .sketch{--art:var(--panel);--art-line:#2B2F8F}
+:root[data-theme-now="dark"] .t .sketch{--art-line:#A9BCFF}
 .sketch .gel{fill:currentColor;fill-opacity:.13}.sketch .gelsolid{fill:var(--art,var(--panel))}
 .sketch .acc{stroke:var(--hot)}.sketch .accfill{fill:var(--hot);stroke:none}
 @media (max-width:640px){.items .paper{grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}}
