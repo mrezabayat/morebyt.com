@@ -142,6 +142,19 @@ main:has(> .section:last-child) + .site-foot{margin-top:0}
 .items li:last-child{padding-bottom:0}
 .items span{display:block;color:var(--ink-2);font-size:15.5px}
 @media (max-width:640px){.job{grid-template-columns:1fr}.job .dates{grid-row:3}.job p{margin-top:8px}}
+/* company logos sit on white in both themes, so their own colours stay right */
+.job.has-logo{grid-template-columns:84px minmax(0,1fr) auto;column-gap:20px}
+.job .tile{grid-row:1/span 2;grid-column:1;align-self:start;display:grid;place-items:center;width:84px;height:56px;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.job .tile img{max-width:64px;max-height:42px;width:100%;height:100%;object-fit:contain}
+.job.has-logo .role,.job.has-logo p{grid-column:2/-1}
+@media (max-width:640px){.job.has-logo{grid-template-columns:64px minmax(0,1fr);column-gap:14px}.job .tile{width:64px;height:48px;grid-row:1/span 3}.job .tile img{max-width:50px;max-height:36px}
+  .job.has-logo .dates{grid-column:2}.job.has-logo p{grid-column:1/-1}}
+/* a small sketch beside each paper */
+.items .paper{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:center;max-width:none;padding-bottom:24px}
+.sketch{width:100%;height:auto;color:var(--line);background:var(--panel);border:1px solid var(--rule);border-radius:4px}
+.sketch .gel{fill:currentColor;fill-opacity:.13}.sketch .gelsolid{fill:var(--panel)}
+.sketch .acc{stroke:#EE7B30}.sketch .accfill{fill:#EE7B30;stroke:none}
+@media (max-width:640px){.items .paper{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}}
 
 /* portrait beside text */
 .about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 56px;align-items:center}

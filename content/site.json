@@ -2,7 +2,7 @@
   "_help": "Edit this file to change what the home page, /projects and /career show, then run the build. Empty 'dates' and empty link 'url' values are left out of the page. scripts/update_home_videos.py can refresh 'episodes' from the YouTube playlist.",
   "profile": {
     "description": "Computational engineer with a PhD in mechanical engineering: simulation, high-performance C++ and OMSYS, an open-source simulation tool for AI agents.",
-    "headline": "I turn physics into fast, reliable software.",
+    "headline": "I write software that finds where things break.",
     "intro": "I'm a computational engineer with a PhD in mechanical engineering. I've worked on power-plant generators, parallel finite element code and low-latency video. Now I'm a senior software engineer, and I'm building OMSYS, an open-source simulation tool for AI agents.",
     "figure_caption": "A steel membrane pulled at its outer edge, solved with OMSYS. Stress piles up at the tip of the hole, as it does around openings in pressure vessels and aircraft windows. This is LE1, a standard test for finite element codes.",
     "links": [
@@ -90,31 +90,36 @@
       "company": "Cisco ThousandEyes",
       "role": "Senior Software Engineer, London",
       "dates": "October 2025 to now",
-      "text": ""
+      "text": "",
+      "logo": "cisco.svg"
     },
     {
       "company": "V-Nova",
       "role": "Software Engineer, London",
       "dates": "September 2023 to October 2025",
-      "text": "Video compression and low-latency streaming. Cut LCEVC decoding latency by 82% on Linux and macOS, streamed immersive 6DoF video to Apple Vision Pro, and brought VC-6 decoding to the TorchCodec and Decord machine learning libraries."
+      "text": "Video compression and low-latency streaming. Cut LCEVC decoding latency by 82% on Linux and macOS, streamed immersive 6DoF video to Apple Vision Pro, and brought VC-6 decoding to the TorchCodec and Decord machine learning libraries.",
+      "logo": "v-nova.png"
     },
     {
       "company": "Siemens",
       "role": "Software Engineer, London",
       "dates": "February 2022 to September 2023",
-      "text": "Maintained and tested the State Estimation component, and researched, prototyped and designed a new one for hybrid neural networks."
+      "text": "Maintained and tested the State Estimation component, and researched, prototyped and designed a new one for hybrid neural networks.",
+      "logo": "siemens.svg"
     },
     {
       "company": "Universitat Politècnica de Catalunya",
       "role": "Postdoctoral researcher and software developer, Barcelona",
       "dates": "July 2020 to January 2022",
-      "text": "High-performance computing for coupled physics, in a project funded by the European Research Council. Built parallel C++ for trimmed isogeometric analysis and multiphysics models of flexoelectric materials, and co-authored [hiperlife](https://doi.org/10.5821/data-2117-347460-42), an MPI finite element library."
+      "text": "High-performance computing for coupled physics, in a project funded by the European Research Council. Built parallel C++ for trimmed isogeometric analysis and multiphysics models of flexoelectric materials, and co-authored [hiperlife](https://doi.org/10.5821/data-2117-347460-42), an MPI finite element library.",
+      "logo": "upc.svg"
     },
     {
       "company": "MAPNA Generator",
       "role": "R&D Engineer and CAE Specialist, Iran",
       "dates": "October 2016 to July 2020",
-      "text": "Mechanical design and finite element analysis of generators from 25 to 250 MW, on models of up to 5 million degrees of freedom, with ANSYS workflows I automated."
+      "text": "Mechanical design and finite element analysis of generators from 25 to 250 MW, on models of up to 5 million degrees of freedom, with ANSYS workflows I automated.",
+      "logo": "mapna.png"
     }
   ],
   "education": {
@@ -153,49 +158,57 @@
             "title": "Transient swelling of cylindrical hydrogels under coupled extension-torsion: analytical and 3D FEM solutions",
             "authors": "A. Amiri, M. Baniassadi, M. R. Bayat, M. Baghani",
             "where": "Journal of Intelligent Material Systems and Structures, 2023",
-            "doi": "10.1177/1045389x221111536"
+            "doi": "10.1177/1045389x221111536",
+            "drawing": "torsion"
           },
           {
             "title": "A review on swelling theories of pH-sensitive hydrogels",
             "authors": "M. R. Bayat, M. Baghani",
             "where": "Journal of Intelligent Material Systems and Structures, 2021",
-            "doi": "10.1177/1045389x21995880"
+            "doi": "10.1177/1045389x21995880",
+            "drawing": "review"
           },
           {
             "title": "Transient swelling response of pH-sensitive hydrogels: a monophasic constitutive model and numerical implementation",
             "authors": "M. R. Bayat, R. Dolatabadi, M. Baghani",
             "where": "International Journal of Pharmaceutics, 2020",
-            "doi": "10.1016/j.ijpharm.2020.119030"
+            "doi": "10.1016/j.ijpharm.2020.119030",
+            "drawing": "transient"
           },
           {
             "title": "Visco-hyperelastic swelling and mechanical behavior of tough pH-sensitive hydrogels: theory development and numerical implementation",
             "authors": "M. R. Bayat, K. Wang, M. Baghani",
             "where": "International Journal of Engineering Science, 2020",
-            "doi": "10.1016/j.ijengsci.2020.103294"
+            "doi": "10.1016/j.ijengsci.2020.103294",
+            "drawing": "visco"
           },
           {
             "title": "Fully-coupled transient fluid–solid interaction simulation of the pH-sensitive hydrogel-based microvalve",
             "authors": "M. R. Bayat, M. Baghani",
             "where": "International Journal of Applied Mechanics, 2019",
-            "doi": "10.1142/s1758825119500716"
+            "doi": "10.1142/s1758825119500716",
+            "drawing": "microvalve"
           },
           {
             "title": "Swelling-induced finite bending of functionally graded pH-responsive hydrogels: a semi-analytical method",
             "authors": "M. Shojaeifard, M. R. Bayat, M. Baghani",
             "where": "Applied Mathematics and Mechanics, 2019",
-            "doi": "10.1007/s10483-019-2478-6"
+            "doi": "10.1007/s10483-019-2478-6",
+            "drawing": "graded"
           },
           {
             "title": "A semi-analytical solution for finite bending of a functionally graded hydrogel strip",
             "authors": "M. R. Bayat, A. Kargar-Estahbanaty, M. Baghani",
             "where": "Acta Mechanica, 2019",
-            "doi": "10.1007/s00707-019-02410-1"
+            "doi": "10.1007/s00707-019-02410-1",
+            "drawing": "strip"
           },
           {
             "title": "Finite element modeling and design of pH/temperature sensitive hydrogel based biphasic twisting actuators",
             "authors": "M. R. Bayat, M. Baghani",
             "where": "Scientia Iranica, 2018",
-            "doi": "10.24200/sci.2018.20603"
+            "doi": "10.24200/sci.2018.20603",
+            "drawing": "twist"
           }
         ]
       },
@@ -206,13 +219,15 @@
             "title": "Nonlinear low-velocity impact analysis of functionally graded nanotube-reinforced composite cylindrical shells in thermal environments",
             "authors": "M. R. Bayat, O. Rahmani, M. Mosavi Mashhadi",
             "where": "Polymer Composites, 2018",
-            "doi": "10.1002/pc.23990"
+            "doi": "10.1002/pc.23990",
+            "drawing": "shell"
           },
           {
             "title": "Low-velocity impact response of sandwich cylindrical panels with nanotube-reinforced and metal face sheet in thermal environment",
             "authors": "M. R. Bayat, M. Mosavi Mashhadi, O. Rahmani",
             "where": "The Aeronautical Journal, 2018",
-            "doi": "10.1017/aer.2018.104"
+            "doi": "10.1017/aer.2018.104",
+            "drawing": "sandwich"
           }
         ]
       }

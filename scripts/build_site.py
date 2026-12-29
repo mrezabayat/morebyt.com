@@ -198,7 +198,8 @@ def latest_posts(n):
 def rows(items, text=True):
     """Work or education entries; text=False leaves out the descriptions."""
     return "".join(
-        f'<div class="job"><h3>{escape(j["company"])}</h3>'
+        (f'<div class="job has-logo"><span class="tile"><img src="/assets/logos/{escape(j["logo"])}" alt="" loading="lazy"></span>' if j.get("logo") else '<div class="job">')
+        + f'<h3>{escape(j["company"])}</h3>'
         + (f'<span class="dates">{escape(j["dates"])}</span>' if j.get("dates") else "")
         + f'<span class="role">{escape(j["role"])}</span>'
         + (f'<p>{md_links(j["text"])}</p>' if text and j.get("text") else "") + "</div>"
@@ -207,7 +208,9 @@ def rows(items, text=True):
 
 def paper(p, authors=False):
     who = f'<span>{escape(p["authors"])}</span>' if authors else ""
-    return f'<li><a href="https://doi.org/{escape(p["doi"])}">{escape(p["title"])}</a>{who}<span>{escape(p["where"])}</span></li>'
+    # drawn by tools/paper_drawings.py
+    art = (ROOT / "content" / "research" / f'{p["drawing"]}.svg').read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="sketch" aria-hidden="true" ', 1)
+    return f'<li class="paper">{art}<div><a href="https://doi.org/{escape(p["doi"])}">{escape(p["title"])}</a>{who}<span>{escape(p["where"])}</span></div></li>'
 
 
 def home():
@@ -327,7 +330,8 @@ def research():
   <h1>Research</h1>
   <p class="lede">{escape(r["text"])}</p>
   {groups}
-  <p class="block"><a href="{escape(r["all"])}">Citations and the full list on Google Scholar</a></p>""")
+  <p class="block muted">The drawings are simple sketches of what each paper is about, not figures from the papers.</p>
+  <p><a href="{escape(r["all"])}">Citations and the full list on Google Scholar</a></p>""")
 
 
 def about():
