@@ -8,19 +8,19 @@
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
-<title>27 projects every senior engineer should build once: Morebyt</title>
+<title>27 projects every senior engineer should build once | Mohammad Reza Bayat</title>
 <meta name="description" content="Twenty-seven hard projects, from an OS kernel and a compiler to a TCP/IP stack and a ray tracer, with what each one teaches you and where to start.">
-<meta property="og:title" content="27 projects every senior engineer should build once: Morebyt">
+<meta property="og:title" content="27 projects every senior engineer should build once | Mohammad Reza Bayat">
 <meta property="og:description" content="Twenty-seven hard projects, from an OS kernel and a compiler to a TCP/IP stack and a ray tracer, with what each one teaches you and where to start.">
 <meta property="og:url" content="https://morebyt.com/blog/projects-for-senior-engineers/">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://morebyt.com/blog/projects-for-senior-engineers/">
-<meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E151C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:image" content="https://morebyt.com/blog/projects-for-senior-engineers/og-908ab234cbf4.png">
 <meta property="og:image:width" content="1200">
@@ -51,12 +51,12 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .prose figure.drawing .t{fill:var(--ink);stroke:none;font-family:var(--mono)}
 .prose figure.drawing .m{fill:var(--ink-2);stroke:none;font-family:var(--mono)}
 .prose figure.diagram a{display:block}
-.prose figure.diagram figcaption{font:13px var(--mono);color:var(--ink-2);margin-top:6px}
+.prose figure.diagram figcaption{font:13px var(--sans);color:var(--ink-2);margin-top:6px}
 @media (min-width:641px){.prose figure.diagram figcaption{display:none}}
-.prose blockquote{border-left:3px solid var(--amber);padding:2px 0 2px var(--s3);color:var(--ink-2)}
+.prose blockquote{border-left:3px solid var(--line);padding:2px 0 2px var(--s3);color:var(--ink-2)}
 .prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-.prose th{font:600 14px var(--mono);color:var(--ink-2);border-bottom-color:var(--rule-2)}
+.prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
 .prose :not(pre)>code{font-size:.84em;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.05em .3em;overflow-wrap:anywhere}
 .prose pre{font:15px/1.55 var(--mono);background:var(--sheet);border:1px solid var(--rule-2);padding:var(--s3);overflow-x:auto;tab-size:4}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
@@ -78,32 +78,27 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .cover{margin:0 0 var(--s4);background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
-.cover::before,.cover::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--line)}
-.cover::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.cover::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .post header{margin-bottom:var(--s5)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--mono);color:var(--ink-2);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
 .prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
 .toc-top{margin:0 0 var(--s5);border:1px solid var(--rule-2);background:var(--sheet)}
-.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--mono);list-style-position:inside}
+.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
 .toc-top nav{padding:0 16px 12px}
 .toc ol{list-style:none;margin:0;padding:0}
 .toc li{margin:0}
-.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--mono)}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--sans)}
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
-.toc-title{font:600 14px var(--mono);color:var(--ink);margin:0 0 10px}
+.toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
 @media (min-width:1100px){
   .post-grid{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:space-between}
   .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
   .toc-top{display:none}
 }
 </style><header class="site-head"><div class="wrap">
-  <a class="mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="5" y="5" width="14" height="14" rx="1.5"/><rect x="9" y="9" width="6" height="6"/>
-<path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>morebyt</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/career/">Career</a><a href="/blog/" aria-current="page">Blog</a><a href="/projects/">Projects</a><a href="/consulting/">Consulting</a><a href="https://www.youtube.com/@morebyt">YouTube</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
+  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
 </div></header>
 <main id="main"><div class="wrap post-wrap"><div class="post-grid">
 <article class="post">
@@ -129,7 +124,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
   
   <div class="prose">
 <p>After a few years in the job, most of us know our own stack well and everything under it only vaguely. We call the database, the network and the compiler, but we have never had to build one. The fastest way I know to fix that is to build a small, bad version of the thing yourself. You won't ship it. You will understand the real one much better afterwards.</p>
-<p>Here are 27 projects I'd recommend, three per area. None of them is a weekend job. Each one puts you in front of problems a CRUD app never shows you. For each I've noted what it teaches and a good place to start. Many people collect similar lists; the <a href="https://github.com/codecrafters-io/build-your-own-x">build-your-own-x</a> repository is the biggest, with tutorials for most of these.</p>
+<p>Here are 27 projects I'd recommend, three per area. None of them is a weekend job. Each one puts you in front of problems a CRUD app never shows you. For each I've noted what it teaches and a good place to start. Many people collect similar lists; the <a href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noopener">build-your-own-x</a> repository is the biggest, with tutorials for most of these.</p>
 <p>If you're earlier in your career and want projects that get you hired, the <a href="/career/cpp-roadmap/#projects">C++ Roadmap 2027</a> has a shorter list aimed at that.</p>
 <h2 id="operating-systems-and-storage">Operating systems and storage</h2>
 <figure class="drawing"><svg role="img" aria-label="Line drawings of the three projects: an operating system kernel, a database and a web server" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -143,13 +138,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol>
 <li>
-<p><strong>An operating system kernel.</strong> A bootloader, a memory manager and a scheduler that switches between two processes. You learn what the CPU actually does when it boots, how virtual memory works, and why a bad pointer in kernel code takes the whole machine down. Start with the <a href="https://wiki.osdev.org/">OSDev wiki</a> and MIT's teaching kernel <a href="https://pdos.csail.mit.edu/6.828/2024/xv6.html">xv6</a>. I'm building a tiny OS on <a href="https://www.youtube.com/@morebyt">the Morebyt channel</a> from February 2027.</p>
+<p><strong>An operating system kernel.</strong> A bootloader, a memory manager and a scheduler that switches between two processes. You learn what the CPU actually does when it boots, how virtual memory works, and why a bad pointer in kernel code takes the whole machine down. Start with the <a href="https://wiki.osdev.org/" target="_blank" rel="noopener">OSDev wiki</a> and MIT's teaching kernel <a href="https://pdos.csail.mit.edu/6.828/2024/xv6.html" target="_blank" rel="noopener">xv6</a>. I'm building a tiny OS on <a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">the Morebyt channel</a> from February 2027.</p>
 </li>
 <li>
-<p><strong>A database engine.</strong> A B-tree on disk, a simple query parser and transactions. After this you will never forget an index again, because you will have felt what a full table scan costs. The <a href="https://cstack.github.io/db_tutorial/">Let's Build a Simple Database</a> tutorial gets you to a working SQLite clone.</p>
+<p><strong>A database engine.</strong> A B-tree on disk, a simple query parser and transactions. After this you will never forget an index again, because you will have felt what a full table scan costs. The <a href="https://cstack.github.io/db_tutorial/" target="_blank" rel="noopener">Let's Build a Simple Database</a> tutorial gets you to a working SQLite clone.</p>
 </li>
 <li>
-<p><strong>A web server.</strong> Parse HTTP requests, serve files, handle many connections at once. The interesting part is concurrency: threads first, then an event loop with <code>epoll</code> or <code>kqueue</code>, and measuring the difference. <a href="https://www.rfc-editor.org/rfc/rfc9112">RFC 9112</a> is the HTTP/1.1 spec you'll be reading.</p>
+<p><strong>A web server.</strong> Parse HTTP requests, serve files, handle many connections at once. The interesting part is concurrency: threads first, then an event loop with <code>epoll</code> or <code>kqueue</code>, and measuring the difference. <a href="https://www.rfc-editor.org/rfc/rfc9112" target="_blank" rel="noopener">RFC 9112</a> is the HTTP/1.1 spec you'll be reading.</p>
 </li>
 </ol>
 <h2 id="compilers-and-languages">Compilers and languages</h2>
@@ -164,13 +159,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="4">
 <li>
-<p><strong>A compiler for a small language.</strong> Tokens, a parser, a syntax tree and code generation, even if the target is just C or a simple assembly. You stop seeing compiler errors as noise and start seeing the stage that produced them. Robert Nystrom's <a href="https://craftinginterpreters.com/">Crafting Interpreters</a> is the best free guide I know. A compiler series is on the Morebyt plan for August 2027.</p>
+<p><strong>A compiler for a small language.</strong> Tokens, a parser, a syntax tree and code generation, even if the target is just C or a simple assembly. You stop seeing compiler errors as noise and start seeing the stage that produced them. Robert Nystrom's <a href="https://craftinginterpreters.com/" target="_blank" rel="noopener">Crafting Interpreters</a> is the best free guide I know. A compiler series is on the Morebyt plan for August 2027.</p>
 </li>
 <li>
 <p><strong>A virtual machine.</strong> Run the bytecode your compiler emits, on a stack machine or a register machine. You'll see why the JVM and Python's interpreter are designed the way they are. The second half of Crafting Interpreters builds exactly this.</p>
 </li>
 <li>
-<p><strong>A regex engine.</strong> Turn a pattern into an automaton and match strings with it. Russ Cox's article <a href="https://swtch.com/~rsc/regexp/regexp1.html">Regular Expression Matching Can Be Simple And Fast</a> explains why the backtracking approach most languages use can take exponential time, and how to avoid it.</p>
+<p><strong>A regex engine.</strong> Turn a pattern into an automaton and match strings with it. Russ Cox's article <a href="https://swtch.com/~rsc/regexp/regexp1.html" target="_blank" rel="noopener">Regular Expression Matching Can Be Simple And Fast</a> explains why the backtracking approach most languages use can take exponential time, and how to avoid it.</p>
 </li>
 </ol>
 <h2 id="algorithms-search-and-games">Algorithms, search and games</h2>
@@ -185,13 +180,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="7">
 <li>
-<p><strong>A chess engine.</strong> Move generation, minimax with alpha-beta pruning, then a transposition table. Getting move generation completely correct is harder than it sounds and teaches you to test against known positions. The <a href="https://www.chessprogramming.org/">Chess Programming Wiki</a> covers every technique.</p>
+<p><strong>A chess engine.</strong> Move generation, minimax with alpha-beta pruning, then a transposition table. Getting move generation completely correct is harder than it sounds and teaches you to test against known positions. The <a href="https://www.chessprogramming.org/" target="_blank" rel="noopener">Chess Programming Wiki</a> covers every technique.</p>
 </li>
 <li>
-<p><strong>A small search engine.</strong> Crawl a set of pages, build an inverted index and rank results with TF-IDF or BM25. The free book <a href="https://nlp.stanford.edu/IR-book/">Introduction to Information Retrieval</a> explains both.</p>
+<p><strong>A small search engine.</strong> Crawl a set of pages, build an inverted index and rank results with TF-IDF or BM25. The free book <a href="https://nlp.stanford.edu/IR-book/" target="_blank" rel="noopener">Introduction to Information Retrieval</a> explains both.</p>
 </li>
 <li>
-<p><strong>A reinforcement learning agent for Snake or Tetris.</strong> Write the game, then an agent that learns to play it. Expect to spend more time on the reward function than on the learning code. Sutton and Barto's <a href="http://incompleteideas.net/book/the-book.html">Reinforcement Learning: An Introduction</a> is free online.</p>
+<p><strong>A reinforcement learning agent for Snake or Tetris.</strong> Write the game, then an agent that learns to play it. Expect to spend more time on the reward function than on the learning code. Sutton and Barto's <a href="http://incompleteideas.net/book/the-book.html" target="_blank" rel="noopener">Reinforcement Learning: An Introduction</a> is free online.</p>
 </li>
 </ol>
 <h2 id="networking-and-distributed-systems">Networking and distributed systems</h2>
@@ -206,13 +201,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="10">
 <li>
-<p><strong>A distributed key-value store with Raft.</strong> Three nodes that agree on the same data even when one dies. It teaches you what "the network is unreliable" means in practice. Read the <a href="https://raft.github.io/">Raft paper and visualisation</a> first.</p>
+<p><strong>A distributed key-value store with Raft.</strong> Three nodes that agree on the same data even when one dies. It teaches you what "the network is unreliable" means in practice. Read the <a href="https://raft.github.io/" target="_blank" rel="noopener">Raft paper and visualisation</a> first.</p>
 </li>
 <li>
-<p><strong>A BitTorrent client.</strong> Talk to a tracker, connect to peers, download pieces in parallel and check their hashes. The original protocol, <a href="https://www.bittorrent.org/beps/bep_0003.html">BEP 3</a>, is short enough to read in an evening.</p>
+<p><strong>A BitTorrent client.</strong> Talk to a tracker, connect to peers, download pieces in parallel and check their hashes. The original protocol, <a href="https://www.bittorrent.org/beps/bep_0003.html" target="_blank" rel="noopener">BEP 3</a>, is short enough to read in an evening.</p>
 </li>
 <li>
-<p><strong>A TCP/IP stack.</strong> Handle Ethernet frames, IP and TCP yourself on a TUN/TAP device. You'll implement the handshake, retransmission and windows, and ordinary network bugs will start to make sense. The current TCP spec is <a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293</a>.</p>
+<p><strong>A TCP/IP stack.</strong> Handle Ethernet frames, IP and TCP yourself on a TUN/TAP device. You'll implement the handshake, retransmission and windows, and ordinary network bugs will start to make sense. The current TCP spec is <a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noopener">RFC 9293</a>.</p>
 </li>
 </ol>
 <h2 id="graphics-and-media">Graphics and media</h2>
@@ -230,7 +225,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <p><strong>A video player.</strong> Demux a file, decode the frames with a library like FFmpeg's libav, and keep audio and video in sync. The sync is the hard part, and it's where you learn how much timing work a player does for you.</p>
 </li>
 <li>
-<p><strong>A ray tracer.</strong> Shoot rays, bounce them off spheres, get a picture. For the effort it takes, it's the most satisfying project on this list. <a href="https://raytracing.github.io/">Ray Tracing in One Weekend</a> takes you from nothing to soft shadows and glass.</p>
+<p><strong>A ray tracer.</strong> Shoot rays, bounce them off spheres, get a picture. For the effort it takes, it's the most satisfying project on this list. <a href="https://raytracing.github.io/" target="_blank" rel="noopener">Ray Tracing in One Weekend</a> takes you from nothing to soft shadows and glass.</p>
 </li>
 <li>
 <p><strong>A small game engine.</strong> A game loop, rendering, input and simple physics. You'll learn about fixed time steps and why engines separate the update rate from the frame rate. Jason Gregory's book <em>Game Engine Architecture</em> is the standard reference.</p>
@@ -248,13 +243,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="16">
 <li>
-<p><strong>A TLS 1.3 handshake.</strong> Implement the handshake against a real server, using an existing library for the cryptographic primitives. You learn what the padlock in your browser actually checks. The spec is <a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446</a>. Treat this as a learning project only; never use home-made TLS for real traffic.</p>
+<p><strong>A TLS 1.3 handshake.</strong> Implement the handshake against a real server, using an existing library for the cryptographic primitives. You learn what the padlock in your browser actually checks. The spec is <a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">RFC 8446</a>. Treat this as a learning project only; never use home-made TLS for real traffic.</p>
 </li>
 <li>
-<p><strong>A toy blockchain.</strong> Blocks, hashes, proof of work and a few nodes that agree on the longest chain. It's a compact way to learn about hashing, Merkle trees and consensus. Start with the <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin paper</a>, which is nine pages long.</p>
+<p><strong>A toy blockchain.</strong> Blocks, hashes, proof of work and a few nodes that agree on the longest chain. It's a compact way to learn about hashing, Merkle trees and consensus. Start with the <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Bitcoin paper</a>, which is nine pages long.</p>
 </li>
 <li>
-<p><strong>A password manager.</strong> An encrypted vault, a key derived from a master password, and safe handling of secrets in memory. Use a vetted library such as <a href="https://doc.libsodium.org/">libsodium</a> and a slow key-derivation function like Argon2; the lesson is in using cryptography correctly, not inventing it.</p>
+<p><strong>A password manager.</strong> An encrypted vault, a key derived from a master password, and safe handling of secrets in memory. Use a vetted library such as <a href="https://doc.libsodium.org/" target="_blank" rel="noopener">libsodium</a> and a slow key-derivation function like Argon2; the lesson is in using cryptography correctly, not inventing it.</p>
 </li>
 </ol>
 <h2 id="developer-tools">Developer tools</h2>
@@ -269,13 +264,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="19">
 <li>
-<p><strong>A version control system.</strong> Blobs, trees, commits and branches stored the way Git stores them. Once you've written it, Git's odd commands suddenly have obvious meanings. <a href="https://wyag.thb.lt/">Write yourself a Git</a> walks through it in Python, and it's easy to follow in C++.</p>
+<p><strong>A version control system.</strong> Blobs, trees, commits and branches stored the way Git stores them. Once you've written it, Git's odd commands suddenly have obvious meanings. <a href="https://wyag.thb.lt/" target="_blank" rel="noopener">Write yourself a Git</a> walks through it in Python, and it's easy to follow in C++.</p>
 </li>
 <li>
 <p><strong>A code formatter or linter.</strong> Parse real source code into a syntax tree and print it back out, or walk the tree looking for patterns. You'll find out how much of a language's grammar you never had to think about.</p>
 </li>
 <li>
-<p><strong>A debugger.</strong> Start a process, set a breakpoint by writing a trap instruction into its memory, read registers and step through code. Sy Brand's <a href="https://blog.tartanllama.xyz/writing-a-linux-debugger-setup/">Writing a Linux Debugger</a> series shows how <code>ptrace</code> makes this possible.</p>
+<p><strong>A debugger.</strong> Start a process, set a breakpoint by writing a trap instruction into its memory, read registers and step through code. Sy Brand's <a href="https://blog.tartanllama.xyz/writing-a-linux-debugger-setup/" target="_blank" rel="noopener">Writing a Linux Debugger</a> series shows how <code>ptrace</code> makes this possible.</p>
 </li>
 </ol>
 <h2 id="data-systems">Data systems</h2>
@@ -296,7 +291,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <p><strong>A real-time analytics pipeline.</strong> Events in, aggregates out, a dashboard that updates every second. You'll meet back-pressure, late events and windows, the same problems Kafka and stream processors solve.</p>
 </li>
 <li>
-<p><strong>A time-series database.</strong> Store metrics compactly and query them by time range. Facebook's <a href="https://www.vldb.org/pvldb/vol8/p1816-teller.pdf">Gorilla paper</a> describes the compression tricks that make this work.</p>
+<p><strong>A time-series database.</strong> Store metrics compactly and query them by time range. Facebook's <a href="https://www.vldb.org/pvldb/vol8/p1816-teller.pdf" target="_blank" rel="noopener">Gorilla paper</a> describes the compression tricks that make this work.</p>
 </li>
 </ol>
 <h2 id="classic-challenges">Classic challenges</h2>
@@ -311,10 +306,10 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 
 <ol start="25">
 <li>
-<p><strong>An emulator.</strong> CHIP-8 first, then a Game Boy or NES if you get hooked. You write a CPU, memory, a screen and a keyboard in software, which is about the most direct way to learn how a computer runs a program. I filmed a <a href="https://www.youtube.com/playlist?list=PLd0lXMskqFUU">complete CHIP-8 emulator in C++</a>, one part per episode.</p>
+<p><strong>An emulator.</strong> CHIP-8 first, then a Game Boy or NES if you get hooked. You write a CPU, memory, a screen and a keyboard in software, which is about the most direct way to learn how a computer runs a program. I filmed a <a href="https://www.youtube.com/playlist?list=PLd0lXMskqFUU" target="_blank" rel="noopener">complete CHIP-8 emulator in C++</a>, one part per episode.</p>
 </li>
 <li>
-<p><strong>A Doom-style raycaster.</strong> The 2.5D trick behind Wolfenstein 3D: cast one ray per screen column and draw a wall slice. <a href="https://lodev.org/cgtutor/raycasting.html">Lode's raycasting tutorial</a> gets you to textured walls quickly.</p>
+<p><strong>A Doom-style raycaster.</strong> The 2.5D trick behind Wolfenstein 3D: cast one ray per screen column and draw a wall slice. <a href="https://lodev.org/cgtutor/raycasting.html" target="_blank" rel="noopener">Lode's raycasting tutorial</a> gets you to textured walls quickly.</p>
 </li>
 <li>
 <p><strong>A fluid simulation.</strong> Smoke or water on a grid. The maths looks frightening, but Jos Stam's paper <em>Real-Time Fluid Dynamics for Games</em> (2003) reduces it to a few short functions, and the results look great.</p>
@@ -353,12 +348,9 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 })();
 </script>
 <footer class="site-foot"><div class="wrap">
-  <div class="titleblock">
-    <div><span>Project</span>Morebyt: build it to understand it</div>
-    <div><span>Drawn by</span>Mohammad Reza Bayat</div>
-    <div><span>Videos</span><a href="https://www.youtube.com/@morebyt">youtube.com/@morebyt</a></div>
-    <div><span>Contact</span><a href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
-  </div>
+  <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
+  <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
 </div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),

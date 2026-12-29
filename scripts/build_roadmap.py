@@ -237,15 +237,15 @@ def web():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {site.THEME_HEAD_JS}
-<title>C++ Roadmap 2027: Morebyt</title>
-<meta name="description" content="A free C++ roadmap for 2027: what to learn, in order, what to skip, and where the C++ jobs actually are. From a working C++ engineer.">
+<title>C++ Roadmap 2027 | {site.NAME}</title>
+<meta name="description" content="A free C++ roadmap for 2027: what to learn, in order, what to skip, and where the C++ jobs actually are. From a working software engineer.">
 <meta property="og:title" content="C++ Roadmap 2027: what to learn, what to skip, where the jobs are">
-<meta property="og:description" content="8 stages, 10 projects, 12 industries and the interview questions — free, from Morebyt.">
+<meta property="og:description" content="8 stages, 10 projects, 12 industries and the interview questions — free, from Mohammad Reza Bayat.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://morebyt.com/career/cpp-roadmap/">
 <link rel="canonical" href="https://morebyt.com/career/cpp-roadmap/">
-<meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E151C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,24 +255,17 @@ def web():
 {CSS_TOKENS}
 html{{scroll-behavior:smooth}}
 code{{font:.86em var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:0 .3em;white-space:nowrap}}
-.kicker{{font:500 14px/1.4 var(--mono);color:var(--ink-2);margin:0 0 8px}}
+.kicker{{font:500 14px/1.4 var(--sans);color:var(--ink-2);margin:0 0 8px}}
 
 .lede{{color:var(--ink-2);max-width:62ch;margin:0 0 28px}}
 section{{padding:72px 0 8px}}
 
-.brand{{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.02em}}
-.top nav a{{font:13px var(--mono);margin-left:18px;color:var(--ink-2);text-decoration:none}}
-.top nav a:hover{{color:var(--ink)}}
-
 /* hero */
 .hero{{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding:64px 0 24px}}
 .hero h1{{font-size:clamp(40px,7vw,76px)}}
-.hero h1 span{{display:block;font:500 clamp(18px,2.4vw,24px)/1.35 var(--serif);color:var(--ink-2);letter-spacing:0;margin-top:14px}}
-.byline{{font:15px var(--mono);color:var(--ink-2);margin:18px 0 0}}
+.hero h1 span{{display:block;font:500 clamp(18px,2.4vw,24px)/1.35 var(--sans);color:var(--ink-2);letter-spacing:0;margin-top:14px}}
+.byline{{font:15px var(--sans);color:var(--ink-2);margin:18px 0 0}}
 .box{{border:1.5px solid var(--rule-2);background:var(--sheet);border-radius:6px;padding:22px;position:relative}}
-.box::before,.box::after{{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--line)}}
-.box::before{{top:-2px;left:-2px;border-right:0;border-bottom:0}}
-.box::after{{bottom:-2px;right:-2px;border-left:0;border-top:0}}
 .box h2{{font-size:22px;margin-bottom:4px}}
 .box > p{{color:var(--ink-2);margin:0 0 14px;font-size:15px}}
 
@@ -283,25 +276,25 @@ section{{padding:72px 0 8px}}
 .stds{{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--rule-2);border-radius:6px;overflow:hidden}}
 .std{{padding:16px;border-right:1px solid var(--rule)}}
 .std:last-child{{border-right:0}}
-.std b{{display:block;font:700 24px var(--mono)}}
+.std b{{display:block;font:700 24px var(--sans)}}
 .std span{{display:block;color:var(--ink-2);font-size:14px}}
-.std em{{display:inline-block;margin-top:8px;font:600 12px var(--mono);font-style:normal;padding:3px 7px;border-radius:3px;border:1px solid var(--rule-2)}}
+.std em{{display:inline-block;margin-top:8px;font:600 12px var(--sans);font-style:normal;padding:3px 7px;border-radius:3px;border:1px solid var(--rule-2)}}
 .std-1{{background:color-mix(in srgb,var(--amber) 16%,transparent)}} .std-1 em{{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}}
 .std-3{{opacity:.62}} .std-3 b{{text-decoration:line-through;text-decoration-thickness:2px}}
 
 /* progress */
 .progress{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}}
-.progress .wrap{{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;font:13px var(--mono);color:var(--ink-2)}}
+.progress .wrap{{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;font:13px var(--sans);color:var(--ink-2)}}
 .bar{{flex:1;height:8px;border:1px solid var(--rule-2);border-radius:5px;overflow:hidden}}
 .bar i{{display:block;height:100%;width:0;background:var(--good);transition:width .3s}}
-.progress button{{font:12px var(--mono);background:none;border:1px solid var(--rule-2);color:var(--ink-2);border-radius:3px;padding:3px 8px;cursor:pointer}}
+.progress button{{font:12px var(--sans);background:none;border:1px solid var(--rule-2);color:var(--ink-2);border-radius:3px;padding:3px 8px;cursor:pointer}}
 
 /* the map */
 .map{{list-style:none;padding:0;margin:8px 0 0;position:relative}}
 .map::before{{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--rule-2)}}
 .stage{{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:72px;margin:0 0 28px}}
 .stage .node{{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;
-  background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font:700 18px var(--mono);z-index:1}}
+  background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font:700 18px var(--sans);z-index:1}}
 .stage:nth-child(odd) .card{{grid-column:1;grid-row:1}}
 .stage:nth-child(even) .card{{grid-column:2;grid-row:1}}
 .stage:nth-child(odd) .spec{{grid-column:2;grid-row:1}}
@@ -310,14 +303,14 @@ section{{padding:72px 0 8px}}
 .spec .prove{{margin:0 0 12px;font-size:15.5px}}
 .design,.ai{{border-top:1px dashed var(--rule);padding:10px 0 8px}}
 .design p,.ai p{{margin:0 0 4px;font-size:14.5px;color:var(--ink-2)}}
-.ai b{{display:inline-block;min-width:68px;font:600 12px var(--mono);padding:2px 6px;border-radius:3px;margin-right:6px}}
+.ai b{{display:inline-block;min-width:68px;font:600 12px var(--sans);padding:2px 6px;border-radius:3px;margin-right:6px}}
 .ai .hand{{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}}
 .ai .keep{{color:var(--ink);background:color-mix(in srgb,var(--amber) 30%,transparent)}}
 .flow{{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}}
 .flow li{{position:relative;border:1.5px solid var(--rule-2);border-right:0;padding:18px 18px 16px;background:var(--sheet)}}
 .flow li:last-child{{border-right:1.5px solid var(--rule-2)}}
 .flow li:not(:last-child)::after{{content:"";position:absolute;right:-11px;top:50%;width:20px;height:20px;transform:translateY(-50%) rotate(45deg);border-top:1.5px solid var(--rule-2);border-right:1.5px solid var(--rule-2);background:var(--paper);z-index:1}}
-.flow b{{display:block;font:600 14px var(--mono);color:var(--line);margin-bottom:4px}}
+.flow b{{display:block;font:600 14px var(--sans);color:var(--line);margin-bottom:4px}}
 .flow h3{{font-size:19px;margin-bottom:6px}}
 .flow p{{margin:0;font-size:14.5px;color:var(--ink-2)}}
 .spec ul{{margin:0;padding:0;list-style:none;font-size:14.5px}}
@@ -330,12 +323,12 @@ section{{padding:72px 0 8px}}
 .goal{{color:var(--ink-2);margin:6px 0 14px}}
 .dsa-tag{{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;color:var(--good);border:1px solid var(--good);border-radius:3px;padding:1px 6px;letter-spacing:.06em}}
 .cols{{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}}
-h4{{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}}
+h4{{font:600 14px var(--sans);color:var(--ink-2);margin:0 0 6px}}
 .card ul{{margin:0;padding:0;list-style:none;font-size:15px}}
 .card li{{padding:3px 0 3px 16px;position:relative}}
-.learn li::before{{content:"+";position:absolute;left:0;color:var(--good);font-family:var(--mono)}}
+.learn li::before{{content:"+";position:absolute;left:0;color:var(--good);font-family:var(--sans)}}
 .skip li{{color:var(--ink-2)}}
-.skip li::before{{content:"×";position:absolute;left:0;color:var(--warn);font-family:var(--mono)}}
+.skip li::before{{content:"×";position:absolute;left:0;color:var(--warn);font-family:var(--sans)}}
 .checks{{border-top:1px dashed var(--rule);padding-top:10px}}
 .count{{margin-left:6px;color:var(--good);letter-spacing:0}}
 .checks label{{display:flex;gap:10px;align-items:flex-start;cursor:pointer}}
@@ -350,7 +343,7 @@ h4{{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}}
 .job h3{{font-size:19px;margin-bottom:6px}}
 .job p{{margin:0 0 6px;font-size:14.5px;color:var(--ink-2)}}
 .job .extra b{{color:var(--ink)}}
-.meta{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:12px var(--mono);color:var(--ink-2)}}
+.meta{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:12px var(--sans);color:var(--ink-2)}}
 .door{{display:inline-flex;gap:3px}}
 .door i{{width:14px;height:8px;border:1px solid var(--rule-2);border-radius:2px}}
 .door i.on{{background:var(--good);border-color:var(--good)}}
@@ -364,18 +357,18 @@ h4{{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}}
 
 .projs{{grid-template-columns:1fr}}
 .proj{{display:grid;grid-template-columns:120px 1fr 1.2fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:5px;background:var(--sheet)}}
-.proj .lvl{{font:500 13px var(--mono);color:var(--ink-2)}}
+.proj .lvl{{font:500 13px var(--sans);color:var(--ink-2)}}
 .proj b{{font-size:17px}}
 .proj .why{{color:var(--ink-2);font-size:14.5px}}
-.film{{font:600 12px var(--mono);color:var(--on-amber);background:var(--amber);padding:4px 8px;border-radius:3px;text-decoration:none;white-space:nowrap}}
+.film{{font:600 12px var(--sans);color:var(--on-amber);background:var(--amber);padding:4px 8px;border-radius:3px;text-decoration:none;white-space:nowrap}}
 
 .qs{{margin:0;padding-left:1.4em;columns:2;column-gap:40px}}
 .qs li{{break-inside:avoid;margin:0 0 12px;font-size:15.5px}}
-.qs li::marker{{font-family:var(--mono);color:var(--ink-2)}}
+.qs li::marker{{font-family:var(--sans);color:var(--ink-2)}}
 
 .res{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}}
 .res li{{padding:10px 0;border-bottom:1px dashed var(--rule);font-size:15.5px}}
-.res .tag{{font:11px var(--mono);border:1px solid var(--rule-2);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--ink-2)}}
+.res .tag{{font:11px var(--sans);border:1px solid var(--rule-2);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--ink-2)}}
 .res .why{{display:block;color:var(--ink-2);font-size:14px}}
 
 .end{{margin:72px 0 0;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}}
@@ -415,7 +408,7 @@ h4{{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}}
     <div>
       <p class="kicker">Free, updated {UPDATED}</p>
       <h1>C++ Roadmap 2027<span>What to learn, in order. What to skip. Where the jobs actually are.</span></h1>
-      <p class="byline">By Mohammad Reza Bayat, C++ engineer. Videos at <a href="{YT}">youtube.com/@morebyt</a></p>
+      <p class="byline">By Mohammad Reza Bayat, software engineer. Videos at <a href="{YT}">youtube.com/@morebyt</a></p>
     </div>
     <div class="box" id="get">
       <h2>Get the 1-page checklist</h2>
@@ -599,6 +592,6 @@ code{{font:7.6pt var(--mono)}}
 if __name__ == "__main__":
     out = HERE / "public" / "career" / "cpp-roadmap"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(web(), encoding="utf-8")
+    (out / "index.html").write_text(site.new_tabs(web()), encoding="utf-8")
     (HERE / "pdf" / "print.html").write_text(printable(), encoding="utf-8")
     print("built", out / "index.html", HERE / "pdf" / "print.html", "checks:", TOTAL_CHECKS)

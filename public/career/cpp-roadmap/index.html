@@ -8,43 +8,36 @@
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
-<title>C++ Roadmap 2027: Morebyt</title>
-<meta name="description" content="A free C++ roadmap for 2027: what to learn, in order, what to skip, and where the C++ jobs actually are. From a working C++ engineer.">
+<title>C++ Roadmap 2027 | Mohammad Reza Bayat</title>
+<meta name="description" content="A free C++ roadmap for 2027: what to learn, in order, what to skip, and where the C++ jobs actually are. From a working software engineer.">
 <meta property="og:title" content="C++ Roadmap 2027: what to learn, what to skip, where the jobs are">
-<meta property="og:description" content="8 stages, 10 projects, 12 industries and the interview questions — free, from Morebyt.">
+<meta property="og:description" content="8 stages, 10 projects, 12 industries and the interview questions — free, from Mohammad Reza Bayat.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://morebyt.com/career/cpp-roadmap/">
 <link rel="canonical" href="https://morebyt.com/career/cpp-roadmap/">
-<meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E151C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 
 
 html{scroll-behavior:smooth}
 code{font:.86em var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:0 .3em;white-space:nowrap}
-.kicker{font:500 14px/1.4 var(--mono);color:var(--ink-2);margin:0 0 8px}
+.kicker{font:500 14px/1.4 var(--sans);color:var(--ink-2);margin:0 0 8px}
 
 .lede{color:var(--ink-2);max-width:62ch;margin:0 0 28px}
 section{padding:72px 0 8px}
 
-.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.02em}
-.top nav a{font:13px var(--mono);margin-left:18px;color:var(--ink-2);text-decoration:none}
-.top nav a:hover{color:var(--ink)}
-
 /* hero */
 .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding:64px 0 24px}
 .hero h1{font-size:clamp(40px,7vw,76px)}
-.hero h1 span{display:block;font:500 clamp(18px,2.4vw,24px)/1.35 var(--serif);color:var(--ink-2);letter-spacing:0;margin-top:14px}
-.byline{font:15px var(--mono);color:var(--ink-2);margin:18px 0 0}
+.hero h1 span{display:block;font:500 clamp(18px,2.4vw,24px)/1.35 var(--sans);color:var(--ink-2);letter-spacing:0;margin-top:14px}
+.byline{font:15px var(--sans);color:var(--ink-2);margin:18px 0 0}
 .box{border:1.5px solid var(--rule-2);background:var(--sheet);border-radius:6px;padding:22px;position:relative}
-.box::before,.box::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--line)}
-.box::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
-.box::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
 .box h2{font-size:22px;margin-bottom:4px}
 .box > p{color:var(--ink-2);margin:0 0 14px;font-size:15px}
 
@@ -55,25 +48,25 @@ section{padding:72px 0 8px}
 .stds{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--rule-2);border-radius:6px;overflow:hidden}
 .std{padding:16px;border-right:1px solid var(--rule)}
 .std:last-child{border-right:0}
-.std b{display:block;font:700 24px var(--mono)}
+.std b{display:block;font:700 24px var(--sans)}
 .std span{display:block;color:var(--ink-2);font-size:14px}
-.std em{display:inline-block;margin-top:8px;font:600 12px var(--mono);font-style:normal;padding:3px 7px;border-radius:3px;border:1px solid var(--rule-2)}
+.std em{display:inline-block;margin-top:8px;font:600 12px var(--sans);font-style:normal;padding:3px 7px;border-radius:3px;border:1px solid var(--rule-2)}
 .std-1{background:color-mix(in srgb,var(--amber) 16%,transparent)} .std-1 em{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
 .std-3{opacity:.62} .std-3 b{text-decoration:line-through;text-decoration-thickness:2px}
 
 /* progress */
 .progress{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}
-.progress .wrap{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;font:13px var(--mono);color:var(--ink-2)}
+.progress .wrap{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;font:13px var(--sans);color:var(--ink-2)}
 .bar{flex:1;height:8px;border:1px solid var(--rule-2);border-radius:5px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
-.progress button{font:12px var(--mono);background:none;border:1px solid var(--rule-2);color:var(--ink-2);border-radius:3px;padding:3px 8px;cursor:pointer}
+.progress button{font:12px var(--sans);background:none;border:1px solid var(--rule-2);color:var(--ink-2);border-radius:3px;padding:3px 8px;cursor:pointer}
 
 /* the map */
 .map{list-style:none;padding:0;margin:8px 0 0;position:relative}
 .map::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--rule-2)}
 .stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:72px;margin:0 0 28px}
 .stage .node{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;
-  background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font:700 18px var(--mono);z-index:1}
+  background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font:700 18px var(--sans);z-index:1}
 .stage:nth-child(odd) .card{grid-column:1;grid-row:1}
 .stage:nth-child(even) .card{grid-column:2;grid-row:1}
 .stage:nth-child(odd) .spec{grid-column:2;grid-row:1}
@@ -82,14 +75,14 @@ section{padding:72px 0 8px}
 .spec .prove{margin:0 0 12px;font-size:15.5px}
 .design,.ai{border-top:1px dashed var(--rule);padding:10px 0 8px}
 .design p,.ai p{margin:0 0 4px;font-size:14.5px;color:var(--ink-2)}
-.ai b{display:inline-block;min-width:68px;font:600 12px var(--mono);padding:2px 6px;border-radius:3px;margin-right:6px}
+.ai b{display:inline-block;min-width:68px;font:600 12px var(--sans);padding:2px 6px;border-radius:3px;margin-right:6px}
 .ai .hand{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
 .ai .keep{color:var(--ink);background:color-mix(in srgb,var(--amber) 30%,transparent)}
 .flow{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
 .flow li{position:relative;border:1.5px solid var(--rule-2);border-right:0;padding:18px 18px 16px;background:var(--sheet)}
 .flow li:last-child{border-right:1.5px solid var(--rule-2)}
 .flow li:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:20px;height:20px;transform:translateY(-50%) rotate(45deg);border-top:1.5px solid var(--rule-2);border-right:1.5px solid var(--rule-2);background:var(--paper);z-index:1}
-.flow b{display:block;font:600 14px var(--mono);color:var(--line);margin-bottom:4px}
+.flow b{display:block;font:600 14px var(--sans);color:var(--line);margin-bottom:4px}
 .flow h3{font-size:19px;margin-bottom:6px}
 .flow p{margin:0;font-size:14.5px;color:var(--ink-2)}
 .spec ul{margin:0;padding:0;list-style:none;font-size:14.5px}
@@ -102,12 +95,12 @@ section{padding:72px 0 8px}
 .goal{color:var(--ink-2);margin:6px 0 14px}
 .dsa-tag{display:inline-block;white-space:nowrap;margin:2px 0 0 8px;color:var(--good);border:1px solid var(--good);border-radius:3px;padding:1px 6px;letter-spacing:.06em}
 .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
+h4{font:600 14px var(--sans);color:var(--ink-2);margin:0 0 6px}
 .card ul{margin:0;padding:0;list-style:none;font-size:15px}
 .card li{padding:3px 0 3px 16px;position:relative}
-.learn li::before{content:"+";position:absolute;left:0;color:var(--good);font-family:var(--mono)}
+.learn li::before{content:"+";position:absolute;left:0;color:var(--good);font-family:var(--sans)}
 .skip li{color:var(--ink-2)}
-.skip li::before{content:"×";position:absolute;left:0;color:var(--warn);font-family:var(--mono)}
+.skip li::before{content:"×";position:absolute;left:0;color:var(--warn);font-family:var(--sans)}
 .checks{border-top:1px dashed var(--rule);padding-top:10px}
 .count{margin-left:6px;color:var(--good);letter-spacing:0}
 .checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -122,7 +115,7 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
 .job h3{font-size:19px;margin-bottom:6px}
 .job p{margin:0 0 6px;font-size:14.5px;color:var(--ink-2)}
 .job .extra b{color:var(--ink)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:12px var(--mono);color:var(--ink-2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:12px var(--sans);color:var(--ink-2)}
 .door{display:inline-flex;gap:3px}
 .door i{width:14px;height:8px;border:1px solid var(--rule-2);border-radius:2px}
 .door i.on{background:var(--good);border-color:var(--good)}
@@ -136,18 +129,18 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
 
 .projs{grid-template-columns:1fr}
 .proj{display:grid;grid-template-columns:120px 1fr 1.2fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:5px;background:var(--sheet)}
-.proj .lvl{font:500 13px var(--mono);color:var(--ink-2)}
+.proj .lvl{font:500 13px var(--sans);color:var(--ink-2)}
 .proj b{font-size:17px}
 .proj .why{color:var(--ink-2);font-size:14.5px}
-.film{font:600 12px var(--mono);color:var(--on-amber);background:var(--amber);padding:4px 8px;border-radius:3px;text-decoration:none;white-space:nowrap}
+.film{font:600 12px var(--sans);color:var(--on-amber);background:var(--amber);padding:4px 8px;border-radius:3px;text-decoration:none;white-space:nowrap}
 
 .qs{margin:0;padding-left:1.4em;columns:2;column-gap:40px}
 .qs li{break-inside:avoid;margin:0 0 12px;font-size:15.5px}
-.qs li::marker{font-family:var(--mono);color:var(--ink-2)}
+.qs li::marker{font-family:var(--sans);color:var(--ink-2)}
 
 .res{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .res li{padding:10px 0;border-bottom:1px dashed var(--rule);font-size:15.5px}
-.res .tag{font:11px var(--mono);border:1px solid var(--rule-2);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--ink-2)}
+.res .tag{font:11px var(--sans);border:1px solid var(--rule-2);border-radius:3px;padding:1px 6px;margin-left:6px;color:var(--ink-2)}
 .res .why{display:block;color:var(--ink-2);font-size:14px}
 
 .end{margin:72px 0 0;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
@@ -180,10 +173,8 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="5" y="5" width="14" height="14" rx="1.5"/><rect x="9" y="9" width="6" height="6"/>
-<path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>morebyt</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/career/" aria-current="page">Career</a><a href="/blog/">Blog</a><a href="/projects/">Projects</a><a href="/consulting/">Consulting</a><a href="https://www.youtube.com/@morebyt">YouTube</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
+  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
 </div></header>
 <main id="main">
 <div class="wrap">
@@ -192,7 +183,7 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
     <div>
       <p class="kicker">Free, updated 20 Nov 2026</p>
       <h1>C++ Roadmap 2027<span>What to learn, in order. What to skip. Where the jobs actually are.</span></h1>
-      <p class="byline">By Mohammad Reza Bayat, C++ engineer. Videos at <a href="https://www.youtube.com/@morebyt">youtube.com/@morebyt</a></p>
+      <p class="byline">By Mohammad Reza Bayat, software engineer. Videos at <a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">youtube.com/@morebyt</a></p>
     </div>
     <div class="box" id="get">
       <h2>Get the 1-page checklist</h2>
@@ -447,7 +438,7 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
     <p class="kicker">Sheet 4: projects that get you hired</p>
     <h2>Five finished beats eight abandoned</h2>
     <p class="lede">Every project: builds in one command, has tests, runs sanitizers in CI, and has one measured number in the README. Skip to-do apps and tutorial clones.</p>
-    <ul class="projs"><li class="proj"><span class="lvl">Beginner</span><b>Word counter / log analyser</b><span class="why">You finish and ship</span></li><li class="proj"><span class="lvl">Beginner+</span><b>Your own Vector&lt;T&gt;</b><span class="why">Ownership, copy, move</span></li><li class="proj"><span class="lvl">Beginner+</span><b>CHIP-8 emulator</b><span class="why">How a CPU really runs code</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>Memory allocator</b><span class="why">Alignment, fragmentation, measuring</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>HTTP or Redis-style server</b><span class="why">Sockets, non-blocking I/O, safe parsing</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>Thread pool + bounded queue</b><span class="why">Concurrency that&#x27;s actually correct</span></li><li class="proj"><span class="lvl">Strong</span><b>Crash-safe storage engine</b><span class="why">Durability and binary formats</span></li><li class="proj"><span class="lvl">Strong</span><b>Tiny language / compiler</b><span class="why">Holding a whole program in your head</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this">Morebyt series</a></li><li class="proj"><span class="lvl">Strong</span><b>One industry flagship</b><span class="why">You fit the job you want</span></li><li class="proj"><span class="lvl">Any level</span><b>A merged pull request</b><span class="why">You can read code and survive review</span></li></ul>
+    <ul class="projs"><li class="proj"><span class="lvl">Beginner</span><b>Word counter / log analyser</b><span class="why">You finish and ship</span></li><li class="proj"><span class="lvl">Beginner+</span><b>Your own Vector&lt;T&gt;</b><span class="why">Ownership, copy, move</span></li><li class="proj"><span class="lvl">Beginner+</span><b>CHIP-8 emulator</b><span class="why">How a CPU really runs code</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this" target="_blank" rel="noopener">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>Memory allocator</b><span class="why">Alignment, fragmentation, measuring</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this" target="_blank" rel="noopener">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>HTTP or Redis-style server</b><span class="why">Sockets, non-blocking I/O, safe parsing</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this" target="_blank" rel="noopener">Morebyt series</a></li><li class="proj"><span class="lvl">Intermediate</span><b>Thread pool + bounded queue</b><span class="why">Concurrency that&#x27;s actually correct</span></li><li class="proj"><span class="lvl">Strong</span><b>Crash-safe storage engine</b><span class="why">Durability and binary formats</span></li><li class="proj"><span class="lvl">Strong</span><b>Tiny language / compiler</b><span class="why">Holding a whole program in your head</span><a class="film" href="https://www.youtube.com/@morebyt/playlists" title="There is a Morebyt build series for this" target="_blank" rel="noopener">Morebyt series</a></li><li class="proj"><span class="lvl">Strong</span><b>One industry flagship</b><span class="why">You fit the job you want</span></li><li class="proj"><span class="lvl">Any level</span><b>A merged pull request</b><span class="why">You can read code and survive review</span></li></ul>
   </section>
 
   <section id="interview">
@@ -460,7 +451,7 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
   <section id="resources">
     <p class="kicker">Sheet 6: resources</p>
     <h2>The short list</h2>
-    <ul class="res"><li><a href="https://www.learncpp.com" rel="noopener">learncpp.com</a> <span class="tag">Free</span><span class="why">The best structured modern-C++ course</span></li><li><a href="https://en.cppreference.com" rel="noopener">cppreference.com</a> <span class="tag">Free</span><span class="why">The reference — learn to read it</span></li><li><a href="https://godbolt.org" rel="noopener">Compiler Explorer</a> <span class="tag">Free</span><span class="why">See the assembly your code becomes</span></li><li><span class=nm>A Tour of C++, 3rd ed. — Stroustrup</span> <span class="tag">Book</span><span class="why">The shortest complete map of modern C++</span></li><li><span class=nm>Effective Modern C++ — Meyers</span> <span class="tag">Book</span><span class="why">Move semantics, smart pointers, lambdas</span></li><li><span class=nm>A Philosophy of Software Design — Ousterhout</span> <span class="tag">Book</span><span class="why">Short; the best book on keeping design simple</span></li><li><span class=nm>C++ Software Design — Iglberger</span> <span class="tag">Book</span><span class="why">Design in modern C++ terms, for Stages 3–8</span></li><li><span class=nm>C++ Concurrency in Action — Williams</span> <span class="tag">Book</span><span class="why">For Stage 6</span></li><li><a href="https://csapp.cs.cmu.edu/" rel="noopener">Computer Systems: A Programmer&#x27;s Perspective</a> <span class="tag">Book · free labs</span><span class="why">For Stage 5</span></li><li><a href="https://www.youtube.com/@CppCon" rel="noopener">CppCon “Back to Basics” + C++ Weekly</a> <span class="tag">Free</span><span class="why">One-hour talks on each core topic</span></li><li><a href="https://cliutils.gitlab.io/modern-cmake/" rel="noopener">An Introduction to Modern CMake</a> <span class="tag">Free</span><span class="why">CMake without the 2005 habits</span></li><li><a href="https://beej.us/guide/bgnet/" rel="noopener">Beej&#x27;s Guide to Network Programming</a> <span class="tag">Free</span><span class="why">Sockets, for Stage 5</span></li></ul>
+    <ul class="res"><li><a href="https://www.learncpp.com" target="_blank" rel="noopener">learncpp.com</a> <span class="tag">Free</span><span class="why">The best structured modern-C++ course</span></li><li><a href="https://en.cppreference.com" target="_blank" rel="noopener">cppreference.com</a> <span class="tag">Free</span><span class="why">The reference — learn to read it</span></li><li><a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer</a> <span class="tag">Free</span><span class="why">See the assembly your code becomes</span></li><li><span class=nm>A Tour of C++, 3rd ed. — Stroustrup</span> <span class="tag">Book</span><span class="why">The shortest complete map of modern C++</span></li><li><span class=nm>Effective Modern C++ — Meyers</span> <span class="tag">Book</span><span class="why">Move semantics, smart pointers, lambdas</span></li><li><span class=nm>A Philosophy of Software Design — Ousterhout</span> <span class="tag">Book</span><span class="why">Short; the best book on keeping design simple</span></li><li><span class=nm>C++ Software Design — Iglberger</span> <span class="tag">Book</span><span class="why">Design in modern C++ terms, for Stages 3–8</span></li><li><span class=nm>C++ Concurrency in Action — Williams</span> <span class="tag">Book</span><span class="why">For Stage 6</span></li><li><a href="https://csapp.cs.cmu.edu/" target="_blank" rel="noopener">Computer Systems: A Programmer&#x27;s Perspective</a> <span class="tag">Book · free labs</span><span class="why">For Stage 5</span></li><li><a href="https://www.youtube.com/@CppCon" target="_blank" rel="noopener">CppCon “Back to Basics” + C++ Weekly</a> <span class="tag">Free</span><span class="why">One-hour talks on each core topic</span></li><li><a href="https://cliutils.gitlab.io/modern-cmake/" target="_blank" rel="noopener">An Introduction to Modern CMake</a> <span class="tag">Free</span><span class="why">CMake without the 2005 habits</span></li><li><a href="https://beej.us/guide/bgnet/" target="_blank" rel="noopener">Beej&#x27;s Guide to Network Programming</a> <span class="tag">Free</span><span class="why">Sockets, for Stage 5</span></li></ul>
   </section>
 
   <div class="box end">
@@ -502,12 +493,9 @@ h4{font:600 14px var(--mono);color:var(--ink-2);margin:0 0 6px}
 })();
 </script>
 <footer class="site-foot"><div class="wrap">
-  <div class="titleblock">
-    <div><span>Project</span>Morebyt: build it to understand it</div>
-    <div><span>Drawn by</span>Mohammad Reza Bayat</div>
-    <div><span>Videos</span><a href="https://www.youtube.com/@morebyt">youtube.com/@morebyt</a></div>
-    <div><span>Contact</span><a href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
-  </div>
+  <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
+  <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
 </div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),

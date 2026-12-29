@@ -3,8 +3,9 @@
 Source for [morebyt.com](https://morebyt.com): plain HTML/CSS, no framework.
 
 - `public/` is what Cloudflare Pages serves (no build step).
-- `content/site.json` holds what the home page and `/projects` show (current series, episodes, what's next, projects). `scripts/update_home_videos.py` refreshes the episode list from the YouTube playlist.
-- `scripts/build_site.py` generates the home, consulting, blog and 404 pages; `public/assets/site.css` holds the shared design (light and dark).
+- `content/site.json` holds the text of the home page (intro, work, research, omsys, about, profile links), and of `/work`, `/research`, `/about`, `/contact`, `/projects` and `/career`. Empty `dates` and empty link `url` values are left out of the page. `scripts/update_home_videos.py` refreshes the CHIP-8 episode list on `/projects` from the YouTube playlist.
+- `content/home/le1.svg` is the home page figure: the NAFEMS LE1 benchmark solved with omsys (case in `content/home/le1/`), drawn by `tools/le1_mesh_svg.py`. `tools/build_og_home.py` renders the link preview from it.
+- `scripts/build_site.py` generates the home, work, research, about, contact, projects, career, consulting and 404 pages; `public/assets/site.css` holds the shared design (light and dark). The home page lists the 4 newest posts, so rebuild it after adding one.
 - `scripts/build_roadmap.py` generates `public/career/cpp-roadmap/index.html` and `pdf/print.html`, using the header, footer and sign-up form from `build_site.py`.
 - `scripts/build_blog.py` turns `content/blog/<slug>/index.md` (plus its images) into `public/blog/<slug>/`, the blog index and `public/feed.xml`.
 - Each post folder can hold a `cover.svg` (line art, inlined so it follows light/dark mode) or set `cover:` / `cover_alt:` in the front matter to use its own image. The build also renders a 1200x630 `og-<hash>.png` for link previews with the local Chrome.

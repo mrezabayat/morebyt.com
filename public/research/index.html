@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function(){var r=document.documentElement;
+try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
+r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
+</script>
+<title>Research | Mohammad Reza Bayat</title>
+<meta name="description" content="Papers by Mohammad Reza Bayat on pH-sensitive hydrogels, fluid-solid interaction and composite shells under impact.">
+<meta property="og:title" content="Research | Mohammad Reza Bayat">
+<meta property="og:description" content="Papers by Mohammad Reza Bayat on pH-sensitive hydrogels, fluid-solid interaction and composite shells under impact.">
+<meta property="og:url" content="https://morebyt.com/research/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://morebyt.com/research/">
+<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:image" content="https://morebyt.com/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammad Reza Bayat, computational engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://morebyt.com/assets/og-home.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<style>
+.page{padding:var(--s6) 0 var(--s5);max-width:860px}
+.page h1{margin-bottom:var(--s4)}
+.services{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.services h2{font-size:20px;margin-bottom:var(--s2)}
+.services p{margin:0;color:var(--ink-2)}
+.services .fit{margin-top:var(--s2);font-size:16px}
+.steps{margin:var(--s3) 0 0;padding-left:1.4em;max-width:var(--measure)}
+.steps li{margin-bottom:var(--s2);padding-left:6px}
+.steps li::marker{font-family:var(--sans);color:var(--ink-2)}
+.block{margin:var(--s5) 0 0}
+.page h3{font-size:19px;letter-spacing:-.005em}
+.page .about{align-items:start}
+.page .about h2{margin:28px 0 12px}
+.story p{max-width:var(--measure)}
+.contact div{display:grid;grid-template-columns:140px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule)}
+.contact div:last-child{border-bottom:1px solid var(--rule)}
+.contact dt{color:var(--ink-2)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:760px){.services{grid-template-columns:1fr}}
+</style><header class="site-head"><div class="wrap">
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
+  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/" aria-current="page">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+</div></header>
+<main id="main"><div class="wrap"><div class="page">
+
+  <h1>Research</h1>
+  <p class="lede">Models and solvers for soft materials that swell, bend and flow, and for composite shells under impact. Cited 249 times (Google Scholar, December 2026).</p>
+  <section class="block"><h2>Soft materials that swell</h2><ul class="items"><li><a href="https://doi.org/10.1177/1045389x221111536" target="_blank" rel="noopener">Transient swelling of cylindrical hydrogels under coupled extension-torsion: analytical and 3D FEM solutions</a><span>A. Amiri, M. Baniassadi, M. R. Bayat, M. Baghani</span><span>Journal of Intelligent Material Systems and Structures, 2023</span></li><li><a href="https://doi.org/10.1177/1045389x21995880" target="_blank" rel="noopener">A review on swelling theories of pH-sensitive hydrogels</a><span>M. R. Bayat, M. Baghani</span><span>Journal of Intelligent Material Systems and Structures, 2021</span></li><li><a href="https://doi.org/10.1016/j.ijpharm.2020.119030" target="_blank" rel="noopener">Transient swelling response of pH-sensitive hydrogels: a monophasic constitutive model and numerical implementation</a><span>M. R. Bayat, R. Dolatabadi, M. Baghani</span><span>International Journal of Pharmaceutics, 2020</span></li><li><a href="https://doi.org/10.1016/j.ijengsci.2020.103294" target="_blank" rel="noopener">Visco-hyperelastic swelling and mechanical behavior of tough pH-sensitive hydrogels: theory development and numerical implementation</a><span>M. R. Bayat, K. Wang, M. Baghani</span><span>International Journal of Engineering Science, 2020</span></li><li><a href="https://doi.org/10.1142/s1758825119500716" target="_blank" rel="noopener">Fully-coupled transient fluid–solid interaction simulation of the pH-sensitive hydrogel-based microvalve</a><span>M. R. Bayat, M. Baghani</span><span>International Journal of Applied Mechanics, 2019</span></li><li><a href="https://doi.org/10.1007/s10483-019-2478-6" target="_blank" rel="noopener">Swelling-induced finite bending of functionally graded pH-responsive hydrogels: a semi-analytical method</a><span>M. Shojaeifard, M. R. Bayat, M. Baghani</span><span>Applied Mathematics and Mechanics, 2019</span></li><li><a href="https://doi.org/10.1007/s00707-019-02410-1" target="_blank" rel="noopener">A semi-analytical solution for finite bending of a functionally graded hydrogel strip</a><span>M. R. Bayat, A. Kargar-Estahbanaty, M. Baghani</span><span>Acta Mechanica, 2019</span></li><li><a href="https://doi.org/10.24200/sci.2018.20603" target="_blank" rel="noopener">Finite element modeling and design of pH/temperature sensitive hydrogel based biphasic twisting actuators</a><span>M. R. Bayat, M. Baghani</span><span>Scientia Iranica, 2018</span></li></ul></section><section class="block"><h2>Composite shells under impact</h2><ul class="items"><li><a href="https://doi.org/10.1002/pc.23990" target="_blank" rel="noopener">Nonlinear low-velocity impact analysis of functionally graded nanotube-reinforced composite cylindrical shells in thermal environments</a><span>M. R. Bayat, O. Rahmani, M. Mosavi Mashhadi</span><span>Polymer Composites, 2018</span></li><li><a href="https://doi.org/10.1017/aer.2018.104" target="_blank" rel="noopener">Low-velocity impact response of sandwich cylindrical panels with nanotube-reinforced and metal face sheet in thermal environment</a><span>M. R. Bayat, M. Mosavi Mashhadi, O. Rahmani</span><span>The Aeronautical Journal, 2018</span></li></ul></section>
+  <p class="block"><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Citations and the full list on Google Scholar</a></p>
+</div></div></main>
+<footer class="site-foot"><div class="wrap">
+  <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
+  <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
+</div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),
+mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
+function now(){return r.dataset.theme||(mq.matches?'dark':'light');}
+function apply(){var n=now();r.dataset.themeNow=n;
+[].forEach.call(document.querySelectorAll('picture source[data-dark]'),function(s){
+s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-color-scheme: dark)';});
+if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
+if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
+try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();})();
+</script>
+</body>
+</html>

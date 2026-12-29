@@ -8,19 +8,19 @@
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
-<title>260 things to learn in 2027: my list, one a day: Morebyt</title>
+<title>260 things to learn in 2027: my list, one a day | Mohammad Reza Bayat</title>
 <meta name="description" content="My learning list for 2027: 12 themes, 52 weekly questions and 260 small daily topics in C++, systems, security, data and AI agents, with what to read for each.">
-<meta property="og:title" content="260 things to learn in 2027: my list, one a day: Morebyt">
+<meta property="og:title" content="260 things to learn in 2027: my list, one a day | Mohammad Reza Bayat">
 <meta property="og:description" content="My learning list for 2027: 12 themes, 52 weekly questions and 260 small daily topics in C++, systems, security, data and AI agents, with what to read for each.">
 <meta property="og:url" content="https://morebyt.com/blog/learning-list-2027/">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://morebyt.com/blog/learning-list-2027/">
-<meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E151C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:image" content="https://morebyt.com/blog/learning-list-2027/og-c8af01e80a20.png">
 <meta property="og:image:width" content="1200">
@@ -51,12 +51,12 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .prose figure.drawing .t{fill:var(--ink);stroke:none;font-family:var(--mono)}
 .prose figure.drawing .m{fill:var(--ink-2);stroke:none;font-family:var(--mono)}
 .prose figure.diagram a{display:block}
-.prose figure.diagram figcaption{font:13px var(--mono);color:var(--ink-2);margin-top:6px}
+.prose figure.diagram figcaption{font:13px var(--sans);color:var(--ink-2);margin-top:6px}
 @media (min-width:641px){.prose figure.diagram figcaption{display:none}}
-.prose blockquote{border-left:3px solid var(--amber);padding:2px 0 2px var(--s3);color:var(--ink-2)}
+.prose blockquote{border-left:3px solid var(--line);padding:2px 0 2px var(--s3);color:var(--ink-2)}
 .prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-.prose th{font:600 14px var(--mono);color:var(--ink-2);border-bottom-color:var(--rule-2)}
+.prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
 .prose :not(pre)>code{font-size:.84em;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.05em .3em;overflow-wrap:anywhere}
 .prose pre{font:15px/1.55 var(--mono);background:var(--sheet);border:1px solid var(--rule-2);padding:var(--s3);overflow-x:auto;tab-size:4}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
@@ -78,32 +78,27 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .cover{margin:0 0 var(--s4);background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
-.cover::before,.cover::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--line)}
-.cover::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.cover::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .post header{margin-bottom:var(--s5)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--mono);color:var(--ink-2);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
 .prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
 .toc-top{margin:0 0 var(--s5);border:1px solid var(--rule-2);background:var(--sheet)}
-.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--mono);list-style-position:inside}
+.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
 .toc-top nav{padding:0 16px 12px}
 .toc ol{list-style:none;margin:0;padding:0}
 .toc li{margin:0}
-.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--mono)}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--sans)}
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
-.toc-title{font:600 14px var(--mono);color:var(--ink);margin:0 0 10px}
+.toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
 @media (min-width:1100px){
   .post-grid{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:space-between}
   .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
   .toc-top{display:none}
 }
 </style><header class="site-head"><div class="wrap">
-  <a class="mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-<rect x="5" y="5" width="14" height="14" rx="1.5"/><rect x="9" y="9" width="6" height="6"/>
-<path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>morebyt</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/career/">Career</a><a href="/blog/" aria-current="page">Blog</a><a href="/projects/">Projects</a><a href="/consulting/">Consulting</a><a href="https://www.youtube.com/@morebyt">YouTube</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
+  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
 </div></header>
 <main id="main"><div class="wrap post-wrap"><div class="post-grid">
 <article class="post">
@@ -155,7 +150,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Alignment and padding</strong>: why reordering a struct's members can make it smaller.</li>
 <li><strong>RAII</strong>: tying a resource to a scope so cleanup can't be forgotten.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://en.cppreference.com/w/cpp/language/lifetime">Object lifetime</a> and <a href="https://en.cppreference.com/w/cpp/language/raii">RAII</a> on cppreference.</p>
+<p><strong>Read:</strong> <a href="https://en.cppreference.com/w/cpp/language/lifetime" target="_blank" rel="noopener">Object lifetime</a> and <a href="https://en.cppreference.com/w/cpp/language/raii" target="_blank" rel="noopener">RAII</a> on cppreference.</p>
 <p><strong>Ask when reviewing:</strong> For every resource, can I point at the line that releases it, including when an exception is thrown?</p>
 <h3 id="week-2-11-january-copy-and-move">Week 2, 11 January: Copy and move</h3>
 <p><em>When does C++ copy my object, and how would I notice?</em></p>
@@ -166,7 +161,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Copy elision</strong>: the copies that never happen.</li>
 <li><strong>Rule of zero, rule of five</strong>: when to write none of them and when to write all.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://en.cppreference.com/w/cpp/language/value_category">Value categories</a> and <a href="https://en.cppreference.com/w/cpp/language/rule_of_three">the rule of three/five/zero</a>.</p>
+<p><strong>Read:</strong> <a href="https://en.cppreference.com/w/cpp/language/value_category" target="_blank" rel="noopener">Value categories</a> and <a href="https://en.cppreference.com/w/cpp/language/rule_of_three" target="_blank" rel="noopener">the rule of three/five/zero</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is there a copy in a hot loop, or a class with a destructor and no thought about copying?</p>
 <h3 id="week-3-18-january-who-owns-it">Week 3, 18 January: Who owns it</h3>
 <p><em>How can I tell from a function signature who has to clean up?</em></p>
@@ -177,7 +172,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong><code>string_view</code> and <code>span</code></strong>: fast views that dangle easily.</li>
 <li><strong>Iterator invalidation</strong>: what <code>push_back</code> does to the pointers I already hold.</li>
 </ol>
-<p><strong>Read:</strong> the resource management section of the <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource">C++ Core Guidelines</a>.</p>
+<p><strong>Read:</strong> the resource management section of the <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource" target="_blank" rel="noopener">C++ Core Guidelines</a>.</p>
 <p><strong>Ask when reviewing:</strong> Why is this a <code>shared_ptr</code>? If nobody can say, nobody decided who owns it.</p>
 <h3 id="week-4-25-january-undefined-behaviour">Week 4, 25 January: Undefined behaviour</h3>
 <p><em>Why does the wrong program sometimes print the right answer?</em></p>
@@ -188,7 +183,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Uninitialised reads</strong>: why the bug disappears in the debugger.</li>
 <li><strong>ASan and UBSan</strong>: breaking code on purpose and reading the report.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html">What every C programmer should know about undefined behavior</a> and the <a href="https://github.com/google/sanitizers/wiki/AddressSanitizer">AddressSanitizer wiki</a>.</p>
+<p><strong>Read:</strong> <a href="https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html" target="_blank" rel="noopener">What every C programmer should know about undefined behavior</a> and the <a href="https://github.com/google/sanitizers/wiki/AddressSanitizer" target="_blank" rel="noopener">AddressSanitizer wiki</a>.</p>
 <p><strong>Ask when reviewing:</strong> Did the tests run with sanitizers on? "It passed" means much less without them.</p>
 <h2 id="february-from-source-code-to-a-running-program">February: From source code to a running program</h2>
 <p>Build errors, strange crashes and "it works on my machine" live here, and an agent guesses at them badly when I can't steer it.</p>
@@ -201,7 +196,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>The one definition rule</strong>: and what <code>inline</code> really means today.</li>
 <li><strong>Name mangling and ABI</strong>: why two compilers may not agree.</li>
 </ol>
-<p><strong>Read:</strong> Ian Lance Taylor's <a href="https://www.airs.com/blog/archives/38">series on linkers</a>.</p>
+<p><strong>Read:</strong> Ian Lance Taylor's <a href="https://www.airs.com/blog/archives/38" target="_blank" rel="noopener">series on linkers</a>.</p>
 <p><strong>Ask when reviewing:</strong> Did the agent fix the cause of the linker error, or move code around until it went away?</p>
 <h3 id="week-6-8-february-before-main">Week 6, 8 February: Before <code>main</code></h3>
 <p><em>What runs before my first line does?</em></p>
@@ -212,7 +207,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Static initialisation</strong>: the order problem between files.</li>
 <li><strong>From power button to kernel</strong>: firmware, bootloader and the first kernel code.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://man7.org/linux/man-pages/man5/elf.5.html">ELF</a> and <a href="https://man7.org/linux/man-pages/man8/ld.so.8.html">ld.so</a> manual pages.</p>
+<p><strong>Read:</strong> the <a href="https://man7.org/linux/man-pages/man5/elf.5.html" target="_blank" rel="noopener">ELF</a> and <a href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener">ld.so</a> manual pages.</p>
 <p><strong>Ask when reviewing:</strong> Does a global object depend on another global in a different file?</p>
 <h3 id="week-7-15-february-reading-assembly">Week 7, 15 February: Reading assembly</h3>
 <p><em>Can I tell what the compiler did with my code?</em></p>
@@ -223,7 +218,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>What <code>-O2</code> changes</strong>: the same function before and after.</li>
 <li><strong>Inlining</strong>: why small functions are often free.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://godbolt.org">Compiler Explorer</a> with the <a href="https://www.felixcloutier.com/x86/">x86 instruction reference</a> open next to it.</p>
+<p><strong>Read:</strong> <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer</a> with the <a href="https://www.felixcloutier.com/x86/" target="_blank" rel="noopener">x86 instruction reference</a> open next to it.</p>
 <p><strong>Ask when reviewing:</strong> Is this "optimisation" different in the compiled output, or only harder to read?</p>
 <h3 id="week-8-22-february-ai-the-agent-loop">Week 8, 22 February: AI: the agent loop</h3>
 <p><em>What is a coding agent, once I take the magic away?</em></p>
@@ -234,7 +229,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>The context window</strong>: what fits, and what gets lost.</li>
 <li><strong>A small agent of my own</strong>: read a file, edit a file, run a command.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://ampcode.com/how-to-build-an-agent">How to build an agent</a> and <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>.</p>
+<p><strong>Read:</strong> <a href="https://ampcode.com/how-to-build-an-agent" target="_blank" rel="noopener">How to build an agent</a> and <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>.</p>
 <p><strong>Ask when reviewing:</strong> When my agent goes wrong, was it the instructions, the context, or a tool that gave it a poor answer?</p>
 <h2 id="march-knowing-that-code-works">March: Knowing that code works</h2>
 <p>This is the month that helps most with AI. If I can't check the result, more code only means more risk.</p>
@@ -247,7 +242,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Integration tests</strong>: the bugs that only live between the parts.</li>
 <li><strong>Coverage</strong>: what 90% does and doesn't tell me.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://abseil.io/resources/swe-book/html/ch12.html">unit testing chapter</a> of <em>Software Engineering at Google</em>.</p>
+<p><strong>Read:</strong> the <a href="https://abseil.io/resources/swe-book/html/ch12.html" target="_blank" rel="noopener">unit testing chapter</a> of <em>Software Engineering at Google</em>.</p>
 <p><strong>Ask when reviewing:</strong> If I break the code on purpose, does one of the agent's tests go red?</p>
 <h3 id="week-10-8-march-finding-what-i-didnt-think-of">Week 10, 8 March: Finding what I didn't think of</h3>
 <p><em>How do I test cases I can't imagine?</em></p>
@@ -258,7 +253,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Flaky tests</strong>: where they come from and why rerunning isn't a fix.</li>
 <li><strong>Static analysis</strong>: what clang-tidy catches without running anything.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://hypothesis.works/articles/what-is-property-based-testing/">What is property-based testing?</a> and the <a href="https://llvm.org/docs/LibFuzzer.html">libFuzzer docs</a>.</p>
+<p><strong>Read:</strong> <a href="https://hypothesis.works/articles/what-is-property-based-testing/" target="_blank" rel="noopener">What is property-based testing?</a> and the <a href="https://llvm.org/docs/LibFuzzer.html" target="_blank" rel="noopener">libFuzzer docs</a>.</p>
 <p><strong>Ask when reviewing:</strong> Did the agent weaken or delete a test to get to green?</p>
 <h3 id="week-11-15-march-debugging">Week 11, 15 March: Debugging</h3>
 <p><em>How do I find the cause without guessing?</em></p>
@@ -269,7 +264,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong><code>git bisect</code></strong>: finding the commit that broke it in a few steps.</li>
 <li><strong>How a debugger works</strong>: the one-byte trick behind a breakpoint.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://eli.thegreenplace.net/2011/01/27/how-debuggers-work-part-2-breakpoints">How debuggers work</a> and the <a href="https://git-scm.com/docs/git-bisect"><code>git bisect</code> docs</a>.</p>
+<p><strong>Read:</strong> <a href="https://eli.thegreenplace.net/2011/01/27/how-debuggers-work-part-2-breakpoints" target="_blank" rel="noopener">How debuggers work</a> and the <a href="https://git-scm.com/docs/git-bisect" target="_blank" rel="noopener"><code>git bisect</code> docs</a>.</p>
 <p><strong>Ask when reviewing:</strong> Can the agent show me the cause, or only a change after which the symptom stopped?</p>
 <h3 id="week-12-22-march-reviewing-code-i-didnt-write">Week 12, 22 March: Reviewing code I didn't write</h3>
 <p><em>How do I review a big change without just skimming it?</em></p>
@@ -280,7 +275,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Duplicated logic</strong>: the helper that already existed.</li>
 <li><strong>Safe refactoring</strong>: small steps with the behaviour pinned down.</li>
 </ol>
-<p><strong>Read:</strong> Google's <a href="https://google.github.io/eng-practices/review/reviewer/">guide for reviewers</a> and the <a href="https://abseil.io/resources/swe-book/html/ch09.html">code review chapter</a>.</p>
+<p><strong>Read:</strong> Google's <a href="https://google.github.io/eng-practices/review/reviewer/" target="_blank" rel="noopener">guide for reviewers</a> and the <a href="https://abseil.io/resources/swe-book/html/ch09.html" target="_blank" rel="noopener">code review chapter</a>.</p>
 <p><strong>Ask when reviewing:</strong> Could I explain this change to a colleague without opening it again?</p>
 <h3 id="week-13-29-march-ai-evals">Week 13, 29 March: AI: evals</h3>
 <p><em>How do I know a new prompt or model is better, and not just different?</em></p>
@@ -291,7 +286,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Noise</strong>: why one good run proves nothing.</li>
 <li><strong>A tiny eval of my own</strong>: ten tasks, two prompts, one table.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>.</p>
+<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>.</p>
 <p><strong>Ask when reviewing:</strong> Am I judging this setup on a measured set of tasks or on the last answer I liked?</p>
 <h2 id="april-concurrency">April: Concurrency</h2>
 <p>Generated threading code often looks right and passes its tests. These bugs show up later, on someone else's machine.</p>
@@ -304,7 +299,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>What a thread costs</strong>: its stack, its creation, and why thousands hurt.</li>
 <li><strong>Interrupts and timers</strong>: how the kernel takes the CPU back.</li>
 </ol>
-<p><strong>Read:</strong> the virtualisation and concurrency parts of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>.</p>
+<p><strong>Read:</strong> the virtualisation and concurrency parts of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener"><em>Operating Systems: Three Easy Pieces</em></a>.</p>
 <p><strong>Ask when reviewing:</strong> Does this need threads at all?</p>
 <h3 id="week-15-12-april-locks">Week 15, 12 April: Locks</h3>
 <p><em>Why does adding a lock sometimes make things worse?</em></p>
@@ -315,7 +310,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Deadlock</strong>: and why lock order fixes it.</li>
 <li><strong>Condition variables</strong>: and why they wake up for no reason.</li>
 </ol>
-<p><strong>Read:</strong> the lock chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Three Easy Pieces</em></a> and <a href="https://man7.org/linux/man-pages/man7/futex.7.html">futex(7)</a>.</p>
+<p><strong>Read:</strong> the lock chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener"><em>Three Easy Pieces</em></a> and <a href="https://man7.org/linux/man-pages/man7/futex.7.html" target="_blank" rel="noopener">futex(7)</a>.</p>
 <p><strong>Ask when reviewing:</strong> For each piece of shared data, which lock protects it, and is that written down?</p>
 <h3 id="week-16-19-april-atomics">Week 16, 19 April: Atomics</h3>
 <p><em>Why can another thread see my writes in a different order?</em></p>
@@ -326,7 +321,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>ThreadSanitizer</strong>: finding a race I planted.</li>
 <li><strong>A bounded queue</strong>: putting the month together.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://preshing.com/20120913/acquire-and-release-semantics/">Acquire and release semantics</a> and the <a href="https://github.com/google/sanitizers/wiki/ThreadSanitizerCppManual">ThreadSanitizer manual</a>.</p>
+<p><strong>Read:</strong> <a href="https://preshing.com/20120913/acquire-and-release-semantics/" target="_blank" rel="noopener">Acquire and release semantics</a> and the <a href="https://github.com/google/sanitizers/wiki/ThreadSanitizerCppManual" target="_blank" rel="noopener">ThreadSanitizer manual</a>.</p>
 <p><strong>Ask when reviewing:</strong> If I see <code>memory_order_relaxed</code>, is there a reason next to it that I can follow?</p>
 <h3 id="week-17-26-april-ai-tools-and-mcp">Week 17, 26 April: AI: tools and MCP</h3>
 <p><em>How do I give an agent a tool it uses well?</em></p>
@@ -337,7 +332,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>A small MCP server</strong>: one useful tool from my own work.</li>
 <li><strong>How many tools</strong>: why adding more can make an agent worse.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing tools for agents</a> and the <a href="https://modelcontextprotocol.io/specification/latest">MCP specification</a>.</p>
+<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents</a> and the <a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener">MCP specification</a>.</p>
 <p><strong>Ask when reviewing:</strong> If the agent keeps misusing a tool, have I read the description the way a stranger would?</p>
 <h2 id="may-virtual-memory-and-security">May: Virtual memory and security</h2>
 <p>The first half explains what a pointer really is. The second half is about code that works perfectly for the user and also for the attacker.</p>
@@ -350,7 +345,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong><code>mmap</code></strong>: a file that looks like an array.</li>
 <li><strong>Copy-on-write</strong>: how <code>fork</code> copies a process without copying it.</li>
 </ol>
-<p><strong>Read:</strong> the paging chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Three Easy Pieces</em></a> and <a href="https://man7.org/linux/man-pages/man2/mmap.2.html">mmap(2)</a>.</p>
+<p><strong>Read:</strong> the paging chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener"><em>Three Easy Pieces</em></a> and <a href="https://man7.org/linux/man-pages/man2/mmap.2.html" target="_blank" rel="noopener">mmap(2)</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is memory allocated and touched once, or again and again inside the loop?</p>
 <h3 id="week-19-10-may-when-memory-runs-out">Week 19, 10 May: When memory runs out</h3>
 <p><em>Why does the system say I'm using far more memory than I am?</em></p>
@@ -361,7 +356,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Swap and the OOM killer</strong>: who gets killed, and why.</li>
 <li><strong>Huge pages</strong>: when bigger is faster.</li>
 </ol>
-<p><strong>Read:</strong> the kernel's <a href="https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html">memory management concepts</a>.</p>
+<p><strong>Read:</strong> the kernel's <a href="https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html" target="_blank" rel="noopener">memory management concepts</a>.</p>
 <p><strong>Ask when reviewing:</strong> What happens to this code when the input is a hundred times bigger?</p>
 <h3 id="week-20-17-may-memory-attacks">Week 20, 17 May: Memory attacks</h3>
 <p><em>How does a small mistake become a break-in?</em></p>
@@ -372,7 +367,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>ASLR</strong>: why addresses change on every run.</li>
 <li><strong>Return-oriented programming</strong>: how attackers got around all that.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://phrack.org/issues/49/14">Smashing the stack for fun and profit</a>, then the defences that came after it.</p>
+<p><strong>Read:</strong> <a href="https://phrack.org/issues/49/14" target="_blank" rel="noopener">Smashing the stack for fun and profit</a>, then the defences that came after it.</p>
 <p><strong>Ask when reviewing:</strong> Does any length or index come from outside, and where is it checked?</p>
 <h3 id="week-21-24-may-application-security">Week 21, 24 May: Application security</h3>
 <p><em>What does working but insecure code look like?</em></p>
@@ -383,7 +378,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Secrets</strong>: keeping keys out of code, logs and prompts.</li>
 <li><strong>Dependencies</strong>: what I'm trusting when I add a package.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> and the matching <a href="https://cheatsheetseries.owasp.org/">cheat sheets</a>.</p>
+<p><strong>Read:</strong> the <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a> and the matching <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">cheat sheets</a>.</p>
 <p><strong>Ask when reviewing:</strong> Does the server check permission on this request, or does it trust the button being hidden?</p>
 <h3 id="week-22-31-may-ai-prompt-injection">Week 22, 31 May: AI: prompt injection</h3>
 <p><em>What if the web page my agent reads is talking to my agent?</em></p>
@@ -394,7 +389,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Least privilege for agents</strong>: giving it only what this task needs.</li>
 <li><strong>Attacking my own agent</strong>: and writing down what got through.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a> and the <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM applications</a>.</p>
+<p><strong>Read:</strong> <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta</a> and the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM applications</a>.</p>
 <p><strong>Ask when reviewing:</strong> What's the worst thing this agent could do with the access it has right now?</p>
 <h2 id="june-linux-underneath">June: Linux underneath</h2>
 <p>Containers, shells and agent sandboxes are all built from the same few kernel features.</p>
@@ -407,7 +402,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>File descriptors</strong>: the small numbers behind files, sockets and pipes.</li>
 <li><strong>Pipes and redirection</strong>: building <code>ls | wc</code> by hand.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man2/syscalls.2.html">syscalls(2)</a> and the process chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Three Easy Pieces</em></a>.</p>
+<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener">syscalls(2)</a> and the process chapters of <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener"><em>Three Easy Pieces</em></a>.</p>
 <p><strong>Ask when reviewing:</strong> Is every return value checked, and every descriptor closed?</p>
 <h3 id="week-24-14-june-signals-and-files">Week 24, 14 June: Signals and files</h3>
 <p><em>If <code>write</code> succeeded, is my data safe?</em></p>
@@ -418,7 +413,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong><code>fsync</code></strong>: the difference between written and saved.</li>
 <li><strong>Journaling</strong>: how a filesystem survives a power cut.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man7/signal.7.html">signal(7)</a> and Dan Luu's <a href="https://danluu.com/file-consistency/">Files are hard</a>.</p>
+<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7)</a> and Dan Luu's <a href="https://danluu.com/file-consistency/" target="_blank" rel="noopener">Files are hard</a>.</p>
 <p><strong>Ask when reviewing:</strong> If the power goes at this line, what does the user find afterwards?</p>
 <h3 id="week-25-21-june-what-a-container-is">Week 25, 21 June: What a container is</h3>
 <p><em>What is Docker actually doing?</em></p>
@@ -429,7 +424,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Seccomp</strong>: choosing which system calls are allowed.</li>
 <li><strong>A container by hand</strong>: a few commands, no Docker.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">namespaces(7)</a> and <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html">cgroups(7)</a>.</p>
+<p><strong>Read:</strong> <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener">namespaces(7)</a> and <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html" target="_blank" rel="noopener">cgroups(7)</a>.</p>
 <p><strong>Ask when reviewing:</strong> Does this container run as root because it has to, or because nobody asked?</p>
 <h3 id="week-26-28-june-ai-sandboxing-an-agent">Week 26, 28 June: AI: sandboxing an agent</h3>
 <p><em>How do I let an agent run commands without worrying?</em></p>
@@ -440,7 +435,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Worktrees</strong>: giving each agent its own copy of the repo.</li>
 <li><strong>Approvals</strong>: which actions should always wait for me.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/claude-code-sandboxing">Claude Code sandboxing</a>.</p>
+<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" target="_blank" rel="noopener">Claude Code sandboxing</a>.</p>
 <p><strong>Ask when reviewing:</strong> Am I approving commands because I read them, or because I'm tired of the question?</p>
 <h2 id="july-performance">July: Performance</h2>
 <p>"I made it faster" is a claim. This month is about asking for the number.</p>
@@ -453,7 +448,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Branch prediction</strong>: sorted data and the famous surprise.</li>
 <li><strong>SIMD</strong>: one instruction, many numbers.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://people.freebsd.org/~lstewart/articles/cpumemory.pdf">What every programmer should know about memory</a>, the cache sections.</p>
+<p><strong>Read:</strong> <a href="https://people.freebsd.org/~lstewart/articles/cpumemory.pdf" target="_blank" rel="noopener">What every programmer should know about memory</a>, the cache sections.</p>
 <p><strong>Ask when reviewing:</strong> Does the data layout fit the loop that uses it most?</p>
 <h3 id="week-28-12-july-allocators">Week 28, 12 July: Allocators</h3>
 <p><em>Where does <code>malloc</code> get its memory?</em></p>
@@ -464,7 +459,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Arenas</strong>: freeing everything at once.</li>
 <li><strong><code>std::pmr</code></strong>: changing the allocator without changing the container.</li>
 </ol>
-<p><strong>Read:</strong> glibc's <a href="https://sourceware.org/glibc/wiki/MallocInternals">malloc internals</a>.</p>
+<p><strong>Read:</strong> glibc's <a href="https://sourceware.org/glibc/wiki/MallocInternals" target="_blank" rel="noopener">malloc internals</a>.</p>
 <p><strong>Ask when reviewing:</strong> How many allocations happen per request, and has anyone counted?</p>
 <h3 id="week-29-19-july-measuring">Week 29, 19 July: Measuring</h3>
 <p><em>How do I measure without fooling myself?</em></p>
@@ -475,7 +470,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Percentiles</strong>: why the average hides the pain.</li>
 <li><strong>Amdahl's law</strong>: when making a part faster doesn't matter.</li>
 </ol>
-<p><strong>Read:</strong> Brendan Gregg on <a href="https://www.brendangregg.com/perf.html">perf</a> and <a href="https://www.brendangregg.com/flamegraphs.html">flame graphs</a>, plus the <a href="https://github.com/google/benchmark/blob/main/docs/user_guide.md">Google Benchmark guide</a>.</p>
+<p><strong>Read:</strong> Brendan Gregg on <a href="https://www.brendangregg.com/perf.html" target="_blank" rel="noopener">perf</a> and <a href="https://www.brendangregg.com/flamegraphs.html" target="_blank" rel="noopener">flame graphs</a>, plus the <a href="https://github.com/google/benchmark/blob/main/docs/user_guide.md" target="_blank" rel="noopener">Google Benchmark guide</a>.</p>
 <p><strong>Ask when reviewing:</strong> Where's the before and after, on the same machine, with a realistic input?</p>
 <h3 id="week-30-26-july-ai-how-the-model-works">Week 30, 26 July: AI: how the model works</h3>
 <p><em>What happens between my prompt and the next word?</em></p>
@@ -486,7 +481,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Sampling</strong>: temperature, and why the same prompt gives different answers.</li>
 <li><strong>Training</strong>: loss and gradient descent, in one small example.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://jalammar.github.io/illustrated-transformer/">The illustrated transformer</a> and <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>.</p>
+<p><strong>Read:</strong> <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The illustrated transformer</a> and <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">nanoGPT</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is the model giving me something it can know, or something that only sounds likely?</p>
 <h2 id="august-languages-and-compilers">August: Languages and compilers</h2>
 <p>A compiler is a good place to practise design: clear stages, clear data between them.</p>
@@ -499,7 +494,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Operator precedence</strong>: why <code>2 + 3 * 4</code> is 14.</li>
 <li><strong>The syntax tree</strong>: choosing the types that hold it.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://craftinginterpreters.com/contents.html"><em>Crafting Interpreters</em></a>, the scanning and parsing chapters.</p>
+<p><strong>Read:</strong> <a href="https://craftinginterpreters.com/contents.html" target="_blank" rel="noopener"><em>Crafting Interpreters</em></a>, the scanning and parsing chapters.</p>
 <p><strong>Ask when reviewing:</strong> Is this parser doing something a regular expression can't, or the other way round?</p>
 <h3 id="week-32-9-august-giving-code-a-meaning">Week 32, 9 August: Giving code a meaning</h3>
 <p><em>How does the compiler know I made a mistake?</em></p>
@@ -510,7 +505,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>A tree-walking interpreter</strong>: the simplest thing that runs.</li>
 <li><strong>Closures</strong>: where a captured variable lives.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://craftinginterpreters.com/contents.html"><em>Crafting Interpreters</em></a>, from evaluating expressions to resolving and binding.</p>
+<p><strong>Read:</strong> <a href="https://craftinginterpreters.com/contents.html" target="_blank" rel="noopener"><em>Crafting Interpreters</em></a>, from evaluating expressions to resolving and binding.</p>
 <p><strong>Ask when reviewing:</strong> Could a stronger type have made this bug impossible to write?</p>
 <h3 id="week-33-16-august-making-it-fast">Week 33, 16 August: Making it fast</h3>
 <p><em>How does a tree become machine code?</em></p>
@@ -521,7 +516,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Register allocation</strong>: too many values, too few registers.</li>
 <li><strong>JIT compilation</strong>: compiling while running.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://llvm.org/docs/tutorial/">LLVM tutorial</a>.</p>
+<p><strong>Read:</strong> the <a href="https://llvm.org/docs/tutorial/" target="_blank" rel="noopener">LLVM tutorial</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is this hand optimisation something the compiler already does?</p>
 <h3 id="week-34-23-august-runtimes">Week 34, 23 August: Runtimes</h3>
 <p><em>What is my language doing behind my back?</em></p>
@@ -532,7 +527,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Exceptions</strong>: what unwinding does and costs.</li>
 <li><strong>Coroutines</strong>: a function that can pause.</li>
 </ol>
-<p><strong>Read:</strong> the garbage collection chapter of <a href="https://craftinginterpreters.com/garbage-collection.html"><em>Crafting Interpreters</em></a>.</p>
+<p><strong>Read:</strong> the garbage collection chapter of <a href="https://craftinginterpreters.com/garbage-collection.html" target="_blank" rel="noopener"><em>Crafting Interpreters</em></a>.</p>
 <p><strong>Ask when reviewing:</strong> Which hidden costs does this code have in the language it's written in?</p>
 <h3 id="week-35-30-august-ai-giving-it-the-right-context">Week 35, 30 August: AI: giving it the right context</h3>
 <p><em>Why does the same agent do well in one repo and badly in another?</em></p>
@@ -543,7 +538,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Compaction</strong>: what a summary loses on a long task.</li>
 <li><strong>A repo that's easy for agents</strong>: one command to build, one to test.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a> and <a href="https://agents.md/">agents.md</a>.</p>
+<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">Contextual retrieval</a> and <a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a>.</p>
 <p><strong>Ask when reviewing:</strong> What did the agent not know that I assumed it knew?</p>
 <h2 id="september-networks">September: Networks</h2>
 <p>Generated network code tends to assume the network works. It's worth knowing all the ways it doesn't.</p>
@@ -556,7 +551,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Congestion control</strong>: being polite to everyone else.</li>
 <li><strong>UDP</strong>: when nothing is better.</li>
 </ol>
-<p><strong>Read:</strong> the TCP and UDP chapters of <a href="https://hpbn.co/"><em>High Performance Browser Networking</em></a>.</p>
+<p><strong>Read:</strong> the TCP and UDP chapters of <a href="https://hpbn.co/" target="_blank" rel="noopener"><em>High Performance Browser Networking</em></a>.</p>
 <p><strong>Ask when reviewing:</strong> Does the code treat a <code>read</code> as a whole message? TCP doesn't promise that.</p>
 <h3 id="week-37-13-september-from-a-name-to-a-page">Week 37, 13 September: From a name to a page</h3>
 <p><em>What happens after I press Enter?</em></p>
@@ -567,7 +562,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>HTTP/1.1 and HTTP/2</strong>: one request at a time, or many.</li>
 <li><strong>HTTP/3 and QUIC</strong>: leaving TCP behind.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://tls13.xargs.org/">The illustrated TLS 1.3 connection</a> and the HTTP chapters of <a href="https://hpbn.co/"><em>High Performance Browser Networking</em></a>.</p>
+<p><strong>Read:</strong> <a href="https://tls13.xargs.org/" target="_blank" rel="noopener">The illustrated TLS 1.3 connection</a> and the HTTP chapters of <a href="https://hpbn.co/" target="_blank" rel="noopener"><em>High Performance Browser Networking</em></a>.</p>
 <p><strong>Ask when reviewing:</strong> Has anyone turned off certificate checks "just to make it work"?</p>
 <h3 id="week-38-20-september-many-clients-at-once">Week 38, 20 September: Many clients at once</h3>
 <p><em>How does one server handle ten thousand connections?</em></p>
@@ -578,7 +573,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong><code>io_uring</code></strong>: sharing a queue with the kernel.</li>
 <li><strong>Backpressure</strong>: what to do when the client is slow.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://beej.us/guide/bgnet/">Beej's guide to network programming</a> and <a href="https://man7.org/linux/man-pages/man7/epoll.7.html">epoll(7)</a>.</p>
+<p><strong>Read:</strong> <a href="https://beej.us/guide/bgnet/" target="_blank" rel="noopener">Beej's guide to network programming</a> and <a href="https://man7.org/linux/man-pages/man7/epoll.7.html" target="_blank" rel="noopener">epoll(7)</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is there a limit on every queue, buffer and connection count?</p>
 <h3 id="week-39-27-september-ai-agents-in-production">Week 39, 27 September: AI: agents in production</h3>
 <p><em>What changes when other people depend on the agent?</em></p>
@@ -589,7 +584,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Tracing an agent</strong>: every model call and tool call, with its cost.</li>
 <li><strong>Failure</strong>: what the user sees when the model is wrong or down.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry on traces</a> and the prompt caching docs of the model I use.</p>
+<p><strong>Read:</strong> <a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry on traces</a> and the prompt caching docs of the model I use.</p>
 <p><strong>Ask when reviewing:</strong> If a user reports a bad answer, can I see exactly what the model saw?</p>
 <h2 id="october-data">October: Data</h2>
 <p>Bad code can be redeployed. Bad data stays.</p>
@@ -602,7 +597,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>The write-ahead log</strong>: how it survives a crash.</li>
 <li><strong>Indexes</strong>: what they speed up and what they slow down.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://use-the-index-luke.com/">Use the index, Luke</a> and PostgreSQL on <a href="https://www.postgresql.org/docs/current/wal-intro.html">write-ahead logging</a>.</p>
+<p><strong>Read:</strong> <a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use the index, Luke</a> and PostgreSQL on <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener">write-ahead logging</a>.</p>
 <p><strong>Ask when reviewing:</strong> Which index does this new query use?</p>
 <h3 id="week-41-11-october-transactions">Week 41, 11 October: Transactions</h3>
 <p><em>What can go wrong when two users click at once?</em></p>
@@ -613,7 +608,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Locks and deadlocks</strong>: in the database this time.</li>
 <li><strong>Safe migrations</strong>: changing a table while people use it.</li>
 </ol>
-<p><strong>Read:</strong> PostgreSQL on <a href="https://www.postgresql.org/docs/current/transaction-iso.html">transaction isolation</a>.</p>
+<p><strong>Read:</strong> PostgreSQL on <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">transaction isolation</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is there a read, a decision and a write that should be one transaction?</p>
 <h3 id="week-42-18-october-queries">Week 42, 18 October: Queries</h3>
 <p><em>Why is this query slow only in production?</em></p>
@@ -624,7 +619,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Connection pools</strong>: why opening a connection is expensive.</li>
 <li><strong>Column stores</strong>: why analytics databases look different.</li>
 </ol>
-<p><strong>Read:</strong> PostgreSQL on <a href="https://www.postgresql.org/docs/current/using-explain.html">using EXPLAIN</a>.</p>
+<p><strong>Read:</strong> PostgreSQL on <a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener">using EXPLAIN</a>.</p>
 <p><strong>Ask when reviewing:</strong> How many queries does this page run, and does it grow with the data?</p>
 <h3 id="week-43-25-october-ai-making-models-fast">Week 43, 25 October: AI: making models fast</h3>
 <p><em>Where does the time go when a model answers?</em></p>
@@ -635,7 +630,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Quantisation</strong>: smaller numbers, and what they cost in quality.</li>
 <li><strong>Running a model locally</strong>: llama.cpp, with measured numbers.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and the <a href="https://arxiv.org/abs/2309.06180">vLLM paper</a>.</p>
+<p><strong>Read:</strong> <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> and the <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">vLLM paper</a>.</p>
 <p><strong>Ask when reviewing:</strong> Does this task need the biggest model, and have I measured a smaller one?</p>
 <h2 id="november-systems-that-fail-in-parts">November: Systems that fail in parts</h2>
 <p>On one machine, things work or they don't. Across several, they also half work.</p>
@@ -648,7 +643,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Circuit breakers</strong>: knowing when to stop asking.</li>
 <li><strong>Rate limiting</strong>: protecting a service from its friends.</li>
 </ol>
-<p><strong>Read:</strong> Amazon on <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">timeouts, retries and backoff with jitter</a>.</p>
+<p><strong>Read:</strong> Amazon on <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noopener">timeouts, retries and backoff with jitter</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is it safe to retry this call, or could we charge someone twice?</p>
 <h3 id="week-45-8-november-data-in-many-places">Week 45, 8 November: Data in many places</h3>
 <p><em>Which copy is right?</em></p>
@@ -659,7 +654,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>The CAP theorem</strong>: what it says and what it doesn't.</li>
 <li><strong>Caching</strong>: and the hard part, throwing things away.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://jepsen.io/consistency">Jepsen's map of consistency models</a>.</p>
+<p><strong>Read:</strong> <a href="https://jepsen.io/consistency" target="_blank" rel="noopener">Jepsen's map of consistency models</a>.</p>
 <p><strong>Ask when reviewing:</strong> How old can this cached value be, and who decided that was fine?</p>
 <h3 id="week-46-15-november-agreeing">Week 46, 15 November: Agreeing</h3>
 <p><em>How do machines agree when any of them can disappear?</em></p>
@@ -670,7 +665,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Distributed locks</strong>: and why they need a fencing token.</li>
 <li><strong>Sagas and the outbox</strong>: when one transaction can't cover it all.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://raft.github.io/">Raft site</a> and Martin Kleppmann on <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">distributed locking</a>.</p>
+<p><strong>Read:</strong> the <a href="https://raft.github.io/" target="_blank" rel="noopener">Raft site</a> and Martin Kleppmann on <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank" rel="noopener">distributed locking</a>.</p>
 <p><strong>Ask when reviewing:</strong> Is this using wall-clock time to decide who wins?</p>
 <h3 id="week-47-22-november-running-it">Week 47, 22 November: Running it</h3>
 <p><em>How do I find out before my users tell me?</em></p>
@@ -681,7 +676,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Rollouts and rollbacks</strong>: making a mistake cheap.</li>
 <li><strong>Postmortems</strong>: learning from it without blaming anyone.</li>
 </ol>
-<p><strong>Read:</strong> Google's <a href="https://sre.google/sre-book/table-of-contents/"><em>Site Reliability Engineering</em></a>, the monitoring, SLO and postmortem chapters.</p>
+<p><strong>Read:</strong> Google's <a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener"><em>Site Reliability Engineering</em></a>, the monitoring, SLO and postmortem chapters.</p>
 <p><strong>Ask when reviewing:</strong> When this breaks at night, what will the logs tell me?</p>
 <h3 id="week-48-29-november-ai-more-than-one-agent">Week 48, 29 November: AI: more than one agent</h3>
 <p><em>When do several agents beat one?</em></p>
@@ -692,7 +687,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Parallel changes</strong>: merging what three agents did.</li>
 <li><strong>One agent or many</strong>: the same tasks both ways, with cost and quality.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How Anthropic built its multi-agent research system</a>.</p>
+<p><strong>Read:</strong> <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How Anthropic built its multi-agent research system</a>.</p>
 <p><strong>Ask when reviewing:</strong> Did more agents give a better result, or only more to read?</p>
 <h2 id="december-design-and-directing-the-work">December: Design, and directing the work</h2>
 <p>When the typing is cheap, deciding what to build and where the edges go is most of the job.</p>
@@ -705,7 +700,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Interfaces that are hard to misuse</strong>: making the wrong call not compile.</li>
 <li><strong>Decision records</strong>: writing down why, on one page.</li>
 </ol>
-<p><strong>Read:</strong> John Ousterhout's <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php"><em>A Philosophy of Software Design</em></a> and <a href="https://adr.github.io/">architecture decision records</a>.</p>
+<p><strong>Read:</strong> John Ousterhout's <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php" target="_blank" rel="noopener"><em>A Philosophy of Software Design</em></a> and <a href="https://adr.github.io/" target="_blank" rel="noopener">architecture decision records</a>.</p>
 <p><strong>Ask when reviewing:</strong> If I deleted this layer, what would get worse?</p>
 <h3 id="week-50-13-december-code-that-lasts">Week 50, 13 December: Code that lasts</h3>
 <p><em>How do I change old code without breaking it?</em></p>
@@ -716,7 +711,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>Technical debt</strong>: which part of it actually costs me.</li>
 <li><strong>Deleting code</strong>: the most underrated change.</li>
 </ol>
-<p><strong>Read:</strong> <a href="https://semver.org/">Semantic versioning</a> and Michael Feathers' <em>Working Effectively with Legacy Code</em>.</p>
+<p><strong>Read:</strong> <a href="https://semver.org/" target="_blank" rel="noopener">Semantic versioning</a> and Michael Feathers' <em>Working Effectively with Legacy Code</em>.</p>
 <p><strong>Ask when reviewing:</strong> Does this change fit the codebase, or is it the way the agent always does it?</p>
 <h3 id="week-51-20-december-directing-an-agent">Week 51, 20 December: Directing an agent</h3>
 <p><em>What does a good instruction look like?</em></p>
@@ -727,7 +722,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <li><strong>My review checklist</strong>: built from this year's weekly checks.</li>
 <li><strong>What I don't hand over</strong>: and why.</li>
 </ol>
-<p><strong>Read:</strong> the <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a>, or the same guide for the agent I'm using by then.</p>
+<p><strong>Read:</strong> the <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Claude Code best practices</a>, or the same guide for the agent I'm using by then.</p>
 <p><strong>Ask when reviewing:</strong> Could a new colleague do this task from what I wrote, without asking me anything?</p>
 <h3 id="week-52-27-december-looking-back">Week 52, 27 December: Looking back</h3>
 <p><em>What do I know now that I didn't in January?</em></p>
@@ -770,12 +765,9 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 })();
 </script>
 <footer class="site-foot"><div class="wrap">
-  <div class="titleblock">
-    <div><span>Project</span>Morebyt: build it to understand it</div>
-    <div><span>Drawn by</span>Mohammad Reza Bayat</div>
-    <div><span>Videos</span><a href="https://www.youtube.com/@morebyt">youtube.com/@morebyt</a></div>
-    <div><span>Contact</span><a href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
-  </div>
+  <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
+  <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
 </div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),

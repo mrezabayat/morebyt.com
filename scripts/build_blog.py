@@ -202,12 +202,12 @@ POST_CSS = """
 .prose figure.drawing .t{fill:var(--ink);stroke:none;font-family:var(--mono)}
 .prose figure.drawing .m{fill:var(--ink-2);stroke:none;font-family:var(--mono)}
 .prose figure.diagram a{display:block}
-.prose figure.diagram figcaption{font:13px var(--mono);color:var(--ink-2);margin-top:6px}
+.prose figure.diagram figcaption{font:13px var(--sans);color:var(--ink-2);margin-top:6px}
 @media (min-width:641px){.prose figure.diagram figcaption{display:none}}
-.prose blockquote{border-left:3px solid var(--amber);padding:2px 0 2px var(--s3);color:var(--ink-2)}
+.prose blockquote{border-left:3px solid var(--line);padding:2px 0 2px var(--s3);color:var(--ink-2)}
 .prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-.prose th{font:600 14px var(--mono);color:var(--ink-2);border-bottom-color:var(--rule-2)}
+.prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
 .prose :not(pre)>code{font-size:.84em;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.05em .3em;overflow-wrap:anywhere}
 .prose pre{font:15px/1.55 var(--mono);background:var(--sheet);border:1px solid var(--rule-2);padding:var(--s3);overflow-x:auto;tab-size:4}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
@@ -231,22 +231,19 @@ LAYOUT_CSS = """
 .cover{margin:0 0 var(--s4);background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
-.cover::before,.cover::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--line)}
-.cover::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.cover::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .post header{margin-bottom:var(--s5)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--mono);color:var(--ink-2);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
 .prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
 .toc-top{margin:0 0 var(--s5);border:1px solid var(--rule-2);background:var(--sheet)}
-.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--mono);list-style-position:inside}
+.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
 .toc-top nav{padding:0 16px 12px}
 .toc ol{list-style:none;margin:0;padding:0}
 .toc li{margin:0}
-.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--mono)}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--sans)}
 .toc a:hover{color:var(--ink)}
 .toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
-.toc-title{font:600 14px var(--mono);color:var(--ink);margin:0 0 10px}
+.toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
 @media (min-width:1100px){
   .post-grid{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:space-between}
   .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
@@ -269,7 +266,7 @@ LIST_CSS = """
 .posts h2 a{color:var(--ink);text-decoration:none}
 .posts h2 a:hover{text-decoration:underline;text-underline-offset:4px}
 .posts p{margin:0 0 8px;color:var(--ink-2);max-width:68ch}
-.posts .meta{font:14px var(--mono);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 18px}
+.posts .meta{font:14px var(--sans);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 18px}
 .join{margin-top:var(--s6);max-width:760px}
 @media (max-width:760px){.posts li{grid-template-columns:1fr;gap:var(--s3)}}
 </style>"""
@@ -371,7 +368,7 @@ def post_page(slug, meta, body):
           f'"datePublished":"{meta["date"]}","dateModified":"{meta.get("updated") or meta["date"]}",'
           f'"author":{{"@type":"Person","name":"Mohammad Reza Bayat","url":"{BASE}/"}},'
           f'"mainEntityOfPage":"{BASE}{url}"}}</script>')
-    head = site.head(f'{meta["title"]}: Morebyt', meta["description"], url,
+    head = site.head(f'{meta["title"]} | {site.NAME}', meta["description"], url,
                      og_image=f"{url}{og}", og_image_alt=meta.get("cover_alt") or meta["title"], og_type="article")
     head = head.replace("</head>", ld + "\n</head>")
     return (head + POST_CSS + LAYOUT_CSS + site.header("/blog") + f"""
@@ -410,12 +407,12 @@ def index_page(posts):
         f'<p class="meta"><time datetime="{m["date"]}">{nice(m["date"])}</time>'
         f'{"<span>" + escape(", ".join(m["tags"])) + "</span>" if m["tags"] else ""}</p></div></li>'
         for slug, m, _ in posts)
-    return (site.head("Blog: Morebyt",
-                      "Written versions of the Morebyt videos and longer posts on C++, software design and how computers work.",
+    return (site.head(f"Blog | {site.NAME}",
+                      "Posts by Mohammad Reza Bayat on software design, C++, AI agents and how computers work underneath.",
                       "/blog/") + LIST_CSS + site.header("/blog") + f"""
 <main id="main"><div class="wrap"><div class="page">
   <h1>Blog</h1>
-  <p class="lede">Posts on C++, software design and how computers work underneath. From January 2027, every build video gets a written version here too, with the code.</p>
+  <p class="lede">Posts on software design, C++, AI agents and how computers work underneath. In 2027 I'm learning <a href="/blog/learning-list-2027/">one topic a day</a> and writing up what I learn here.</p>
   <ul class="posts">{items}</ul>
   <div class="join sheet">
     <h2 style="font-size:20px">Get new posts by email</h2>
@@ -432,11 +429,11 @@ def feed(posts):
         f"<description>{escape(m['description'])}</description></item>"
         for slug, m, _ in posts)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-            f"<title>Morebyt</title><link>{BASE}/blog/</link><description>How computers really work, built from scratch in C++.</description>"
+            f"<title>{site.NAME}</title><link>{BASE}/blog/</link><description>Posts on software design, C++, AI agents and how computers work.</description>"
             f"{entries}</channel></rss>\n")
 
 
-STATIC_PAGES = ["/", "/career/", "/career/cpp-roadmap/", "/projects/", "/blog/", "/consulting/"]
+STATIC_PAGES = ["/", "/work/", "/research/", "/about/", "/contact/", "/career/", "/career/cpp-roadmap/", "/projects/", "/blog/", "/consulting/"]
 
 
 def sitemap(posts):
@@ -466,9 +463,9 @@ def main():
         for f in (SRC / slug).iterdir():
             if f.name not in ("index.md", "cover.svg") and f.is_file():
                 shutil.copy2(f, out / f.name)
-        (out / "index.html").write_text(post_page(slug, meta, body), encoding="utf-8")
+        (out / "index.html").write_text(site.new_tabs(post_page(slug, meta, body)), encoding="utf-8")
         print("built", out.relative_to(ROOT))
-    (OUT / "index.html").write_text(index_page(posts), encoding="utf-8")
+    (OUT / "index.html").write_text(site.new_tabs(index_page(posts)), encoding="utf-8")
     (ROOT / "public" / "feed.xml").write_text(feed(posts), encoding="utf-8")
     (ROOT / "public" / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
     (ROOT / "public" / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")

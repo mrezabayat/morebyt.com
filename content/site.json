@@ -1,11 +1,226 @@
 {
-  "_help": "Edit this file to change what the home page, /projects and /career show, then run the build. scripts/update_home_videos.py can refresh 'episodes' from the YouTube playlist.",
+  "_help": "Edit this file to change what the home page, /projects and /career show, then run the build. Empty 'dates' and empty link 'url' values are left out of the page. scripts/update_home_videos.py can refresh 'episodes' from the YouTube playlist.",
+  "profile": {
+    "description": "Computational engineer with a PhD in mechanical engineering: simulation, high-performance C++ and OMSYS, an open-source simulation tool for AI agents.",
+    "headline": "I turn physics into fast, reliable software.",
+    "intro": "I'm a computational engineer with a PhD in mechanical engineering. I've worked on power-plant generators, parallel finite element code and low-latency video. Now I'm a senior software engineer, and I'm building OMSYS, an open-source simulation tool for AI agents.",
+    "figure_caption": "A steel membrane pulled at its outer edge, solved with OMSYS. Stress piles up at the tip of the hole, as it does around openings in pressure vessels and aircraft windows. This is LE1, a standard test for finite element codes.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/mrezabayat"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=ei1tcbsAAAAJ"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/mrbayat"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@morebyt"
+      }
+    ],
+    "about": {
+      "short": "I started in mechanical engineering, where the hard part of a problem was often the code that solved it. So I kept moving towards the code: from running simulations, to writing the solvers, to building software full time.",
+      "lede": "I came to software engineering from computational mechanics, and I like working where the two meet.",
+      "sections": [
+        {
+          "title": "Computational mechanics",
+          "text": [
+            "I studied mechanical engineering all the way through, first at Zanjan University and then at the University of Tehran. My early research was about impact: what happens when something hits a thin composite shell reinforced with carbon nanotubes.",
+            "My PhD was about pH-sensitive hydrogels. These are soft gels, mostly water, that swell or shrink when the acidity around them changes, so they can work as valves and actuators without a motor. They are hard to simulate because the chemistry, the flow and the large deformation all affect each other. I developed the material models, solved them with the finite element method, and used them on devices such as a microvalve that reacts to the liquid flowing through it. The papers are on the [research page](/research/)."
+          ]
+        },
+        {
+          "title": "Generators at MAPNA",
+          "text": [
+            "From 2016 to 2020, mostly alongside my PhD, I worked in R&D at MAPNA Generator, in a team of more than forty engineers. We designed heavy-duty machines: a 25 MW mobile generator that travels on two trailers, air-cooled generators of 50, 200 and 250 MW, and 160 kW induction and permanent magnet motors.",
+            "My part was the mechanical design and the simulation. I ran static, modal and harmonic analyses in ANSYS, on models of up to 5 million degrees of freedom, built parametric CAD models in CATIA, and checked the bolted and welded joints. I also wrote ANSYS extensions to automate the repetitive steps."
+          ]
+        },
+        {
+          "title": "From using solvers to writing them",
+          "text": [
+            "In 2020 I moved to Barcelona for a postdoc at Universitat Politècnica de Catalunya, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and we needed our own parallel C++ library to simulate them. I spent my days turning complicated numerical methods into code.",
+            "Getting the right answer was only half of it. I wanted to write that code properly, so that other people could read it, test it and build on it. When I understood that this was a field of its own, software engineering, I moved into it: first at Siemens, then on low-latency video at V-Nova, and now at Cisco ThousandEyes. The [work page](/work/) has the details."
+          ]
+        },
+        {
+          "title": "Back to computational mechanics, with OMSYS",
+          "text": [
+            "I still love computational mechanics, and that's why I started [OMSYS](https://github.com/omsys-project/omsys). It's an open-source tool that lets an AI agent set up an engineering simulation, run it on a real solver and check the result. It needs both halves of what I've learned: the physics, and the software around it."
+          ]
+        },
+        {
+          "title": "Teaching",
+          "text": [
+            "On [Morebyt](https://www.youtube.com/@morebyt), my YouTube channel, I build things like emulators from scratch in C++. I write about what I'm learning on the [blog](/blog/), and I take on some [C++ consulting and mentoring](/consulting/)."
+          ]
+        }
+      ]
+    },
+    "contact": "Email is the best way to reach me: about a role, OMSYS, a research question or C++ consulting.",
+    "languages": "Persian and Azerbaijani (native), English (professional), Spanish (elementary)",
+    "work_intro": "From power-plant generators to parallel finite element code, video compression and network monitoring."
+  },
+  "omsys": {
+    "title": "OMSYS: engineering simulation that an AI agent can run",
+    "url": "https://github.com/omsys-project/omsys",
+    "text": "A language model can describe a physics problem, but it shouldn't be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn't balance.",
+    "facts": [
+      [
+        "Working today",
+        "Heat conduction and linear elasticity, on FEniCSx and MFEM"
+      ],
+      [
+        "Built to be checked",
+        "Published benchmarks run in CI on every engine"
+      ],
+      [
+        "Next",
+        "Fluid flow with OpenFOAM, then coupled multiphysics through preCICE"
+      ]
+    ]
+  },
+  "work": [
+    {
+      "company": "Cisco ThousandEyes",
+      "role": "Senior Software Engineer, London",
+      "dates": "October 2025 to now",
+      "text": ""
+    },
+    {
+      "company": "V-Nova",
+      "role": "Software Engineer, London",
+      "dates": "September 2023 to October 2025",
+      "text": "Video compression and low-latency streaming. Cut LCEVC decoding latency by 82% on Linux and macOS, streamed immersive 6DoF video to Apple Vision Pro, and brought VC-6 decoding to the TorchCodec and Decord machine learning libraries."
+    },
+    {
+      "company": "Siemens",
+      "role": "Software Engineer, London",
+      "dates": "February 2022 to September 2023",
+      "text": "Maintained and tested the State Estimation component, and researched, prototyped and designed a new one for hybrid neural networks."
+    },
+    {
+      "company": "Universitat Politècnica de Catalunya",
+      "role": "Postdoctoral researcher and software developer, Barcelona",
+      "dates": "July 2020 to January 2022",
+      "text": "High-performance computing for coupled physics, in a project funded by the European Research Council. Built parallel C++ for trimmed isogeometric analysis and multiphysics models of flexoelectric materials, and co-authored [hiperlife](https://doi.org/10.5821/data-2117-347460-42), an MPI finite element library."
+    },
+    {
+      "company": "MAPNA Generator",
+      "role": "R&D Engineer and CAE Specialist, Iran",
+      "dates": "October 2016 to July 2020",
+      "text": "Mechanical design and finite element analysis of generators from 25 to 250 MW, on models of up to 5 million degrees of freedom, with ANSYS workflows I automated."
+    }
+  ],
+  "education": {
+    "text": "First in my class by GPA in all three degrees.",
+    "items": [
+      {
+        "company": "University of Tehran",
+        "role": "PhD, Mechanical Engineering",
+        "dates": "2015 to 2019"
+      },
+      {
+        "company": "University of Tehran",
+        "role": "MSc, Mechanical Engineering",
+        "dates": "2013 to 2015"
+      },
+      {
+        "company": "Zanjan University",
+        "role": "BSc, Mechanical Engineering",
+        "dates": "2010 to 2013"
+      }
+    ]
+  },
+  "research": {
+    "text": "Models and solvers for soft materials that swell, bend and flow, and for composite shells under impact. Cited 249 times (Google Scholar, December 2026).",
+    "all": "https://scholar.google.com/citations?user=ei1tcbsAAAAJ",
+    "home": [
+      "10.1142/s1758825119500716",
+      "10.1016/j.ijpharm.2020.119030",
+      "10.1016/j.ijengsci.2020.103294"
+    ],
+    "groups": [
+      {
+        "name": "Soft materials that swell",
+        "papers": [
+          {
+            "title": "Transient swelling of cylindrical hydrogels under coupled extension-torsion: analytical and 3D FEM solutions",
+            "authors": "A. Amiri, M. Baniassadi, M. R. Bayat, M. Baghani",
+            "where": "Journal of Intelligent Material Systems and Structures, 2023",
+            "doi": "10.1177/1045389x221111536"
+          },
+          {
+            "title": "A review on swelling theories of pH-sensitive hydrogels",
+            "authors": "M. R. Bayat, M. Baghani",
+            "where": "Journal of Intelligent Material Systems and Structures, 2021",
+            "doi": "10.1177/1045389x21995880"
+          },
+          {
+            "title": "Transient swelling response of pH-sensitive hydrogels: a monophasic constitutive model and numerical implementation",
+            "authors": "M. R. Bayat, R. Dolatabadi, M. Baghani",
+            "where": "International Journal of Pharmaceutics, 2020",
+            "doi": "10.1016/j.ijpharm.2020.119030"
+          },
+          {
+            "title": "Visco-hyperelastic swelling and mechanical behavior of tough pH-sensitive hydrogels: theory development and numerical implementation",
+            "authors": "M. R. Bayat, K. Wang, M. Baghani",
+            "where": "International Journal of Engineering Science, 2020",
+            "doi": "10.1016/j.ijengsci.2020.103294"
+          },
+          {
+            "title": "Fully-coupled transient fluid–solid interaction simulation of the pH-sensitive hydrogel-based microvalve",
+            "authors": "M. R. Bayat, M. Baghani",
+            "where": "International Journal of Applied Mechanics, 2019",
+            "doi": "10.1142/s1758825119500716"
+          },
+          {
+            "title": "Swelling-induced finite bending of functionally graded pH-responsive hydrogels: a semi-analytical method",
+            "authors": "M. Shojaeifard, M. R. Bayat, M. Baghani",
+            "where": "Applied Mathematics and Mechanics, 2019",
+            "doi": "10.1007/s10483-019-2478-6"
+          },
+          {
+            "title": "A semi-analytical solution for finite bending of a functionally graded hydrogel strip",
+            "authors": "M. R. Bayat, A. Kargar-Estahbanaty, M. Baghani",
+            "where": "Acta Mechanica, 2019",
+            "doi": "10.1007/s00707-019-02410-1"
+          },
+          {
+            "title": "Finite element modeling and design of pH/temperature sensitive hydrogel based biphasic twisting actuators",
+            "authors": "M. R. Bayat, M. Baghani",
+            "where": "Scientia Iranica, 2018",
+            "doi": "10.24200/sci.2018.20603"
+          }
+        ]
+      },
+      {
+        "name": "Composite shells under impact",
+        "papers": [
+          {
+            "title": "Nonlinear low-velocity impact analysis of functionally graded nanotube-reinforced composite cylindrical shells in thermal environments",
+            "authors": "M. R. Bayat, O. Rahmani, M. Mosavi Mashhadi",
+            "where": "Polymer Composites, 2018",
+            "doi": "10.1002/pc.23990"
+          },
+          {
+            "title": "Low-velocity impact response of sandwich cylindrical panels with nanotube-reinforced and metal face sheet in thermal environment",
+            "authors": "M. R. Bayat, M. Mosavi Mashhadi, O. Rahmani",
+            "where": "The Aeronautical Journal, 2018",
+            "doi": "10.1017/aer.2018.104"
+          }
+        ]
+      }
+    ]
+  },
   "now_building": {
     "title": "Build a CHIP-8 emulator in C++",
-    "summary": "A whole computer in about 1,000 lines: memory, a CPU, a screen and a keyboard. Each episode adds one part and answers one question.",
     "playlist_id": "PLd0lXMskqFUU",
-    "button": "Watch the CHIP-8 series",
-    "hero_caption": "Fig. 1: a CHIP-8 computer, front view. We build one in C++ in the series below.",
     "episodes": [
       {
         "id": "S_nsjcMowHY",
@@ -27,38 +242,36 @@
         "id": "gvcfUgpRvsk",
         "title": "How does a CPU actually work? Fetch, decode, execute"
       }
-    ],
-    "next_episode": {
-      "title": "Running Pong: the series finale",
-      "when": "Tuesday 1 December"
-    }
+    ]
   },
-  "builds": [
-    {
-      "what": "CHIP-8 emulator",
-      "status": "Filming now",
-      "when": "Nov 2026"
-    },
-    {
-      "what": "A tiny operating system that boots",
-      "status": "Next",
-      "when": "From Feb 2027"
-    },
-    {
-      "what": "Your own memory allocator (malloc)",
-      "status": "Planned",
-      "when": "Jul 2027"
-    },
-    {
-      "what": "A small compiler",
-      "status": "Planned",
-      "when": "Aug 2027"
-    }
-  ],
   "projects": [
     {
+      "name": "OMSYS",
+      "status": "Open source (Apache 2.0), in early development",
+      "icon": "mesh",
+      "text": "Engineering simulation that an AI agent can run. You or the agent write one problem file; OMSYS checks it, picks an engine, runs it and tests the result. Heat conduction and linear elasticity work today on FEniCSx and MFEM.",
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/omsys-project/omsys"
+        }
+      ]
+    },
+    {
+      "name": "MediaXray",
+      "status": "Open source (Apache 2.0)",
+      "icon": "frames",
+      "text": "A command-line tool in C, built on FFmpeg, that inspects HLS video streams: segment timing, playlist consistency and drift between variants.",
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/mrezabayat/media-xray"
+        }
+      ]
+    },
+    {
       "name": "CHIP-8 emulator in C++",
-      "status": "Video series, filming now",
+      "status": "Open source, with a video series",
       "icon": "chip8",
       "text": "A CHIP-8 emulator written test-first in modern C++, built one part per episode: memory, the CPU loop, the screen, the keypad and the timers.",
       "links": [
@@ -70,7 +283,8 @@
           "label": "Video series",
           "url": "https://www.youtube.com/playlist?list=PLd0lXMskqFUU"
         }
-      ]
+      ],
+      "show_episodes": true
     },
     {
       "name": "CS Map",
