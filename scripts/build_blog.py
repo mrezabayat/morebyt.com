@@ -191,11 +191,11 @@ POST_CSS = """
 .prose h3{font-size:20px;margin:var(--s5) 0 var(--s2)}
 .prose p,.prose ul,.prose ol,.prose table,.prose blockquote,.prose pre{margin:0 0 var(--s4)}
 .prose li{margin-bottom:6px}
-.prose img{display:block;margin:var(--s4) auto;max-height:560px;background:#fff;border:1px solid var(--rule);padding:8px}
+.prose img{display:block;margin:var(--s4) auto;max-height:560px;background:#fff;border-radius:14px;padding:8px}
 .prose figure.diagram{margin:var(--s4) 0}
 .prose figure.diagram picture{display:block}
-.prose figure.diagram img{max-height:none;height:auto;padding:12px;background:var(--sheet);border-color:var(--rule-2)}
-.prose figure.drawing{margin:var(--s4) 0;padding:var(--s3);background:var(--sheet);border:1px solid var(--rule-2);color:var(--line)}
+.prose figure.diagram img{max-height:none;height:auto;padding:0;background:none}
+.prose figure.drawing{margin:var(--s4) 0;padding:var(--s3);background:var(--panel);border-radius:18px;color:var(--line)}
 .prose figure.drawing svg{display:block;width:100%;height:auto}
 .prose figure.drawing .acc{fill:var(--amber)}
 .prose figure.drawing path.acc{stroke:var(--amber)}
@@ -208,10 +208,10 @@ POST_CSS = """
 .prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
 .prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
-.prose :not(pre)>code{font-size:.84em;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.05em .3em;overflow-wrap:anywhere}
-.prose pre{font:15px/1.55 var(--mono);background:var(--sheet);border:1px solid var(--rule-2);padding:var(--s3);overflow-x:auto;tab-size:4}
+.prose :not(pre)>code{font-size:.84em;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.05em .3em;overflow-wrap:anywhere}
+.prose pre{font:15px/1.55 var(--mono);background:var(--panel);border-radius:18px;padding:var(--s3);overflow-x:auto;tab-size:4}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
-.video{position:relative;aspect-ratio:16/9;margin:0 0 var(--s5);border:1px solid var(--rule-2)}
+.video{position:relative;aspect-ratio:16/9;margin:0 0 var(--s5);border-radius:18px;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .after{margin-top:var(--s6)}
 /* code colours: variables in site.css follow the theme */
@@ -224,18 +224,17 @@ POST_CSS = """
 
 LAYOUT_CSS = """
 <style>
-.post-wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
 @media (max-width:1099px){.post{margin:0 auto}}
 .post-grid{display:block}
-.post{max-width:780px;min-width:0}
-.cover{margin:0 0 var(--s4);background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line);position:relative}
+.post{grid-column:1;max-width:876px;min-width:0}
+.cover{overflow:hidden;margin:0 0 var(--s4);background:var(--panel);border-radius:18px;aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
 .post header{margin-bottom:var(--s5)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
 .prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
-.toc-top{margin:0 0 var(--s5);border:1px solid var(--rule-2);background:var(--sheet)}
+.toc-top{margin:0 0 var(--s5);border-radius:18px;background:var(--panel)}
 .toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
 .toc-top nav{padding:0 16px 12px}
 .toc ol{list-style:none;margin:0;padding:0}
@@ -245,7 +244,8 @@ LAYOUT_CSS = """
 .toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
 .toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
 @media (min-width:1100px){
-  .post-grid{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:space-between}
+  .post-grid{display:grid;grid-template-columns:minmax(0,876px) 260px;gap:40px;justify-content:center}
+  .post-grid:not(:has(.toc-side)){grid-template-columns:minmax(0,876px)}
   .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
   .toc-top{display:none}
 }
@@ -253,22 +253,17 @@ LAYOUT_CSS = """
 
 LIST_CSS = """
 <style>
-.page{padding:var(--s6) 0 var(--s5)}
-.page h1{margin-bottom:var(--s4)}
-.page .lede{margin-bottom:0}
-.posts{list-style:none;margin:var(--s5) 0 0;padding:0}
-.posts li{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--s4) var(--s5);align-items:center;padding:var(--s4) 0;border-top:1px solid var(--rule)}
-.posts li:last-child{border-bottom:1px solid var(--rule)}
-.thumb{display:block;background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line)}
+.posts{list-style:none;margin:0;padding:0;display:contents}
+.posts li{display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
+.posts li > div{padding:0 10px;display:flex;flex-direction:column;flex:1}
+.thumb{display:block;background:var(--panel);border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:var(--line)}
 .thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.posts li:hover .thumb{border-color:var(--line)}
-.posts h2{font-size:clamp(20px,2.2vw,24px);margin:0 0 8px}
+.posts h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
 .posts h2 a{color:var(--ink);text-decoration:none}
 .posts h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.posts p{margin:0 0 8px;color:var(--ink-2);max-width:68ch}
-.posts .meta{font:14px var(--sans);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 18px}
-.join{margin-top:var(--s6);max-width:760px}
-@media (max-width:760px){.posts li{grid-template-columns:1fr;gap:var(--s3)}}
+.posts p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
+.posts .meta{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;margin:auto 0 0}
+@media (min-width:641px) and (max-width:900px){.posts li{grid-column:span 6}}
 </style>"""
 
 DEFAULT_COVER = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6">'
@@ -373,7 +368,7 @@ def post_page(slug, meta, body):
     head = head.replace("</head>", ld + "\n</head>")
     return (head + POST_CSS + LAYOUT_CSS + site.header("/blog") + f"""
 <main id="main"><div class="wrap post-wrap"><div class="post-grid">
-<article class="post">
+<article class="post t">
   <header>
     <div class="cover">{cover_markup(slug, meta)}</div>
     <h1>{escape(meta["title"])}</h1>
@@ -402,7 +397,7 @@ def _json(s):
 
 def index_page(posts):
     items = "".join(
-        f'<li><a class="thumb" href="/blog/{slug}/" tabindex="-1" aria-hidden="true">{cover_markup(slug, m)}</a>'
+        f'<li class="t t4"><a class="thumb" href="/blog/{slug}/" tabindex="-1" aria-hidden="true">{cover_markup(slug, m)}</a>'
         f'<div><h2><a href="/blog/{slug}/">{escape(m["title"])}</a></h2><p>{escape(m["description"])}</p>'
         f'<p class="meta"><time datetime="{m["date"]}">{nice(m["date"])}</time>'
         f'{"<span>" + escape(", ".join(m["tags"])) + "</span>" if m["tags"] else ""}</p></div></li>'
@@ -410,15 +405,15 @@ def index_page(posts):
     return (site.head(f"Blog | {site.NAME}",
                       "Posts by Mohammad Reza Bayat on software design, C++, AI agents and how computers work underneath.",
                       "/blog/") + LIST_CSS + site.header("/blog") + f"""
-<main id="main"><div class="wrap"><div class="page">
-  <h1>Blog</h1>
-  <p class="lede">Posts on software design, C++, AI agents and how computers work underneath. In 2027 I'm learning <a href="/blog/learning-list-2027/">one topic a day</a> and writing up what I learn here.</p>
+<main id="main"><div class="wrap tiles">
+  <header class="t lead green"><h1>Blog</h1>
+  <p class="lede">Posts on software design, C++, AI agents and how computers work underneath. In 2027 I'm learning <a href="/blog/learning-list-2027/">one topic a day</a> and writing up what I learn here.</p></header>
   <ul class="posts">{items}</ul>
-  <div class="join sheet">
-    <h2 style="font-size:20px">Get new posts by email</h2>
+  <div class="t indigo join">
+    <h2>Get new posts by email</h2>
     {site.signup("email-blog", button="Join the list")}
   </div>
-</div></div></main>
+</div></main>
 """ + site.footer())
 
 

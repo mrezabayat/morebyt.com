@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-(function(){var r=document.documentElement;
+(function(){var r=document.documentElement;r.classList.add('js');
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
@@ -15,13 +15,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <meta property="og:url" content="https://morebyt.com/blog/learning-list-2027/">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://morebyt.com/blog/learning-list-2027/">
-<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=f2b5e4d2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=3db3c765">
 <meta property="og:image" content="https://morebyt.com/blog/learning-list-2027/og-c8af01e80a20.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,11 +40,11 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .prose h3{font-size:20px;margin:var(--s5) 0 var(--s2)}
 .prose p,.prose ul,.prose ol,.prose table,.prose blockquote,.prose pre{margin:0 0 var(--s4)}
 .prose li{margin-bottom:6px}
-.prose img{display:block;margin:var(--s4) auto;max-height:560px;background:#fff;border:1px solid var(--rule);padding:8px}
+.prose img{display:block;margin:var(--s4) auto;max-height:560px;background:#fff;border-radius:14px;padding:8px}
 .prose figure.diagram{margin:var(--s4) 0}
 .prose figure.diagram picture{display:block}
-.prose figure.diagram img{max-height:none;height:auto;padding:12px;background:var(--sheet);border-color:var(--rule-2)}
-.prose figure.drawing{margin:var(--s4) 0;padding:var(--s3);background:var(--sheet);border:1px solid var(--rule-2);color:var(--line)}
+.prose figure.diagram img{max-height:none;height:auto;padding:0;background:none}
+.prose figure.drawing{margin:var(--s4) 0;padding:var(--s3);background:var(--panel);border-radius:18px;color:var(--line)}
 .prose figure.drawing svg{display:block;width:100%;height:auto}
 .prose figure.drawing .acc{fill:var(--amber)}
 .prose figure.drawing path.acc{stroke:var(--amber)}
@@ -57,10 +57,10 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
 .prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
-.prose :not(pre)>code{font-size:.84em;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:.05em .3em;overflow-wrap:anywhere}
-.prose pre{font:15px/1.55 var(--mono);background:var(--sheet);border:1px solid var(--rule-2);padding:var(--s3);overflow-x:auto;tab-size:4}
+.prose :not(pre)>code{font-size:.84em;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.05em .3em;overflow-wrap:anywhere}
+.prose pre{font:15px/1.55 var(--mono);background:var(--panel);border-radius:18px;padding:var(--s3);overflow-x:auto;tab-size:4}
 .prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
-.video{position:relative;aspect-ratio:16/9;margin:0 0 var(--s5);border:1px solid var(--rule-2)}
+.video{position:relative;aspect-ratio:16/9;margin:0 0 var(--s5);border-radius:18px;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .after{margin-top:var(--s6)}
 /* code colours: variables in site.css follow the theme */
@@ -71,18 +71,17 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .hl .nf,.hl .nc{color:var(--hl-fn)}
 </style>
 <style>
-.post-wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
 @media (max-width:1099px){.post{margin:0 auto}}
 .post-grid{display:block}
-.post{max-width:780px;min-width:0}
-.cover{margin:0 0 var(--s4);background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line);position:relative}
+.post{grid-column:1;max-width:876px;min-width:0}
+.cover{overflow:hidden;margin:0 0 var(--s4);background:var(--panel);border-radius:18px;aspect-ratio:16/9;color:var(--line);position:relative}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .acc,.thumb .acc{fill:var(--amber)}
 .post header{margin-bottom:var(--s5)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
 .prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
-.toc-top{margin:0 0 var(--s5);border:1px solid var(--rule-2);background:var(--sheet)}
+.toc-top{margin:0 0 var(--s5);border-radius:18px;background:var(--panel)}
 .toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
 .toc-top nav{padding:0 16px 12px}
 .toc ol{list-style:none;margin:0;padding:0}
@@ -92,16 +91,17 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 .toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
 .toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
 @media (min-width:1100px){
-  .post-grid{display:grid;grid-template-columns:minmax(0,780px) 240px;gap:56px;justify-content:space-between}
+  .post-grid{display:grid;grid-template-columns:minmax(0,876px) 260px;gap:40px;justify-content:center}
+  .post-grid:not(:has(.toc-side)){grid-template-columns:minmax(0,876px)}
   .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
   .toc-top{display:none}
 }
 </style><header class="site-head"><div class="wrap">
   <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
 </div></header>
 <main id="main"><div class="wrap post-wrap"><div class="post-grid">
-<article class="post">
+<article class="post t">
   <header>
     <div class="cover"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="90" y="50" width="300" height="180" rx="4"/>
@@ -764,11 +764,11 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
   window.addEventListener('scroll',function(){var cur=heads[0];heads.forEach(function(h){if(h.getBoundingClientRect().top<140)cur=h;});set(cur.id);},{passive:true});
 })();
 </script>
-<footer class="site-foot"><div class="wrap">
+<footer class="site-foot"><div class="wrap"><div class="foot">
   <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
   <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
   <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
-</div></footer>
+</div></div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),
 mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
@@ -779,7 +779,14 @@ s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-col
 if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
 if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
 try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
-if(mq.addEventListener)mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+if(m&&n){var set=function(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu');};
+m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true');});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!n.contains(e.target)&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus();}});}
+})();
 </script>
 </body>
 </html>

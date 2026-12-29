@@ -19,7 +19,7 @@ NAME = "Mohammad Reza Bayat"
 YT = "https://www.youtube.com/@morebyt"
 EMAIL = "hello@morebyt.com"
 KIT_ACTION = "https://app.kit.com/forms/10219372/subscriptions"
-FONTS = ("https://fonts.googleapis.com/css2?family=Archivo:wght@400..700"
+FONTS = ("https://fonts.googleapis.com/css2?family=Onest:wght@400..800"
          "&family=IBM+Plex+Mono:wght@400;500;600&display=swap")
 import json as _json
 DATA = _json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
@@ -53,7 +53,7 @@ def profile_links(skip=()):
 
 
 THEME_HEAD_JS = """<script>
-(function(){var r=document.documentElement;
+(function(){var r=document.documentElement;r.classList.add('js');
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>"""
@@ -68,7 +68,14 @@ s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-col
 if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
 if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
 try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
-if(mq.addEventListener)mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+if(m&&n){var set=function(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu');};
+m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true');});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!n.contains(e.target)&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus();}});}
+})();
 </script>"""
 
 TOGGLE_BUTTON = ('<button class="theme-toggle" type="button" aria-label="Switch colour theme">'
@@ -76,6 +83,10 @@ TOGGLE_BUTTON = ('<button class="theme-toggle" type="button" aria-label="Switch 
     '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
     '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>')
+
+MENU_BUTTON = ('<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">'
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+    '<path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button>')
 
 
 def head(title, description, path, extra_css="", og_image=None, og_image_alt=None, og_type="website"):
@@ -104,8 +115,8 @@ def head(title, description, path, extra_css="", og_image=None, og_image_alt=Non
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="{og_type}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,16 +135,16 @@ def header(current):
     links = "".join(f'<a href="{h if "#" in h else h + "/"}"{cur if h == current else ""}>{n}</a>' for h, n in items)
     return f"""<header class="site-head"><div class="wrap">
   <a class="mark" href="/">{LOGO}{NAME}</a>
-  <div class="head-right"><nav class="nav" aria-label="Main">{links}</nav>{TOGGLE_BUTTON}</div>
+  <div class="head-right">{TOGGLE_BUTTON}{MENU_BUTTON}<nav class="nav" id="nav" aria-label="Main">{links}</nav></div>
 </div></header>"""
 
 
 def footer():
-    return f"""<footer class="site-foot"><div class="wrap">
+    return f"""<footer class="site-foot"><div class="wrap"><div class="foot">
   <div><h2>Contact</h2><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>
   <nav aria-label="Profiles">{profile_links()}</nav>
   <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
-</div></footer>
+</div></div></footer>
 {THEME_FOOT_JS}
 </body>
 </html>
@@ -155,13 +166,13 @@ def signup(field_id, button="Send me the roadmap", label="Your email",
 # ------------------------------------------------------------------ home
 HOME_CSS = """
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding:56px 0 76px}
-.hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.03em}
-.hero .lede{font-size:20px;line-height:1.55;margin:24px 0 28px}
-.hero .actions{gap:12px 22px}
-figure{margin:0}
+.intro{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,60px)}
+.intro h1{font-size:clamp(38px,4.9vw,76px);line-height:1.02}
+.intro .lede{font-size:19px;line-height:1.55;margin:32px 0;max-width:56ch}
+.actions{gap:12px 24px}
+figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}
 .mesh{display:block;width:100%;height:auto;font-family:var(--sans)}
-.tri{stroke:var(--paper)}
+.tri{stroke:var(--sheet)}
 .mesh .ln{stroke:var(--ink)}
 .mesh .soft{stroke:var(--rule-2)}
 .mesh .fill{fill:var(--ink)}
@@ -171,22 +182,13 @@ figure{margin:0}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0}}
 figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
-.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 56px}
-.section{scroll-margin-top:0}
-.section h2{margin:0}
-#about h2{margin-bottom:18px}
-.section h3{font-size:19px;letter-spacing:-.005em}
-.section p:last-child{margin-bottom:0}
-.om{background:var(--panel);border-top:0}
-.om + .section{border-top:0}
-.om dl{margin:22px 0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}
-.om dt{font-weight:620}
-.om dd{margin:4px 0 0;color:var(--ink-2);font-size:16px}
-@media (max-width:900px){
-  .hero,.row{grid-template-columns:minmax(0,1fr)}
-  .hero{gap:36px;padding:32px 0 52px}
-  .om dl{grid-template-columns:1fr}
-}
+.om dl{margin:24px 0;display:grid;gap:14px}
+.om dt{font-weight:650}
+.om dd{margin:0}
+.col{display:flex;flex-direction:column}
+.col > :last-child{margin-top:auto;padding-top:22px}
+#work > div{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.about .actions{margin:0}
 </style>"""
 
 
@@ -243,65 +245,62 @@ def home():
     page = page.replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>')
     mesh = (ROOT / "content" / "home" / "le1.svg").read_text(encoding="utf-8").strip()
     return (page + HOME_CSS + header("/") + f"""
-<main id="main">
-<div class="wrap"><div class="hero">
-  <div>
-    <h1>{escape(me["headline"])}</h1>
-    <p class="lede">{escape(me["intro"])}</p>
-    <div class="actions"><a class="btn btn-primary" href="/contact/">Get in touch</a>{profile_links(skip=("YouTube",))}</div>
-  </div>
-  <figure>{mesh}
-    <figcaption>{md_links(me["figure_caption"])}</figcaption></figure>
-</div></div>
+<main id="main"><div class="wrap tiles">
+<section class="t t7 indigo intro">
+  <h1>{escape(me["headline"])}</h1>
+  <div><p class="lede">{escape(me["intro"])}</p>
+  <div class="actions"><a class="btn btn-primary" href="/contact/">Get in touch</a>{profile_links(skip=("YouTube",))}</div></div>
+</section>
+<figure class="t t5">{mesh}
+  <figcaption>{md_links(me["figure_caption"])}</figcaption></figure>
 
-<section class="section om" id="omsys"><div class="wrap row">
+<section class="t t5 yellow om" id="omsys">
   <h2>{escape(DATA["omsys"]["title"])}</h2>
-  <div><p>{escape(DATA["omsys"]["text"])}</p><dl>{facts}</dl>
-  <p class="actions"><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a><a href="{escape(DATA["omsys"]["site"])}">Read the documentation</a></p></div>
-</div></section>
+  <p>{escape(DATA["omsys"]["text"])}</p><dl>{facts}</dl>
+  <p class="actions"><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a><a href="{escape(DATA["omsys"]["site"])}">Read the documentation</a></p>
+</section>
 
-<section class="section" id="work"><div class="wrap row">
+<section class="t t7 col" id="work">
   <h2>Work</h2>
-  <div>{jobs}<p style="margin-top:20px"><a href="/work/">What I did in each job</a></p></div>
-</div></section>
+  <div>{jobs}</div><p><a href="/work/">What I did in each job</a></p>
+</section>
 
-<section class="section" id="research"><div class="wrap row">
-  <div><h2>Research</h2><p class="muted" style="margin-top:14px">{escape(DATA["research"]["text"])}</p></div>
-  <ul class="items">{papers}<li><a href="/research/">All papers</a></li></ul>
-</div></section>
+<section class="t t7 blue col" id="research">
+  <h2>Research</h2>
+  <ul class="items">{papers}</ul><p><a href="/research/">All papers</a></p>
+</section>
 
-<section class="section" id="blog"><div class="wrap row">
+<section class="t t5 green col" id="blog">
   <h2>Blog</h2>
-  <ul class="items">{posts}<li><a href="/blog/">All posts</a></li></ul>
-</div></section>
+  <ul class="items">{posts}</ul><p><a href="/blog/">All posts</a></p>
+</section>
 
-<section class="section" id="about"><div class="wrap about">
+<section class="t pink about" id="about">
   <img src="/assets/portrait.jpg" width="660" height="825" loading="lazy" alt="{NAME}">
   <div><h2>About</h2><p>{md_links(me["about"]["short"])}</p><p><a href="/about/">More about me</a></p></div>
-</div></section>
-</main>
+</section>
+</div></main>
 """ + footer())
 
 
 PAGE_CSS = """
 <style>
-.page{padding:var(--s6) 0 var(--s5);max-width:860px}
-.page h1{margin-bottom:var(--s4)}
-.services{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
-.services h2{font-size:20px;margin-bottom:var(--s2)}
+.services{list-style:none;margin:0;padding:0;display:contents}
+.services h2{font-size:24px;margin-bottom:var(--s2)}
 .services p{margin:0;color:var(--ink-2)}
 .services .fit{margin-top:var(--s2);font-size:16px}
-.steps{margin:var(--s3) 0 0;padding-left:1.4em;max-width:var(--measure)}
+.steps{margin:0;padding-left:1.4em;max-width:var(--measure)}
 .steps li{margin-bottom:var(--s2);padding-left:6px}
-.steps li::marker{font-family:var(--sans);color:var(--ink-2)}
-.block{margin:var(--s5) 0 0}
-.page h3{font-size:19px;letter-spacing:-.005em}
-.story p{max-width:var(--measure)}
-.contact div{display:grid;grid-template-columns:140px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule)}
-.contact div:last-child{border-bottom:1px solid var(--rule)}
+.steps li::marker{color:var(--ink-2)}
+.aside{grid-column:1/-1;margin:8px 16px}
+.story p,.block > p{max-width:var(--measure)}
+.contact{margin:0}
+.contact div{display:grid;grid-template-columns:160px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule)}
+.contact div:first-child{border-top:0;padding-top:0}
+.contact div:last-child{padding-bottom:0}
 .contact dt{color:var(--ink-2)}
 .contact dd{margin:0;overflow-wrap:anywhere}
-@media (max-width:760px){.services{grid-template-columns:1fr}}
+@media (max-width:560px){.contact div{grid-template-columns:1fr}}
 </style>"""
 
 SERVICES = [
@@ -320,46 +319,48 @@ SERVICES = [
 ]
 
 
+def lead(title, text, tone, extra=""):
+    """The coloured tile that opens a page."""
+    return f'<header class="t lead {tone}"><h1>{title}</h1><p class="lede">{text}</p>{extra}</header>'
+
+
 def simple_page(title, description, path, body, css=""):
     return (head(f"{title} | {NAME}", description, path + "/") + PAGE_CSS + css + header(path) + f"""
-<main id="main"><div class="wrap"><div class="page">
+<main id="main"><div class="wrap tiles">
 {body}
-</div></div></main>
+</div></main>
 """ + footer())
 
 
 def work():
     return simple_page("Work", "Where Mohammad Reza Bayat has worked: Cisco ThousandEyes, V-Nova, Siemens, UPC Barcelona and MAPNA Generator.", "/work", f"""
-  <h1>Work</h1>
-  <p class="lede">{escape(DATA["profile"]["work_intro"])}</p>
-  <div class="block">{rows(DATA["work"])}</div>""")
+  {lead("Work", escape(DATA["profile"]["work_intro"]), "yellow")}
+  <div class="t">{rows(DATA["work"])}</div>""")
 
 
 def research():
     r = DATA["research"]
-    groups = "".join(f'<section class="block"><h2>{escape(g["name"])}</h2><ul class="items">{"".join(paper(p, authors=True) for p in g["papers"])}</ul></section>'
+    groups = "".join(f'<section class="t block"><h2>{escape(g["name"])}</h2><ul class="items two">{"".join(paper(p, authors=True) for p in g["papers"])}</ul></section>'
                      for g in r["groups"])
     return simple_page("Research", "Papers by Mohammad Reza Bayat on pH-sensitive hydrogels, fluid-solid interaction and composite shells under impact.", "/research", f"""
-  <h1>Research</h1>
-  <p class="lede">{escape(r["text"])}</p>
+  {lead("Research", escape(r["text"]), "blue", f'<p style="margin:20px 0 0"><a href="{escape(r["all"])}">Citations and the full list on Google Scholar</a></p>')}
   {groups}
-  <p class="block muted">The drawings are simple sketches of what each paper is about, not figures from the papers.</p>
-  <p><a href="{escape(r["all"])}">Citations and the full list on Google Scholar</a></p>""")
+  <p class="aside muted">The drawings are simple sketches of what each paper is about, not figures from the papers.</p>""")
 
 
 def about():
     me = DATA["profile"]
     a = me["about"]
     paras = lambda s: "".join(f"<p>{md_links(x)}</p>" for x in s["text"])
-    story = "".join(f'<section class="block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>' for s in a["sections"])
+    story = "".join(f'<section class="t t6 block story"><h2>{escape(s["title"])}</h2>{paras(s)}</section>' for s in a["sections"])
     return simple_page("About", "Mohammad Reza Bayat: from hydrogels and power-plant generators to parallel simulation code, software engineering and OMSYS.", "/about", f"""
-  <div class="about">
+  <div class="t lead pink about">
     <img src="/assets/portrait.jpg" width="660" height="825" alt="{NAME}">
     <div><h1>About</h1><p class="lede">{escape(a["lede"])}</p></div>
   </div>
   {story}
-  <section class="block"><h2>Education</h2><p class="muted">{escape(DATA["education"]["text"])}</p>{rows(DATA["education"]["items"])}</section>
-  <section class="block"><h2>Languages</h2><p>{escape(me["languages"])}</p></section>""")
+  <section class="t t6 block"><h2>Languages</h2><p>{escape(me["languages"])}</p></section>
+  <section class="t block"><h2>Education</h2><p class="muted">{escape(DATA["education"]["text"])}</p>{rows(DATA["education"]["items"])}</section>""")
 
 
 def contact():
@@ -370,23 +371,22 @@ def contact():
         lines.append(("Phone", f'<a href="tel:{phone.replace(" ", "")}">{phone}</a>'))
     lines += [(l["label"], f'<a href="{escape(l["url"])}">{escape(re.sub("^https://(www[.])?", "", l["url"]).split("?")[0])}</a>') for l in LINKS if l["url"]]
     return simple_page("Contact", "How to reach Mohammad Reza Bayat.", "/contact", f"""
-  <h1>Contact</h1>
-  <p class="lede">{escape(me["contact"])}</p>
-  <dl class="contact block">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in lines)}</dl>""")
+  {lead("Contact", escape(me["contact"]), "indigo")}
+  <dl class="t contact">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in lines)}</dl>""")
 
 
 def consulting():
-    svc = "".join(f'<li class="sheet"><h2>{escape(n)}</h2><p>{escape(d)}</p><p class="fit">{escape(f)}</p></li>' for n, d, f in SERVICES)
+    svc = "".join(f'<li class="t t6"><h2>{escape(n)}</h2><p>{escape(d)}</p><p class="fit">{escape(f)}</p></li>' for n, d, f in SERVICES)
     subject = "C%2B%2B%20help"
     return (head(f"C++ consulting and mentoring | {NAME}",
                  "C++ code review, performance and debugging, one-to-one mentoring and team workshops from Mohammad Reza Bayat, a senior software engineer.",
                  "/consulting/") + PAGE_CSS + header("/consulting") + f"""
-<main id="main"><div class="wrap"><div class="page">
-  <h1>C++ help from a working engineer</h1>
-  <p class="lede">I'm Mohammad Reza Bayat, a computational engineer. I've written C++ for finite element solvers, low-latency video and engineering software. If you're stuck on a C++ problem, or want someone to check your work, I can help.</p>
+<main id="main"><div class="wrap tiles">
+  <header class="t lead indigo"><h1>C++ help from a working engineer</h1>
+  <p class="lede">I'm Mohammad Reza Bayat, a computational engineer. I've written C++ for finite element solvers, low-latency video and engineering software. If you're stuck on a C++ problem, or want someone to check your work, I can help.</p></header>
   <ul class="services">{svc}</ul>
 
-  <section class="section" style="margin-top:var(--s6)" aria-labelledby="how-h">
+  <section class="t" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
     <ol class="steps">
       <li>Email me what you need: a few lines about the code, the problem and your deadline.</li>
@@ -397,7 +397,7 @@ def consulting():
       <a class="btn btn-primary" href="mailto:{EMAIL}?subject={subject}">Email {EMAIL}</a>
     </div>
   </section>
-</div></div></main>
+</div></main>
 """ + footer())
 
 
@@ -417,12 +417,9 @@ PROJECT_ICONS = {
 
 PROJECTS_CSS = """
 <style>
-.page{padding:var(--s6) 0 var(--s5)}
-.page h1{margin-bottom:var(--s4)}
-.plist{list-style:none;margin:var(--s5) 0 0;padding:0}
-.plist > li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s4) var(--s5);align-items:start;padding:var(--s4) 0;border-top:1px solid var(--rule)}
-.plist > li:last-child{border-bottom:1px solid var(--rule)}
-.picon{background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:12/11;color:var(--line);padding:12px}
+.plist{list-style:none;margin:0;padding:0;display:contents}
+.plist > li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:start}
+.picon{background:var(--panel);border-radius:18px;aspect-ratio:12/11;color:var(--line);padding:14px}
 .picon svg{display:block;width:100%;height:100%}
 .picon .acc{fill:var(--amber)} .picon path.acc{stroke:var(--amber);fill:none}
 .plist h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 6px}
@@ -431,7 +428,7 @@ PROJECTS_CSS = """
 .plist .eps li{display:list-item;border:0;padding:2px 0}
 .plist p{max-width:68ch;color:var(--ink-2)}
 .plist .links{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 15px var(--sans);margin:0}
-@media (max-width:640px){.plist > li{grid-template-columns:96px minmax(0,1fr);gap:var(--s3)}}
+@media (max-width:640px){.plist > li{grid-template-columns:1fr;gap:var(--s3)}.picon{width:112px}}
 </style>"""
 
 
@@ -447,28 +444,23 @@ def projects():
                 f'<div class="picon"><svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{PROJECT_ICONS.get(pr.get("icon"), PROJECT_ICONS["chip8"])}</svg></div>')
         links = "".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in pr.get("links", []))
         items.append(
-            f'<li>{icon}'
+            f'<li class="t t6">{icon}'
             f'<div><h2>{nb(pr["name"])}</h2><p class="st">{escape(pr["status"])}</p><p>{escape(pr["text"])}</p>'
             + (EPISODES if pr.get("show_episodes") else "")
             + (f'<p class="links">{links}</p>' if links else "") + "</div></li>")
     return (head(f"Projects | {NAME}",
                  "Software by Mohammad Reza Bayat: OMSYS for engineering simulation, the hiperlife finite element library, MediaXray for video streams, a CHIP-8 emulator in C++ and more.",
                  "/projects/") + PROJECTS_CSS + header("/projects") + f"""
-<main id="main"><div class="wrap"><div class="page">
-  <h1>Projects</h1>
-  <p class="lede">Things I've built or am building in the open. The code is public, so you can read it and run it.</p>
+<main id="main"><div class="wrap tiles">
+  {lead("Projects", "Things I've built or am building in the open. The code is public, so you can read it and run it.", "yellow")}
   <ul class="plist">{"".join(items)}</ul>
-</div></div></main>
+</div></main>
 """ + footer())
 
 
 CAREER_CSS = """
 <style>
-.page{padding:var(--s6) 0 var(--s5)}
-.page h1{margin-bottom:var(--s4)}
-.clist{list-style:none;margin:var(--s5) 0 0;padding:0}
-.clist li{padding:var(--s4) 0;border-top:1px solid var(--rule)}
-.clist li:last-child{border-bottom:1px solid var(--rule)}
+.clist{list-style:none;margin:0;padding:0;display:contents}
 .clist h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 6px}
 .clist h2 a{color:var(--ink);text-decoration:none}
 .clist h2 a:hover{text-decoration:underline}
@@ -480,16 +472,15 @@ CAREER_CSS = """
 
 def career():
     items = "".join(
-        f'<li><h2><a href="{escape(c["url"])}">{nb(c["name"])}</a></h2><p class="st">{escape(c["status"])}</p><p>{escape(c["text"])}</p></li>'
+        f'<li class="t t6"><h2><a href="{escape(c["url"])}">{nb(c["name"])}</a></h2><p class="st">{escape(c["status"])}</p><p>{escape(c["text"])}</p></li>'
         for c in DATA.get("career", []))
     return (head(f"Career guides | {NAME}",
                  "Plans and roadmaps for growing as a software engineer: the free C++ Roadmap 2027 and project lists for experienced engineers.",
                  "/career/") + CAREER_CSS + header("/career") + f"""
-<main id="main"><div class="wrap"><div class="page">
-  <h1>Career guides</h1>
-  <p class="lede">Plans for getting a job in systems programming and getting better once you have one. Each one comes from what I've seen working as a software engineer.</p>
+<main id="main"><div class="wrap tiles">
+  {lead("Career guides", "Plans for getting a job in systems programming and getting better once you have one. Each one comes from what I've seen working as a software engineer.", "green")}
   <ul class="clist">{items}</ul>
-</div></div></main>
+</div></main>
 """ + footer())
 
 
@@ -498,16 +489,16 @@ def not_found():
     page = re.sub(r'<link rel="canonical"[^>]*>\n', '<meta name="robots" content="noindex">\n', page)
     page = re.sub(r'<meta property="og:url"[^>]*>\n', "", page)
     return (page + PAGE_CSS + header("") + """
-<main id="main"><div class="wrap"><div class="page">
+<main id="main"><div class="wrap tiles"><div class="t lead indigo">
   <h1>Nothing at this address</h1>
-  <p class="lede">The page may have moved, or the link has a typo.</p>
+  <p class="lede" style="margin-bottom:28px">The page may have moved, or the link has a typo.</p>
   <div class="actions"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="/career/cpp-roadmap/">C++ roadmap</a></div>
 </div></div></main>
 """ + footer())
 
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-<style>svg{color:#1B4F8A}@media (prefers-color-scheme:dark){svg{color:#8FBBEA}}</style>""" + ROTOR + "</svg>"
+<style>svg{color:#3557E0}@media (prefers-color-scheme:dark){svg{color:#A9BCFF}}</style>""" + ROTOR + "</svg>"
 
 
 def new_tabs(html):

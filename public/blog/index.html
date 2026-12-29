@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-(function(){var r=document.documentElement;
+(function(){var r=document.documentElement;r.classList.add('js');
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
@@ -15,13 +15,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <meta property="og:url" content="https://morebyt.com/blog/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://morebyt.com/blog/">
-<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=f2b5e4d2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=3db3c765">
 <meta property="og:image" content="https://morebyt.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,36 +32,31 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <style>
-.page{padding:var(--s6) 0 var(--s5)}
-.page h1{margin-bottom:var(--s4)}
-.page .lede{margin-bottom:0}
-.posts{list-style:none;margin:var(--s5) 0 0;padding:0}
-.posts li{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--s4) var(--s5);align-items:center;padding:var(--s4) 0;border-top:1px solid var(--rule)}
-.posts li:last-child{border-bottom:1px solid var(--rule)}
-.thumb{display:block;background:var(--sheet);border:1px solid var(--rule-2);aspect-ratio:16/9;color:var(--line)}
+.posts{list-style:none;margin:0;padding:0;display:contents}
+.posts li{display:flex;flex-direction:column;gap:20px;padding:20px 20px 26px}
+.posts li > div{padding:0 10px;display:flex;flex-direction:column;flex:1}
+.thumb{display:block;background:var(--panel);border-radius:18px;overflow:hidden;aspect-ratio:16/9;color:var(--line)}
 .thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.posts li:hover .thumb{border-color:var(--line)}
-.posts h2{font-size:clamp(20px,2.2vw,24px);margin:0 0 8px}
+.posts h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
 .posts h2 a{color:var(--ink);text-decoration:none}
 .posts h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.posts p{margin:0 0 8px;color:var(--ink-2);max-width:68ch}
-.posts .meta{font:14px var(--sans);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 18px}
-.join{margin-top:var(--s6);max-width:760px}
-@media (max-width:760px){.posts li{grid-template-columns:1fr;gap:var(--s3)}}
+.posts p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
+.posts .meta{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px;margin:auto 0 0}
+@media (min-width:641px) and (max-width:900px){.posts li{grid-column:span 6}}
 </style><header class="site-head"><div class="wrap">
   <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
 </div></header>
-<main id="main"><div class="wrap"><div class="page">
-  <h1>Blog</h1>
-  <p class="lede">Posts on software design, C++, AI agents and how computers work underneath. In 2027 I'm learning <a href="/blog/learning-list-2027/">one topic a day</a> and writing up what I learn here.</p>
-  <ul class="posts"><li><a class="thumb" href="/blog/learning-list-2027/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<main id="main"><div class="wrap tiles">
+  <header class="t lead green"><h1>Blog</h1>
+  <p class="lede">Posts on software design, C++, AI agents and how computers work underneath. In 2027 I'm learning <a href="/blog/learning-list-2027/">one topic a day</a> and writing up what I learn here.</p></header>
+  <ul class="posts"><li class="t t4"><a class="thumb" href="/blog/learning-list-2027/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="90" y="50" width="300" height="180" rx="4"/>
 <path d="M90 84h300M140 40v20M340 40v20"/>
 <path d="M165 84v146M240 84v146M315 84v146M90 133h300M90 182h300" stroke-width="1.2"/>
 <rect class="acc" x="100" y="94" width="55" height="29" stroke="none"/>
 <path d="M176 100h40M176 110h28M251 100h40M251 110h34M326 100h40M326 110h24M101 149h40M101 159h30M176 149h36M176 159h44M251 149h44M251 159h26M326 149h34M326 159h42M101 198h44M101 208h26M176 198h34M176 208h40M251 198h42M251 208h30M326 198h38M326 208h28" stroke-width="1.2"/>
-</svg></a><div><h2><a href="/blog/learning-list-2027/">260 things to learn in 2027: my list, one a day</a></h2><p>My learning list for 2027: 12 themes, 52 weekly questions and 260 small daily topics in C++, systems, security, data and AI agents, with what to read for each.</p><p class="meta"><time datetime="2026-12-29">29 December 2026</time><span>learning, systems programming, AI agents, career</span></p></div></li><li><a class="thumb" href="/blog/agentic-ai-projects/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/learning-list-2027/">260 things to learn in 2027: my list, one a day</a></h2><p>My learning list for 2027: 12 themes, 52 weekly questions and 260 small daily topics in C++, systems, security, data and AI agents, with what to read for each.</p><p class="meta"><time datetime="2026-12-29">29 December 2026</time><span>learning, systems programming, AI agents, career</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/agentic-ai-projects/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="240" cy="135" r="70"/>
 <path d="M240 65l-8-6M240 65l-8 6M240 205l8-6M240 205l8 6" stroke-width="1.2"/>
 <rect x="205" y="115" width="70" height="40" rx="4"/>
@@ -73,7 +68,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <rect x="340" y="176" width="80" height="34" rx="3"/><path d="M352 188h44M352 198h22" stroke-width="1.2"/>
 <path d="M140 77h44M140 193h44M296 77h44M296 193h44" stroke-dasharray="3 5" stroke-width="1.2"/>
 <path d="M40 40h400v190H40z" stroke-dasharray="2 6" stroke-width="1"/>
-</svg></a><div><h2><a href="/blog/agentic-ai-projects/">10 agentic AI projects that teach you the engineering</a></h2><p>Ten projects for software engineers who want to understand AI agents properly: the loop, tools, sandboxes, evals, tracing and security, built without a framework.</p><p class="meta"><time datetime="2026-12-12">12 December 2026</time><span>projects, AI agents, career</span></p></div></li><li><a class="thumb" href="/blog/four-cyberattacks-that-changed-computing/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/agentic-ai-projects/">10 agentic AI projects that teach you the engineering</a></h2><p>Ten projects for software engineers who want to understand AI agents properly: the loop, tools, sandboxes, evals, tracing and security, built without a framework.</p><p class="meta"><time datetime="2026-12-12">12 December 2026</time><span>projects, AI agents, career</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/four-cyberattacks-that-changed-computing/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M70 50h120l20 20v150H70z"/>
 <rect x="100" y="50" width="74" height="46"/>
 <rect class="acc" x="150" y="58" width="14" height="30" stroke="none"/>
@@ -87,7 +82,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M314 138c30 0 30 60 60 60" stroke-dasharray="4 6"/>
 <rect x="374" y="178" width="52" height="40" rx="3"/><path d="M388 226h24M400 218v8"/>
 <path d="M382 186l12 8 12-8M382 186h24v14h-24z" stroke-width="1.2"/>
-</svg></a><div><h2><a href="/blog/four-cyberattacks-that-changed-computing/">From Brain to Equifax: 4 cyberattacks that changed computing</a></h2><p>How the Brain virus, the Morris worm, ILOVEYOU and the Equifax breach worked, why each one spread, and what it changed for the people who build software.</p><p class="meta"><time datetime="2026-04-18">18 April 2026</time><span>security, history</span></p></div></li><li><a class="thumb" href="/blog/projects-for-senior-engineers/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/four-cyberattacks-that-changed-computing/">From Brain to Equifax: 4 cyberattacks that changed computing</a></h2><p>How the Brain virus, the Morris worm, ILOVEYOU and the Equifax breach worked, why each one spread, and what it changed for the people who build software.</p><p class="meta"><time datetime="2026-04-18">18 April 2026</time><span>security, history</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/projects-for-senior-engineers/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M120 60h200l40 20H160z"/>
 <path d="M120 120h200l40 20H160z"/>
 <path d="M120 180h200l40 20H160z"/>
@@ -100,7 +95,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M372 70h34M372 130h34M372 190h34" stroke-width="1"/>
 <circle cx="372" cy="70" r="2.5"/><circle cx="372" cy="130" r="2.5"/><circle cx="372" cy="190" r="2.5"/>
 <path d="M412 64h28M412 76h18M412 124h28M412 136h22M412 184h28M412 196h14" stroke-width="1.2"/>
-</svg></a><div><h2><a href="/blog/projects-for-senior-engineers/">27 projects every senior engineer should build once</a></h2><p>Twenty-seven hard projects, from an OS kernel and a compiler to a TCP/IP stack and a ray tracer, with what each one teaches you and where to start.</p><p class="meta"><time datetime="2025-09-27">27 September 2025</time><span>projects, systems programming, career</span></p></div></li><li><a class="thumb" href="/blog/decorator-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/projects-for-senior-engineers/">27 projects every senior engineer should build once</a></h2><p>Twenty-seven hard projects, from an OS kernel and a compiler to a TCP/IP stack and a ray tracer, with what each one teaches you and where to start.</p><p class="meta"><time datetime="2025-09-27">27 September 2025</time><span>projects, systems programming, career</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/decorator-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M120 80h150l-16 150H136z"/>
 <path d="M270 110c40 0 40 70-6 70" />
 <path d="M124 118h142M128 150h134M131 182h128" stroke-width="1.2"/>
@@ -111,7 +106,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M320 100h28M320 134h28M320 166h28M320 206h28" stroke-width="1"/>
 <circle cx="320" cy="100" r="2.5"/><circle cx="320" cy="134" r="2.5"/><circle cx="320" cy="166" r="2.5"/><circle cx="320" cy="206" r="2.5"/>
 <path d="M356 94h56M356 106h34M356 128h48M356 140h30M356 160h52M356 172h24M356 200h60M356 212h38" stroke-width="1.2"/>
-</svg></a><div><h2><a href="/blog/decorator-pattern-cpp/">The Decorator pattern in modern C++</a></h2><p>How the Decorator pattern adds behaviour to one object by wrapping it, shown with a C++20 coffee shop that uses unique_ptr, prices in pence and no duplicated members.</p><p class="meta"><time datetime="2025-01-26">26 January 2025</time><span>C++, design patterns</span></p></div></li><li><a class="thumb" href="/blog/observer-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/decorator-pattern-cpp/">The Decorator pattern in modern C++</a></h2><p>How the Decorator pattern adds behaviour to one object by wrapping it, shown with a C++20 coffee shop that uses unique_ptr, prices in pence and no duplicated members.</p><p class="meta"><time datetime="2025-01-26">26 January 2025</time><span>C++, design patterns</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/observer-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M120 230V90M100 230h40"/>
 <path d="M120 90l-30-14M120 90l30-14M120 90v-30"/>
 <circle cx="86" cy="74" r="8"/><circle cx="154" cy="74" r="8"/><circle cx="120" cy="54" r="8"/>
@@ -123,7 +118,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <rect x="300" y="110" width="110" height="52" rx="3"/><path d="M314 148l16-14 14 8 18-18 14 10" stroke-width="1.2"/>
 <rect x="300" y="176" width="110" height="52" rx="3"/><path d="M322 210a14 14 0 0 1 28 0zM356 196l8-8M372 196h14" stroke-width="1.2"/>
 <path d="M226 120l70-44M226 135h70M226 150l70 52" stroke-dasharray="4 6"/>
-</svg></a><div><h2><a href="/blog/observer-pattern-cpp/">The Observer pattern in C++, without the lifetime bugs</a></h2><p>How the Observer pattern lets one object notify many others, built as a C++20 weather station that uses weak_ptr so the subject never keeps dead observers alive.</p><p class="meta"><time datetime="2025-01-20">20 January 2025</time><span>C++, design patterns</span></p></div></li><li><a class="thumb" href="/blog/strategy-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/observer-pattern-cpp/">The Observer pattern in C++, without the lifetime bugs</a></h2><p>How the Observer pattern lets one object notify many others, built as a C++20 weather station that uses weak_ptr so the subject never keeps dead observers alive.</p><p class="meta"><time datetime="2025-01-20">20 January 2025</time><span>C++, design patterns</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/strategy-pattern-cpp/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="60" y="90" width="170" height="120" rx="6"/>
 <rect x="90" y="110" width="70" height="44" rx="2"/>
 <path d="M98 122h14M98 132h40M98 142h26" stroke-width="1.2"/>
@@ -138,7 +133,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M208 124l0 8 8-2" />
 <path d="M380 70h56v60h-56zM386 130v8h44v-8"/>
 <path d="M394 84l28 28M422 84l-28 28" stroke-width="1.2"/>
-</svg></a><div><h2><a href="/blog/strategy-pattern-cpp/">The Strategy pattern in modern C++</a></h2><p>How the Strategy pattern lets an object swap behaviour at runtime, shown with a C++20 example using std::unique_ptr, plus the lighter std::function version.</p><p class="meta"><time datetime="2025-01-17">17 January 2025</time><span>C++, design patterns</span></p></div></li><li><a class="thumb" href="/blog/object-oriented-modelling-decomposition-generalization/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/strategy-pattern-cpp/">The Strategy pattern in modern C++</a></h2><p>How the Strategy pattern lets an object swap behaviour at runtime, shown with a C++20 example using std::unique_ptr, plus the lighter std::function version.</p><p class="meta"><time datetime="2025-01-17">17 January 2025</time><span>C++, design patterns</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/object-oriented-modelling-decomposition-generalization/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="190" y="30" width="100" height="44" rx="3"/>
 <path d="M214 52h52" stroke-width="1.2"/>
 <path d="M240 74v14"/><path d="M240 88l-8 8 8 8 8-8z"/>
@@ -152,7 +147,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M370 198v34"/>
 <rect class="acc" x="340" y="232" width="60" height="28" rx="3" stroke="none"/>
 <rect x="340" y="232" width="60" height="28" rx="3"/>
-</svg></a><div><h2><a href="/blog/object-oriented-modelling-decomposition-generalization/">Object-oriented modelling, part 2: decomposition and generalization</a></h2><p>How to split a system into parts with association, aggregation and composition, how inheritance generalizes shared behaviour, and how each one maps to C++ ownership.</p><p class="meta"><time datetime="2023-03-13">13 March 2023</time><span>C++, software design, UML</span></p></div></li><li><a class="thumb" href="/blog/object-oriented-modelling-abstraction-encapsulation/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></a><div><h2><a href="/blog/object-oriented-modelling-decomposition-generalization/">Object-oriented modelling, part 2: decomposition and generalization</a></h2><p>How to split a system into parts with association, aggregation and composition, how inheritance generalizes shared behaviour, and how each one maps to C++ ownership.</p><p class="meta"><time datetime="2023-03-13">13 March 2023</time><span>C++, software design, UML</span></p></div></li><li class="t t4"><a class="thumb" href="/blog/object-oriented-modelling-abstraction-encapsulation/" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="140" y="60" width="200" height="150" rx="6"/>
 <path d="M140 100h200"/>
 <path d="M170 80h80" stroke-width="1.2"/>
@@ -166,8 +161,8 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <path d="M60 230h90M330 230h90" stroke-width="1"/>
 <path d="M60 222v16M150 222v16M330 222v16M420 222v16" stroke-width="1"/>
 </svg></a><div><h2><a href="/blog/object-oriented-modelling-abstraction-encapsulation/">Object-oriented modelling, part 1: abstraction and encapsulation</a></h2><p>What abstraction and encapsulation mean in practice, how programming languages arrived at them, and how to show them in C++ code and UML class diagrams.</p><p class="meta"><time datetime="2023-03-10">10 March 2023</time><span>C++, software design, UML</span></p></div></li></ul>
-  <div class="join sheet">
-    <h2 style="font-size:20px">Get new posts by email</h2>
+  <div class="t indigo join">
+    <h2>Get new posts by email</h2>
     <form class="signup" action="https://app.kit.com/forms/10219372/subscriptions" method="post">
   <label for="email-blog">Your email</label>
   <div class="row">
@@ -177,12 +172,12 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
   <p class="fine">Free. You get the one-page C++ Roadmap 2027 checklist, then an email when a new video or post is out. Unsubscribe any time.</p>
 </form>
   </div>
-</div></div></main>
-<footer class="site-foot"><div class="wrap">
+</div></main>
+<footer class="site-foot"><div class="wrap"><div class="foot">
   <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
   <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
   <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
-</div></footer>
+</div></div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),
 mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
@@ -193,7 +188,14 @@ s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-col
 if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
 if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
 try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
-if(mq.addEventListener)mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+if(m&&n){var set=function(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu');};
+m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true');});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!n.contains(e.target)&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus();}});}
+})();
 </script>
 </body>
 </html>

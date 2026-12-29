@@ -244,8 +244,8 @@ def web():
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://morebyt.com/career/cpp-roadmap/">
 <link rel="canonical" href="https://morebyt.com/career/cpp-roadmap/">
-<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -395,6 +395,18 @@ h4{{font:600 14px var(--sans);color:var(--ink-2);margin:0 0 6px}}
   .qs{{columns:1}}
   .res{{grid-template-columns:1fr}}
 }}
+
+/* tiles, as on the rest of the site */
+.hero{{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--gap);align-items:stretch;padding:0}}
+.hero > div{{border-radius:var(--r);padding:clamp(24px,4vw,52px)}}
+.hero > div:first-child{{--ink-2:#DADDFB;--line:#fff;background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px}}
+.box,.card,.job,.trend,.proj,.spec{{border:0;border-radius:24px}}
+.box.end{{border-radius:var(--r);background:var(--sheet)}}
+.stds,.flow li{{border-color:var(--rule)}} .stds{{border-radius:20px;background:var(--sheet)}}
+.flow li:first-child{{border-radius:20px 0 0 20px}} .flow li:last-child{{border-radius:0 20px 20px 0}}
+.jobs,.trends{{gap:var(--gap)}} .job,.trend{{padding:22px}} .job{{display:block}}
+.progress button{{border-radius:99px;padding:5px 12px}}
+@media (max-width:860px){{.hero{{grid-template-columns:1fr}} .flow li:first-child{{border-radius:20px 20px 0 0}} .flow li:last-child{{border-radius:0 0 20px 20px}}}}
 @media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}} .bar i{{transition:none}}}}
 </style>
 </head>

@@ -15,7 +15,7 @@ from vtkmodules.util.numpy_support import vtk_to_numpy
 from vtkmodules.vtkIOHDF import vtkHDFReader
 
 OUT = Path(__file__).resolve().parent.parent / "content" / "home" / "le1.svg"
-STOPS = [(0, "DFE8F1"), (.3, "9CBBD8"), (.45, "3F77B0"), (.6, "1B3F73"), (.8, "E86A2B"), (1, "FF9A3D")]
+STOPS = [(0, "DCE9FF"), (0.3, "9CC0FF"), (0.5, "4F7BFF"), (0.65, "2B2F8F"), (0.8, "FF6F61"), (1, "FFB199")]
 K = 100                                   # SVG units per metre
 OUTER, HOLE = (3.25, 2.75), (2.0, 1.0)    # half axes, m
 

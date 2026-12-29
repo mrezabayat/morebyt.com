@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
-(function(){var r=document.documentElement;
+(function(){var r=document.documentElement;r.classList.add('js');
 try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
 r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
 </script>
@@ -15,13 +15,13 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <meta property="og:url" content="https://morebyt.com/work/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://morebyt.com/work/">
-<meta name="theme-color" content="#FBFCFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=f2b5e4d2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=3db3c765">
 <meta property="og:image" content="https://morebyt.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,38 +32,36 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <style>
-.page{padding:var(--s6) 0 var(--s5);max-width:860px}
-.page h1{margin-bottom:var(--s4)}
-.services{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
-.services h2{font-size:20px;margin-bottom:var(--s2)}
+.services{list-style:none;margin:0;padding:0;display:contents}
+.services h2{font-size:24px;margin-bottom:var(--s2)}
 .services p{margin:0;color:var(--ink-2)}
 .services .fit{margin-top:var(--s2);font-size:16px}
-.steps{margin:var(--s3) 0 0;padding-left:1.4em;max-width:var(--measure)}
+.steps{margin:0;padding-left:1.4em;max-width:var(--measure)}
 .steps li{margin-bottom:var(--s2);padding-left:6px}
-.steps li::marker{font-family:var(--sans);color:var(--ink-2)}
-.block{margin:var(--s5) 0 0}
-.page h3{font-size:19px;letter-spacing:-.005em}
-.story p{max-width:var(--measure)}
-.contact div{display:grid;grid-template-columns:140px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule)}
-.contact div:last-child{border-bottom:1px solid var(--rule)}
+.steps li::marker{color:var(--ink-2)}
+.aside{grid-column:1/-1;margin:8px 16px}
+.story p,.block > p{max-width:var(--measure)}
+.contact{margin:0}
+.contact div{display:grid;grid-template-columns:160px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule)}
+.contact div:first-child{border-top:0;padding-top:0}
+.contact div:last-child{padding-bottom:0}
 .contact dt{color:var(--ink-2)}
 .contact dd{margin:0;overflow-wrap:anywhere}
-@media (max-width:760px){.services{grid-template-columns:1fr}}
+@media (max-width:560px){.contact div{grid-template-columns:1fr}}
 </style><header class="site-head"><div class="wrap">
   <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
-  <div class="head-right"><nav class="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/" aria-current="page">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/" aria-current="page">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
 </div></header>
-<main id="main"><div class="wrap"><div class="page">
+<main id="main"><div class="wrap tiles">
 
-  <h1>Work</h1>
-  <p class="lede">From power-plant generators to parallel finite element code, video compression and network monitoring.</p>
-  <div class="block"><div class="job has-logo"><span class="tile"><img src="/assets/logos/cisco.svg" alt="" loading="lazy"></span><h3>Cisco ThousandEyes</h3><span class="dates">October 2025 to now</span><span class="role">Senior Software Engineer, London</span></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/v-nova.png" alt="" loading="lazy"></span><h3>V-Nova</h3><span class="dates">September 2023 to October 2025</span><span class="role">Software Engineer, London</span><p>Video compression and low-latency streaming. Cut LCEVC decoding latency by 82% on Linux and macOS, streamed immersive 6DoF video to Apple Vision Pro, and brought VC-6 decoding to the TorchCodec and Decord machine learning libraries.</p></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/siemens.svg" alt="" loading="lazy"></span><h3>Siemens</h3><span class="dates">February 2022 to September 2023</span><span class="role">Software Engineer, London</span><p>Maintained and tested the State Estimation component, and researched, prototyped and designed a new one for hybrid neural networks.</p></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/upc.svg" alt="" loading="lazy"></span><h3>Universitat Politècnica de Catalunya</h3><span class="dates">July 2020 to January 2022</span><span class="role">Postdoctoral researcher and software developer, Barcelona</span><p>High-performance computing for coupled physics, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and I wrote parallel C++ to simulate them.</p><div class="soft"><span class="tile"><img src="/assets/logos/hiperlife.svg" alt="" loading="lazy"></span><div><h4>hiperlife</h4><p>An open-source finite element library in C++ and MPI, used to simulate cells, tissues and other multiphysics problems. I&#x27;m listed as one of its main contributors. My part:</p><ul><li>An immersed method in 2D and 3D, which simulates a complicated shape on a simple regular mesh by letting the shape cut through it</li><li>Accurate integration over the elements the shape cuts, including shapes defined by NURBS</li><li>A stabilisation method that keeps the solution reliable when a cut leaves only a sliver of an element, running in parallel</li><li>Material models for flexoelectricity, coupling deformation and electric fields</li></ul><p class="links"><a href="https://gitlab.com/hiperlife-org/hiperlife" target="_blank" rel="noopener">Source code</a><a href="https://gitlab.com/hiperlife-org/hiperlife/-/blob/main/AUTHORS" target="_blank" rel="noopener">Contributors</a><a href="https://doi.org/10.5821/data-2117-347460-42" target="_blank" rel="noopener">Citation</a></p></div></div></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/mapna.png" alt="" loading="lazy"></span><h3>MAPNA Generator</h3><span class="dates">October 2016 to July 2020</span><span class="role">R&amp;D Engineer and CAE Specialist, Iran</span><p>Mechanical design and finite element analysis of generators from 25 to 250 MW, on models of up to 5 million degrees of freedom, with ANSYS workflows I automated.</p></div></div>
-</div></div></main>
-<footer class="site-foot"><div class="wrap">
+  <header class="t lead yellow"><h1>Work</h1><p class="lede">From power-plant generators to parallel finite element code, video compression and network monitoring.</p></header>
+  <div class="t"><div class="job has-logo"><span class="tile"><img src="/assets/logos/cisco.svg" alt="" loading="lazy"></span><h3>Cisco ThousandEyes</h3><span class="dates">October 2025 to now</span><span class="role">Senior Software Engineer, London</span></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/v-nova.png" alt="" loading="lazy"></span><h3>V-Nova</h3><span class="dates">September 2023 to October 2025</span><span class="role">Software Engineer, London</span><p>Video compression and low-latency streaming. Cut LCEVC decoding latency by 82% on Linux and macOS, streamed immersive 6DoF video to Apple Vision Pro, and brought VC-6 decoding to the TorchCodec and Decord machine learning libraries.</p></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/siemens.svg" alt="" loading="lazy"></span><h3>Siemens</h3><span class="dates">February 2022 to September 2023</span><span class="role">Software Engineer, London</span><p>Maintained and tested the State Estimation component, and researched, prototyped and designed a new one for hybrid neural networks.</p></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/upc.svg" alt="" loading="lazy"></span><h3>Universitat Politècnica de Catalunya</h3><span class="dates">July 2020 to January 2022</span><span class="role">Postdoctoral researcher and software developer, Barcelona</span><p>High-performance computing for coupled physics, in a project funded by the European Research Council. We studied flexoelectric materials, which produce electricity when they bend, and I wrote parallel C++ to simulate them.</p><div class="soft"><span class="tile"><img src="/assets/logos/hiperlife.svg" alt="" loading="lazy"></span><div><h4>hiperlife</h4><p>An open-source finite element library in C++ and MPI, used to simulate cells, tissues and other multiphysics problems. I&#x27;m listed as one of its main contributors. My part:</p><ul><li>An immersed method in 2D and 3D, which simulates a complicated shape on a simple regular mesh by letting the shape cut through it</li><li>Accurate integration over the elements the shape cuts, including shapes defined by NURBS</li><li>A stabilisation method that keeps the solution reliable when a cut leaves only a sliver of an element, running in parallel</li><li>Material models for flexoelectricity, coupling deformation and electric fields</li></ul><p class="links"><a href="https://gitlab.com/hiperlife-org/hiperlife" target="_blank" rel="noopener">Source code</a><a href="https://gitlab.com/hiperlife-org/hiperlife/-/blob/main/AUTHORS" target="_blank" rel="noopener">Contributors</a><a href="https://doi.org/10.5821/data-2117-347460-42" target="_blank" rel="noopener">Citation</a></p></div></div></div><div class="job has-logo"><span class="tile"><img src="/assets/logos/mapna.png" alt="" loading="lazy"></span><h3>MAPNA Generator</h3><span class="dates">October 2016 to July 2020</span><span class="role">R&amp;D Engineer and CAE Specialist, Iran</span><p>Mechanical design and finite element analysis of generators from 25 to 250 MW, on models of up to 5 million degrees of freedom, with ANSYS workflows I automated.</p></div></div>
+</div></main>
+<footer class="site-foot"><div class="wrap"><div class="foot">
   <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
   <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
   <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
-</div></footer>
+</div></div></footer>
 <script>
 (function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),
 mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
@@ -74,7 +72,14 @@ s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-col
 if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
 if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
 try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
-if(mq.addEventListener)mq.addEventListener('change',apply);apply();})();
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+if(m&&n){var set=function(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu');};
+m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true');});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!n.contains(e.target)&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus();}});}
+})();
 </script>
 </body>
 </html>
