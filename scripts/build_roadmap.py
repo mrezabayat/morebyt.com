@@ -283,7 +283,7 @@ section{{padding:72px 0 8px}}
 .std-3{{opacity:.62}} .std-3 b{{text-decoration:line-through;text-decoration-thickness:2px}}
 
 /* progress */
-.progress{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}}
+.progress{{position:sticky;top:var(--head);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}}
 .progress .wrap{{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;font:13px var(--sans);color:var(--ink-2)}}
 .bar{{flex:1;height:8px;border:1px solid var(--rule-2);border-radius:5px;overflow:hidden}}
 .bar i{{display:block;height:100%;width:0;background:var(--good);transition:width .3s}}

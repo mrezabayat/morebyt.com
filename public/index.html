@@ -21,7 +21,7 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=ca0a61d7">
+<link rel="stylesheet" href="/assets/site.css?v=22168a1a">
 <meta property="og:image" content="https://morebyt.com/assets/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,10 +33,6 @@ r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-col
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <style>
-.intro{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,60px)}
-.intro h1{font-size:clamp(38px,4.9vw,76px);line-height:1.02}
-.intro .lede{font-size:19px;line-height:1.55;margin:32px 0;max-width:56ch}
-.actions{gap:12px 24px}
 figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}
 .mesh{display:block;width:100%;height:auto;font-family:var(--sans)}
 .tri{stroke:#fff}
@@ -50,6 +46,12 @@ figure{margin:0;display:flex;flex-direction:column;justify-content:space-between
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0}}
 figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
+</style>
+<style>
+.intro{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,60px)}
+.intro h1{font-size:clamp(38px,4.9vw,76px);line-height:1.02}
+.intro .lede{font-size:19px;line-height:1.55;margin:32px 0;max-width:56ch}
+.actions{gap:12px 24px}
 .om dl{margin:24px 0;display:grid;gap:14px}
 .om dt{font-weight:650}
 .om dd{margin:0}
@@ -59,7 +61,7 @@ figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
 .about .actions{margin:0}
 </style><header class="site-head"><div class="wrap">
   <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
-  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/#omsys">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
+  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/omsys/">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
 </div></header>
 <main id="main"><div class="wrap tiles">
 <section class="t t7 indigo intro">
@@ -91,7 +93,7 @@ figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
 <section class="t t5 yellow om" id="omsys">
   <h2>OMSYS: engineering simulation that an AI agent can run</h2>
   <p>A language model can describe a physics problem, but it shouldn&#x27;t be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn&#x27;t balance.</p><dl><div><dt>Working today</dt><dd>Heat conduction and linear elasticity, on FEniCSx and MFEM</dd></div><div><dt>Built to be checked</dt><dd>Published benchmarks run in CI on every engine</dd></div><div><dt>Next</dt><dd>Fluid flow with OpenFOAM, then coupled multiphysics through preCICE</dd></div></dl>
-  <p class="actions"><a href="https://github.com/omsys-project/omsys" target="_blank" rel="noopener">See OMSYS on GitHub</a><a href="https://omsys-project.github.io/omsys/" target="_blank" rel="noopener">Read the documentation</a></p>
+  <p class="actions"><a href="/omsys/">More about OMSYS</a><a href="https://github.com/omsys-project/omsys" target="_blank" rel="noopener">See it on GitHub</a></p>
 </section>
 
 <section class="t t7 lilac col" id="work">

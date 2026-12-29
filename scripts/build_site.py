@@ -133,11 +133,11 @@ def head(title, description, path, extra_css="", og_image=None, og_image_alt=Non
 
 
 def header(current):
-    items = [("/#omsys", "OMSYS"), ("/work", "Work"), ("/research", "Research"), ("/projects", "Projects"),
+    items = [("/omsys", "OMSYS"), ("/work", "Work"), ("/research", "Research"), ("/projects", "Projects"),
              ("/blog", "Blog"), ("/about", "About"), ("/contact", "Contact")]
     cur = ' aria-current="page"'
     # Internal links end in "/" so they don't go through a 308 redirect first.
-    links = "".join(f'<a href="{h if "#" in h else h + "/"}"{cur if h == current else ""}>{n}</a>' for h, n in items)
+    links = "".join(f'<a href="{h}/"{cur if h == current else ""}>{n}</a>' for h, n in items)
     return f"""<header class="site-head"><div class="wrap">
   <a class="mark" href="/">{LOGO}{NAME}</a>
   <div class="head-right">{TOGGLE_BUTTON}{MENU_BUTTON}<nav class="nav" id="nav" aria-label="Main">{links}</nav></div>
@@ -172,12 +172,8 @@ def signup(field_id, button="Send me the roadmap", label="Your email",
 
 
 # ------------------------------------------------------------------ home
-HOME_CSS = """
+MESH_CSS = """
 <style>
-.intro{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,60px)}
-.intro h1{font-size:clamp(38px,4.9vw,76px);line-height:1.02}
-.intro .lede{font-size:19px;line-height:1.55;margin:32px 0;max-width:56ch}
-.actions{gap:12px 24px}
 figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}
 .mesh{display:block;width:100%;height:auto;font-family:var(--sans)}
 .tri{stroke:#fff}
@@ -191,6 +187,14 @@ figure{margin:0;display:flex;flex-direction:column;justify-content:space-between
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes fade{from{opacity:0}}
 figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
+</style>"""
+
+HOME_CSS = """
+<style>
+.intro{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,60px)}
+.intro h1{font-size:clamp(38px,4.9vw,76px);line-height:1.02}
+.intro .lede{font-size:19px;line-height:1.55;margin:32px 0;max-width:56ch}
+.actions{gap:12px 24px}
 .om dl{margin:24px 0;display:grid;gap:14px}
 .om dt{font-weight:650}
 .om dd{margin:0}
@@ -256,7 +260,7 @@ def home():
     page = head(f"{NAME}, computational engineer", me["description"], "/")
     page = page.replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>')
     mesh = (ROOT / "content" / "home" / "le1.svg").read_text(encoding="utf-8").strip()
-    return (page + HOME_CSS + header("/") + f"""
+    return (page + MESH_CSS + HOME_CSS + header("/") + f"""
 <main id="main"><div class="wrap tiles">
 <section class="t t7 indigo intro">
   <h1>{escape(me["headline"])}</h1>
@@ -269,7 +273,7 @@ def home():
 <section class="t t5 yellow om" id="omsys">
   <h2>{escape(DATA["omsys"]["title"])}</h2>
   <p>{escape(DATA["omsys"]["text"])}</p><dl>{facts}</dl>
-  <p class="actions"><a href="{escape(DATA["omsys"]["url"])}">See OMSYS on GitHub</a><a href="{escape(DATA["omsys"]["site"])}">Read the documentation</a></p>
+  <p class="actions"><a href="/omsys/">More about OMSYS</a><a href="{escape(DATA["omsys"]["url"])}">See it on GitHub</a></p>
 </section>
 
 <section class="t t7 lilac col" id="work">
@@ -381,6 +385,74 @@ def about():
   {story}
   <section class="t t5 pink block"><h2>Languages</h2><p>{escape(me["languages"])}</p></section>
   <section class="t block"><h2>Education</h2><p class="muted">{escape(DATA["education"]["text"])}</p>{rows(DATA["education"]["items"])}</section>""")
+
+
+OMSYS_CSS = """
+<style>
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0}
+.lead .status{margin:20px 0 0;font-weight:600}
+.case pre{margin:0;padding:20px 22px;background:var(--panel);border-radius:18px;overflow-x:auto;font:14px/1.65 var(--mono)}
+.case .k{color:var(--hl-kw)}.case .c{color:var(--hl-com)}
+.session ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.session li{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:10px}
+.session p{margin:0}
+.session li p{padding:16px 18px;border-radius:20px;font-size:16px;line-height:1.45}
+.session .who{display:block;font-size:14px;margin-bottom:4px;opacity:.85}
+.session .ask{border:1.5px solid rgb(255 255 255 / .45);border-bottom-left-radius:4px;align-self:end}
+.session .reply{background:var(--yellow-lit);color:#161B3D;border-top-left-radius:4px}
+.session .reply.no{background:#FFC9BF}
+.session .more{margin-top:28px}
+.checks{margin:0;padding-left:1.2em}.checks li{margin-bottom:10px}
+.engines{margin:24px 0 0}
+.engines div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:13px 0;border-top:1px solid var(--rule)}
+.engines dt{font-weight:650}.engines dd{margin:0}
+.steps-done{list-style:none;margin:24px 0 0;padding:0}
+.steps-done li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding-bottom:16px;align-items:start}
+.steps-done b,.steps-done span{display:block}.steps-done span{color:var(--ink-2)}
+.steps-done i{font:600 14px/1 var(--sans);text-align:center;padding:7px 0;border-radius:99px;border:1.5px solid var(--ink)}
+.steps-done .done i{background:var(--ink);color:var(--tile)}
+@media (max-width:900px){.session ol{grid-template-columns:1fr;gap:22px}.session .ask{margin-right:32px}.session .reply{margin-left:32px}}
+@media (max-width:560px){.engines div{grid-template-columns:1fr}}
+</style>"""
+
+
+def yaml_colours(text):
+    """Colour the comments and keys of a small YAML file."""
+    lines = []
+    for line in escape(text.rstrip(), quote=False).split("\n"):
+        if line.lstrip().startswith("#"):
+            lines.append(f'<span class="c">{line}</span>')
+        else:
+            lines.append(re.sub(r"(?<![\w/])([a-z_]+)(?=:(?:\s|$))", r'<span class="k">\1</span>', line))
+    return "\n".join(lines)
+
+
+def omsys():
+    o, me = DATA["omsys"], DATA["profile"]
+    p = o["page"]
+    # the case file and the session are from omsys's own docs/agents/transcripts/le1.md
+    case = yaml_colours((ROOT / "content" / "omsys" / "le1.yaml").read_text(encoding="utf-8"))
+    mesh = (ROOT / "content" / "home" / "le1.svg").read_text(encoding="utf-8").strip()
+    steps = "".join(f'<li><p class="ask"><span class="who">Agent</span>{escape(a)}</p>'
+                    f'<p class="reply{" no" if b.startswith("Refused") else ""}"><span class="who">OMSYS</span>{escape(b)}</p></li>' for a, b in p["session"]["steps"])
+    checks = "".join(f"<li>{escape(x)}</li>" for x in p["checks"]["items"])
+    engines = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in p["engines"]["rows"])
+    done = p["roadmap"]["done"]
+    road = "".join(f'<li{" class=\"done\"" if n < done else ""}><i>{"Done" if n < done else "Next" if n == done else "Later"}</i>'
+                   f"<div><b>{escape(a)}</b><span>{escape(b)}</span></div></li>" for n, (a, b) in enumerate(p["roadmap"]["items"]))
+    why = "".join(f"<p>{escape(x)}</p>" for x in p["why"]["text"])
+    more, more_url = p["session"]["link"]
+    links = f'<p class="status">{escape(p["status"])}</p><p class="links"><a href="{escape(o["url"])}">See OMSYS on GitHub</a><a href="{escape(o["site"])}">Read the documentation</a></p>'
+    return simple_page("OMSYS", "OMSYS is an open-source tool that lets an AI agent run engineering simulations on real solvers, and checks every result.", "/omsys", f"""
+  {lead(escape(o["title"]), escape(o["text"]), "yellow", links)}
+  <section class="t t7 case"><h2>{escape(p["case"]["title"])}</h2><p>{escape(p["case"]["text"])}</p><pre tabindex="0" aria-label="The case file"><code>{case}</code></pre></section>
+  <figure class="t t5 pink">{mesh}<figcaption>{md_links(me["figure_caption"])}</figcaption></figure>
+  <section class="t indigo session"><h2>{escape(p["session"]["title"])}</h2><p class="lede">{escape(p["session"]["text"])}</p>
+    <ol>{steps}</ol><p class="more"><a href="{escape(more_url)}">{escape(more)}</a></p></section>
+  <section class="t t5 lilac"><h2>{escape(p["checks"]["title"])}</h2><ul class="checks">{checks}</ul></section>
+  <section class="t t7 blue"><h2>{escape(p["engines"]["title"])}</h2><p>{escape(p["engines"]["text"])}</p><dl class="engines">{engines}</dl></section>
+  <section class="t t7 green"><h2>{escape(p["roadmap"]["title"])}</h2><p>{escape(p["roadmap"]["text"])}</p><ol class="steps-done">{road}</ol></section>
+  <section class="t t5 peach"><h2>{escape(p["why"]["title"])}</h2>{why}</section>""", MESH_CSS + OMSYS_CSS)
 
 
 def contact():
@@ -540,7 +612,7 @@ def write(rel, text):
 
 if __name__ == "__main__":
     write("index.html", home())
-    for name, page in (("work", work), ("research", research), ("about", about), ("contact", contact)):
+    for name, page in (("work", work), ("omsys", omsys), ("research", research), ("about", about), ("contact", contact)):
         write(f"{name}/index.html", page())
     write("consulting/index.html", consulting())
     write("projects/index.html", projects())

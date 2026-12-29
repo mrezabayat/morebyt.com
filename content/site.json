@@ -51,7 +51,7 @@
         {
           "title": "Back to computational mechanics, with OMSYS",
           "text": [
-            "I still love computational mechanics, and that's why I started [OMSYS](https://github.com/omsys-project/omsys). It's an open-source tool that lets an AI agent set up an engineering simulation, run it on a real solver and check the result. It needs both halves of what I've learned: the physics, and the software around it."
+            "I still love computational mechanics, and that's why I started [OMSYS](/omsys/). It's an open-source tool that lets an AI agent set up an engineering simulation, run it on a real solver and check the result. It needs both halves of what I've learned: the physics, and the software around it."
           ]
         },
         {
@@ -84,7 +84,110 @@
         "Fluid flow with OpenFOAM, then coupled multiphysics through preCICE"
       ]
     ],
-    "site": "https://omsys-project.github.io/omsys/"
+    "site": "https://omsys-project.github.io/omsys/",
+    "page": {
+      "status": "Early development. There's no release yet, but you can run it from source.",
+      "case": {
+        "title": "One file describes the problem",
+        "text": "Shape, mesh, material, physics and loads, with units. It describes the problem, not the engine, so every engine that can handle the problem reads the same file."
+      },
+      "session": {
+        "title": "What happens when an agent uses it",
+        "text": "This is a real session, recorded on 18 December 2026, shortened here and put into plain words. The agent solves the case above: how much stress is there at the tip of the hole?",
+        "steps": [
+          [
+            "Check this case on MFEM, with 4 processes.",
+            "Refused. MFEM runs on one process only. FEniCSx can run this case."
+          ],
+          [
+            "Then choose the engine yourself, and run it.",
+            "Done, on FEniCSx. The solver converged and the forces balance."
+          ],
+          [
+            "What's the stress at the tip of the hole?",
+            "92.24 MPa"
+          ],
+          [
+            "Is that right?",
+            "Yes. The published value is 92.7 MPa, so it's 0.5% off. The limit is 1%."
+          ]
+        ],
+        "link": [
+          "Read the full session",
+          "https://omsys-project.github.io/omsys/agents/transcripts/le1/"
+        ]
+      },
+      "checks": {
+        "title": "What it checks",
+        "items": [
+          "Every quantity has the right kind of unit",
+          "The engine can really run this case, and if not, which one can",
+          "The part is held in place, so it can't slide or rotate away",
+          "The solver converged",
+          "Energy or force balances, or the run fails"
+        ]
+      },
+      "engines": {
+        "title": "Engines",
+        "text": "OMSYS has no solver of its own. It drives open-source engines that people already trust, and Gmsh makes the mesh.",
+        "rows": [
+          [
+            "FEniCSx",
+            "Heat conduction, steady and over time. Linear elasticity. Runs in parallel."
+          ],
+          [
+            "MFEM",
+            "Steady heat conduction. Linear elasticity. One process."
+          ],
+          [
+            "OpenFOAM",
+            "Next: fluid flow"
+          ],
+          [
+            "preCICE",
+            "Later: coupling a fluid to a solid"
+          ]
+        ]
+      },
+      "roadmap": {
+        "title": "Where it's going",
+        "text": "Each step ends with a test case that has to pass in CI.",
+        "done": 3,
+        "items": [
+          [
+            "First solve",
+            "Heat conduction on FEniCSx, from the case file to a checked report"
+          ],
+          [
+            "Two engines",
+            "The same file on FEniCSx and MFEM, compared with a published benchmark"
+          ],
+          [
+            "Agent loop",
+            "From a question to a checked answer with no person in between"
+          ],
+          [
+            "Fluid flow",
+            "Incompressible flow on OpenFOAM"
+          ],
+          [
+            "Coupled physics",
+            "A fluid and a solid that heat each other, through preCICE"
+          ],
+          [
+            "Version 0.1.0",
+            "Install it with pip or conda"
+          ]
+        ]
+      },
+      "why": {
+        "title": "Why I'm building it",
+        "text": [
+          "I've run simulations of power-plant generators, and later I wrote parallel simulation code. In both jobs, the hard question was the same: can I trust this number?",
+          "AI agents make that question more urgent. They're good at setting up a problem and bad at knowing when the answer is wrong. So OMSYS does the calculating and the checking, and the agent does the asking."
+        ]
+      }
+    }
   },
   "work": [
     {

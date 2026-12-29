@@ -232,7 +232,6 @@ LAYOUT_CSS = """
 .cover .acc,.thumb .acc{fill:var(--amber)}
 .post header{margin-bottom:var(--s5)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
-.prose h2{scroll-margin-top:24px}
 .toc-side{display:none}
 .toc-top{margin:0 0 var(--s5);border-radius:18px;background:var(--panel)}
 .toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
@@ -246,7 +245,7 @@ LAYOUT_CSS = """
 @media (min-width:1100px){
   .post-grid{display:grid;grid-template-columns:minmax(0,876px) 260px;gap:40px;justify-content:center}
   .post-grid:not(:has(.toc-side)){grid-template-columns:minmax(0,876px)}
-  .toc-side{display:block;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-top:4px}
+  .toc-side{display:block;position:sticky;top:calc(var(--head) + 8px);align-self:start;max-height:calc(100vh - var(--head) - 24px);overflow:auto;padding-top:4px}
   .toc-top{display:none}
 }
 </style>"""
@@ -431,7 +430,7 @@ def feed(posts):
             f"{entries}</channel></rss>\n")
 
 
-STATIC_PAGES = ["/", "/work/", "/research/", "/about/", "/contact/", "/career/", "/career/cpp-roadmap/", "/projects/", "/blog/", "/consulting/"]
+STATIC_PAGES = ["/", "/omsys/", "/work/", "/research/", "/about/", "/contact/", "/career/", "/career/cpp-roadmap/", "/projects/", "/blog/", "/consulting/"]
 
 
 def sitemap(posts):
