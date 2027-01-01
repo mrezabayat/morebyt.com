@@ -1,3 +1,6 @@
 .DS_Store
 # The roadmap PDF is the email-gated download (delivered by Kit), so keep it out of the repo
 *.pdf
+# Local wrangler state (test database) and secrets
+.wrangler/
+.dev.vars

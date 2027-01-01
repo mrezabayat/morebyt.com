@@ -252,6 +252,33 @@ LAYOUT_CSS = """
 }
 </style>"""
 
+COMMENT_CSS = """
+<style>
+.comments{margin-top:var(--s6);scroll-margin-top:calc(var(--head) + 12px)}
+.comments h2{font-size:clamp(23px,3vw,28px)}
+.c-list{list-style:none;margin:0 0 var(--s5);padding:0}
+.c-list li{padding:var(--s3) 0;border-top:1px solid var(--rule)}
+.c-list li:first-child{border-top:0;padding-top:0}
+.c-head{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:0 0 4px}
+.c-head time,.c-head a{font-size:15px;color:var(--ink-2)}
+.c-body{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.c-form{display:grid;justify-items:start}
+.c-form h3{margin-bottom:var(--s3)}
+.c-form label{font:500 15px var(--sans);margin-bottom:6px}
+.c-form input,.c-form textarea{width:100%;font:17px/1.5 var(--sans);padding:10px 14px;margin-bottom:var(--s3);border:1.5px solid var(--rule-2);border-radius:14px;background:var(--paper);color:var(--ink)}
+.c-form input{min-height:48px;max-width:360px}
+.c-form textarea{resize:vertical;min-height:120px}
+.c-check{width:100%;max-width:360px}
+.c-status{margin:12px 0 0;color:var(--good)}
+.c-status:empty{display:none}
+.c-status.bad{color:var(--warn)}
+.c-form .fine{font-size:15px;color:var(--ink-2);margin:12px 0 0}
+.c-form .btn:disabled{opacity:.6;cursor:default}
+.c-admin h1{margin-bottom:var(--s4)}
+.c-admin .actions{margin-top:12px}
+.c-form[hidden]{display:none}
+</style>"""
+
 LIST_CSS = """
 <style>
 .posts{list-style:none;margin:0;padding:0;display:contents}
@@ -370,7 +397,7 @@ def post_page(slug, meta, body):
     head = site.head(f'{meta["title"]} | {site.NAME}', meta["description"], url,
                      og_image=f"{url}{og}", og_image_alt=meta.get("cover_alt") or meta["title"], og_type="article")
     head = head.replace("</head>", ld + "\n</head>")
-    return (head + POST_CSS + LAYOUT_CSS + site.header("/blog") + f"""
+    return (head + POST_CSS + LAYOUT_CSS + COMMENT_CSS + site.header("/blog") + f"""
 <main id="main"><div class="wrap post-wrap"><div class="post-grid">
 <article class="post t">
   <header>
@@ -387,11 +414,56 @@ def post_page(slug, meta, body):
     <h2 style="font-size:20px">Get the next post by email</h2>
     {site.signup("email-post", button="Join the list")}
   </div>
+  {comments(slug)}
 </article>
 {side}
 </div></div></main>
 {TOC_JS if side else ""}
 """ + site.footer())
+
+
+def comments(slug):
+    """Comment list and form. assets/comments.js fills it in and shows it once /api/comments answers."""
+    return f"""<section class="comments" id="comments" data-post="{slug}" aria-labelledby="comments-h" hidden>
+    <h2 id="comments-h">Comments</h2>
+    <ol class="c-list" hidden></ol>
+    <form class="c-form sheet">
+      <h3>Leave a comment</h3>
+      <label for="c-name">Name</label>
+      <input id="c-name" name="name" autocomplete="name" maxlength="60" dir="auto" required>
+      <label for="c-body">Comment</label>
+      <textarea id="c-body" name="body" rows="5" maxlength="3000" dir="auto" required></textarea>
+      <div class="c-check"></div>
+      <button class="btn btn-primary" type="submit">Post comment</button>
+      <p class="c-status" role="status"></p>
+      <p class="fine">No account needed. I read each comment before it appears. Your name and comment are stored; Cloudflare runs the spam check.</p>
+    </form>
+  </section>
+  <script src="{site.asset("comments.js")}" defer></script>"""
+
+
+def admin_page():
+    """/comments-admin/: not linked anywhere; the API behind it needs ADMIN_KEY."""
+    head = site.head(f"Comments | {site.NAME}", "Approve comments.", "/comments-admin/")
+    head = head.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    return head + COMMENT_CSS + site.header("") + f"""
+<main id="main"><div class="wrap"><div class="t c-admin">
+  <h1>Comments</h1>
+  <form id="login" class="c-form">
+    <label for="key">Admin key</label>
+    <input id="key" name="key" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary" type="submit">Open</button>
+  </form>
+  <p id="status" class="c-status bad" role="status"></p>
+  <div id="out" hidden>
+    <h2>Waiting (<span id="pending-n">0</span>)</h2>
+    <ol class="c-list" id="pending"></ol>
+    <h2>Published (<span id="approved-n">0</span>)</h2>
+    <ol class="c-list" id="approved"></ol>
+  </div>
+</div></div></main>
+<script src="{site.asset("comments-admin.js")}" defer></script>
+""" + site.footer()
 
 
 def _json(s):
@@ -465,6 +537,9 @@ def main():
         (out / "index.html").write_text(site.new_tabs(post_page(slug, meta, body)), encoding="utf-8")
         print("built", out.relative_to(ROOT))
     (OUT / "index.html").write_text(site.new_tabs(index_page(posts)), encoding="utf-8")
+    admin = ROOT / "public" / "comments-admin" / "index.html"
+    admin.parent.mkdir(exist_ok=True)
+    admin.write_text(site.new_tabs(admin_page()), encoding="utf-8")
     (ROOT / "public" / "feed.xml").write_text(feed(posts), encoding="utf-8")
     (ROOT / "public" / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
     (ROOT / "public" / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
