@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-conv" viewBox="0 0 560 662" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.fig-conv .a{stroke:#D9483A}.fig-conv .b{stroke:#2C45C4}.fig-conv .fa{fill:#D9483A}.fig-conv .fb{fill:#2C45C4}.fig-conv .g{stroke:var(--rule-2,#8D95B5);stroke-opacity:.35;stroke-width:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig-conv .a{stroke:#E8705F}:root:not([data-theme="light"]) .fig-conv .b{stroke:#6C88F2}:root:not([data-theme="light"]) .fig-conv .fa{fill:#E8705F}:root:not([data-theme="light"]) .fig-conv .fb{fill:#6C88F2}}
+:root[data-theme="dark"] .fig-conv .a{stroke:#E8705F}:root[data-theme="dark"] .fig-conv .b{stroke:#6C88F2}:root[data-theme="dark"] .fig-conv .fa{fill:#E8705F}:root[data-theme="dark"] .fig-conv .fb{fill:#6C88F2}</style>
+<text class="t" x="14.0" y="32.0" font-size="16" text-anchor="start" font-weight="600">Kovasznay flow</text>
+<text class="m" x="14.0" y="52.0" font-size="14" text-anchor="start">error compared with the exact pressure</text>
+<path class="g" d="M62 260.4H344"/>
+<text class="m" x="54.0" y="265.4" font-size="14" text-anchor="end">0.002</text>
+<path class="g" d="M62 205.0H344"/>
+<text class="m" x="54.0" y="210.0" font-size="14" text-anchor="end">0.005</text>
+<path class="g" d="M62 163.0H344"/>
+<text class="m" x="54.0" y="168.0" font-size="14" text-anchor="end">0.01</text>
+<path class="g" d="M62 121.1H344"/>
+<text class="m" x="54.0" y="126.1" font-size="14" text-anchor="end">0.02</text>
+<path class="g" d="M62 79.1H344"/>
+<text class="m" x="54.0" y="84.1" font-size="14" text-anchor="end">0.04</text>
+<text class="m" x="68.2" y="304.0" font-size="14" text-anchor="middle">200</text>
+<text class="m" x="162.6" y="304.0" font-size="14" text-anchor="middle">1,000</text>
+<text class="m" x="257.1" y="304.0" font-size="14" text-anchor="middle">5,000</text>
+<text class="m" x="338.4" y="304.0" font-size="14" text-anchor="middle">20,000</text>
+<text class="m" x="203.0" y="326.0" font-size="14" text-anchor="middle">cells</text>
+<path class="a" stroke-width="2" d="M86.2 104.2L161.7 147.1L241.5 177.5L322.3 198.9"/>
+<circle class="fa" cx="86.2" cy="104.2" r="4"/>
+<circle class="fa" cx="161.7" cy="147.1" r="4"/>
+<circle class="fa" cx="241.5" cy="177.5" r="4"/>
+<circle class="fa" cx="322.3" cy="198.9" r="4"/>
+<path class="a" stroke-width="2" stroke-dasharray="7 6" d="M86.2 110.8L161.7 151.7L241.5 184.2L322.3 206.0"/>
+<circle class="fa" cx="86.2" cy="110.8" r="4"/>
+<circle class="fa" cx="161.7" cy="151.7" r="4"/>
+<circle class="fa" cx="241.5" cy="184.2" r="4"/>
+<circle class="fa" cx="322.3" cy="206.0" r="4"/>
+<path class="b" stroke-width="2" d="M86.2 115.7L161.7 171.8L241.5 216.0L322.3 249.0"/>
+<circle class="fb" cx="86.2" cy="115.7" r="4"/>
+<circle class="fb" cx="161.7" cy="171.8" r="4"/>
+<circle class="fb" cx="241.5" cy="216.0" r="4"/>
+<circle class="fb" cx="322.3" cy="249.0" r="4"/>
+<path class="b" stroke-width="2" stroke-dasharray="7 6" d="M86.2 125.1L161.7 180.7L241.5 226.2L322.3 270.4"/>
+<circle class="fb" cx="86.2" cy="125.1" r="4"/>
+<circle class="fb" cx="161.7" cy="180.7" r="4"/>
+<circle class="fb" cx="241.5" cy="226.2" r="4"/>
+<circle class="fb" cx="322.3" cy="270.4" r="4"/>
+<path class="a" stroke-width="1" d="M330.3 198.9L344.3 198.9"/>
+<text class="t" x="350.3" y="203.9" font-size="14" text-anchor="start">plain</text>
+<path class="a" stroke-width="1" d="M330.3 206.0L344.3 216.9"/>
+<text class="t" x="350.3" y="221.9" font-size="14" text-anchor="start">better gradient scheme</text>
+<path class="b" stroke-width="1" d="M330.3 249.0L344.3 249.0"/>
+<text class="t" x="350.3" y="254.0" font-size="14" text-anchor="start">better interpolation</text>
+<path class="b" stroke-width="1" d="M330.3 270.4L344.3 270.4"/>
+<text class="t" x="350.3" y="275.4" font-size="14" text-anchor="start">both</text>
+<text class="t" x="14.0" y="354.0" font-size="16" text-anchor="start" font-weight="600">Couette flow</text>
+<text class="m" x="14.0" y="374.0" font-size="14" text-anchor="start">error compared with the exact pressure</text>
+<path class="g" d="M62 590.8H344"/>
+<text class="m" x="54.0" y="595.8" font-size="14" text-anchor="end">0.0005</text>
+<path class="g" d="M62 549.9H344"/>
+<text class="m" x="54.0" y="554.9" font-size="14" text-anchor="end">0.001</text>
+<path class="g" d="M62 508.9H344"/>
+<text class="m" x="54.0" y="513.9" font-size="14" text-anchor="end">0.002</text>
+<path class="g" d="M62 454.8H344"/>
+<text class="m" x="54.0" y="459.8" font-size="14" text-anchor="end">0.005</text>
+<path class="g" d="M62 413.9H344"/>
+<text class="m" x="54.0" y="418.9" font-size="14" text-anchor="end">0.01</text>
+<text class="m" x="68.2" y="626.0" font-size="14" text-anchor="middle">200</text>
+<text class="m" x="162.6" y="626.0" font-size="14" text-anchor="middle">1,000</text>
+<text class="m" x="257.1" y="626.0" font-size="14" text-anchor="middle">5,000</text>
+<text class="m" x="338.4" y="626.0" font-size="14" text-anchor="middle">20,000</text>
+<text class="m" x="203.0" y="648.0" font-size="14" text-anchor="middle">cells</text>
+<path class="a" stroke-width="2" d="M85.8 416.4L161.8 456.9L242.7 477.2L323.0 500.6"/>
+<circle class="fa" cx="85.8" cy="416.4" r="4"/>
+<circle class="fa" cx="161.8" cy="456.9" r="4"/>
+<circle class="fa" cx="242.7" cy="477.2" r="4"/>
+<circle class="fa" cx="323.0" cy="500.6" r="4"/>
+<path class="a" stroke-width="2" stroke-dasharray="7 6" d="M85.8 428.1L161.8 467.0L242.7 486.9L323.0 509.5"/>
+<circle class="fa" cx="85.8" cy="428.1" r="4"/>
+<circle class="fa" cx="161.8" cy="467.0" r="4"/>
+<circle class="fa" cx="242.7" cy="486.9" r="4"/>
+<circle class="fa" cx="323.0" cy="509.5" r="4"/>
+<path class="b" stroke-width="2" d="M85.8 422.4L161.8 474.0L242.7 517.2L323.0 558.8"/>
+<circle class="fb" cx="85.8" cy="422.4" r="4"/>
+<circle class="fb" cx="161.8" cy="474.0" r="4"/>
+<circle class="fb" cx="242.7" cy="517.2" r="4"/>
+<circle class="fb" cx="323.0" cy="558.8" r="4"/>
+<path class="b" stroke-width="2" stroke-dasharray="7 6" d="M85.8 430.2L161.8 487.8L242.7 535.2L323.0 587.3"/>
+<circle class="fb" cx="85.8" cy="430.2" r="4"/>
+<circle class="fb" cx="161.8" cy="487.8" r="4"/>
+<circle class="fb" cx="242.7" cy="535.2" r="4"/>
+<circle class="fb" cx="323.0" cy="587.3" r="4"/>
+<path class="a" stroke-width="1" d="M331.0 500.6L345.0 500.6"/>
+<text class="t" x="351.0" y="505.6" font-size="14" text-anchor="start">plain</text>
+<path class="a" stroke-width="1" d="M331.0 509.5L345.0 518.6"/>
+<text class="t" x="351.0" y="523.6" font-size="14" text-anchor="start">better gradient scheme</text>
+<path class="b" stroke-width="1" d="M331.0 558.8L345.0 558.8"/>
+<text class="t" x="351.0" y="563.8" font-size="14" text-anchor="start">better interpolation</text>
+<path class="b" stroke-width="1" d="M331.0 587.3L345.0 587.3"/>
+<text class="t" x="351.0" y="592.3" font-size="14" text-anchor="start">both</text>
+</svg>

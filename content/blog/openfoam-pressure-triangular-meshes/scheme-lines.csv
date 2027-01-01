@@ -1,0 +1,41 @@
+problem,coarsest_size,gradSchemes,"div(phi,U)",interpolationSchemes,cells,velocity_error_l2,pressure_error_l2,pressure_force_error_percent,iterations
+kovasznay,0.1,Gauss linear,Gauss linear,linear,14788,4.1022e-04,5.5399e-03,0.4908,1033
+kovasznay,0.1,pointCellsLeastSquares,Gauss linear,linear,14788,2.1906e-04,4.9267e-03,0.6066,1031
+kovasznay,0.1,Gauss linear,Gauss skewCorrected linear,skewCorrected linear,14788,5.2652e-04,2.4631e-03,0.4883,1028
+kovasznay,0.1,pointCellsLeastSquares,Gauss skewCorrected linear,skewCorrected linear,14788,1.5274e-04,1.7450e-03,0.5922,1040
+kovasznay,0.1,Gauss linear,Gauss linear,skewCorrected linear,14788,5.2866e-04,2.5162e-03,0.4914,1027
+kovasznay,0.1,Gauss linear,Gauss skewCorrected linear,linear,14788,4.0669e-04,5.5310e-03,0.4906,1034
+kovasznay,0.1,Gauss skewCorrected linear,Gauss linear,linear,14788,4.0062e-04,4.4553e-03,0.4527,1030
+kovasznay,0.1,Gauss skewCorrected linear,Gauss skewCorrected linear,skewCorrected linear,14788,1.6921e-04,1.8306e-03,0.4537,1025
+kovasznay,0.1,pointCellsLeastSquares,Gauss linear,skewCorrected linear,14788,1.7144e-04,1.8451e-03,0.5940,1030
+kovasznay,0.1,Gauss skewCorrected linear,Gauss linear,skewCorrected linear,14788,1.7650e-04,1.9199e-03,0.4557,1024
+kovasznay,0.103,Gauss linear,Gauss linear,linear,14066,1.8984e-04,2.9342e-03,0.5337,850
+kovasznay,0.103,pointCellsLeastSquares,Gauss linear,linear,14066,1.4548e-04,2.6030e-03,0.6647,867
+kovasznay,0.103,Gauss linear,Gauss skewCorrected linear,skewCorrected linear,14066,1.4783e-04,2.0275e-03,0.5337,860
+kovasznay,0.103,pointCellsLeastSquares,Gauss skewCorrected linear,skewCorrected linear,14066,1.1603e-04,1.8300e-03,0.6678,844
+kovasznay,0.103,Gauss linear,Gauss linear,skewCorrected linear,14066,1.5488e-04,2.0467e-03,0.5342,860
+kovasznay,0.103,Gauss linear,Gauss skewCorrected linear,linear,14066,1.8586e-04,2.9521e-03,0.5333,849
+kovasznay,0.103,Gauss skewCorrected linear,Gauss linear,linear,14066,1.9270e-04,2.5210e-03,0.5329,842
+kovasznay,0.103,Gauss skewCorrected linear,Gauss skewCorrected linear,skewCorrected linear,14066,1.3842e-04,1.8842e-03,0.5342,849
+kovasznay,0.103,pointCellsLeastSquares,Gauss linear,skewCorrected linear,14066,1.2127e-04,1.8690e-03,0.6687,845
+kovasznay,0.103,Gauss skewCorrected linear,Gauss linear,skewCorrected linear,14066,1.4461e-04,1.9247e-03,0.5347,850
+couette,0.1,Gauss linear,Gauss linear,linear,14770,1.0788e-04,2.3046e-03,1.0724,1204
+couette,0.1,pointCellsLeastSquares,Gauss linear,linear,14770,7.4401e-05,1.9952e-03,1.2394,1211
+couette,0.1,Gauss linear,Gauss skewCorrected linear,skewCorrected linear,14770,1.1063e-04,8.9601e-04,1.0644,1237
+couette,0.1,pointCellsLeastSquares,Gauss skewCorrected linear,skewCorrected linear,14770,4.4685e-05,5.4725e-04,1.2560,1249
+couette,0.1,Gauss linear,Gauss linear,skewCorrected linear,14770,1.1075e-04,8.9970e-04,1.0539,1237
+couette,0.1,Gauss linear,Gauss skewCorrected linear,linear,14770,1.0773e-04,2.3094e-03,1.0780,1204
+couette,0.1,Gauss skewCorrected linear,Gauss linear,linear,14770,1.3410e-04,1.7651e-03,1.0637,1212
+couette,0.1,Gauss skewCorrected linear,Gauss skewCorrected linear,skewCorrected linear,14770,5.1615e-05,5.8326e-04,1.0544,1247
+couette,0.1,pointCellsLeastSquares,Gauss linear,skewCorrected linear,14770,4.5349e-05,5.6100e-04,1.2488,1249
+couette,0.1,Gauss skewCorrected linear,Gauss linear,skewCorrected linear,14770,5.2254e-05,5.9440e-04,1.0447,1247
+couette,0.097,Gauss linear,Gauss linear,linear,15988,6.2954e-05,1.2062e-03,0.9073,1344
+couette,0.097,pointCellsLeastSquares,Gauss linear,linear,15988,4.2723e-05,1.0283e-03,1.0981,1344
+couette,0.097,Gauss linear,Gauss skewCorrected linear,skewCorrected linear,15988,5.6741e-05,6.1113e-04,0.9441,1353
+couette,0.097,pointCellsLeastSquares,Gauss skewCorrected linear,skewCorrected linear,15988,3.8075e-05,4.1941e-04,1.1073,1362
+couette,0.097,Gauss linear,Gauss linear,skewCorrected linear,15988,5.6823e-05,6.1033e-04,0.9441,1353
+couette,0.097,Gauss linear,Gauss skewCorrected linear,linear,15988,6.2757e-05,1.2073e-03,0.9071,1344
+couette,0.097,Gauss skewCorrected linear,Gauss linear,linear,15988,8.2522e-05,9.4711e-04,0.8951,1344
+couette,0.097,Gauss skewCorrected linear,Gauss skewCorrected linear,skewCorrected linear,15988,4.6457e-05,4.8247e-04,0.9246,1361
+couette,0.097,pointCellsLeastSquares,Gauss linear,skewCorrected linear,15988,3.8289e-05,4.1951e-04,1.1079,1362
+couette,0.097,Gauss skewCorrected linear,Gauss linear,skewCorrected linear,15988,4.6792e-05,4.8270e-04,0.9248,1361

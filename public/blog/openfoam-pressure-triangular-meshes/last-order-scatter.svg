@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fig-order" viewBox="0 0 560 256" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.fig-order .a{stroke:#D9483A}.fig-order .b{stroke:#2C45C4}.fig-order .fa{fill:#D9483A}.fig-order .fb{fill:#2C45C4}.fig-order .g{stroke:var(--rule-2,#8D95B5);stroke-opacity:.35;stroke-width:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig-order .a{stroke:#E8705F}:root:not([data-theme="light"]) .fig-order .b{stroke:#6C88F2}:root:not([data-theme="light"]) .fig-order .fa{fill:#E8705F}:root:not([data-theme="light"]) .fig-order .fb{fill:#6C88F2}}
+:root[data-theme="dark"] .fig-order .a{stroke:#E8705F}:root[data-theme="dark"] .fig-order .b{stroke:#6C88F2}:root[data-theme="dark"] .fig-order .fa{fill:#E8705F}:root[data-theme="dark"] .fig-order .fb{fill:#6C88F2}</style>
+<text class="t" x="14.0" y="28.0" font-size="16" text-anchor="start" font-weight="600">Pressure order, last refinement (12 families)</text>
+<path class="g" d="M246.6 48V222"/>
+<text class="m" x="246.6" y="244.0" font-size="14" text-anchor="middle">0</text>
+<path class="g" d="M328.1 48V222"/>
+<text class="m" x="328.1" y="244.0" font-size="14" text-anchor="middle">0.5</text>
+<path class="g" d="M409.6 48V222"/>
+<text class="m" x="409.6" y="244.0" font-size="14" text-anchor="middle">1</text>
+<path class="g" d="M491.1 48V222"/>
+<text class="m" x="491.1" y="244.0" font-size="14" text-anchor="middle">1.5</text>
+<text class="t" x="14.0" y="73.0" font-size="14" text-anchor="start">plain</text>
+<circle class="fa" fill-opacity=".6" cx="349.7" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="332.9" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="324.0" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="254.2" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="298.3" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="235.5" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="328.0" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="313.2" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="494.6" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="453.4" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="335.4" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="430.3" cy="68" r="6"/>
+<text class="t" x="14.0" y="117.0" font-size="14" text-anchor="start">better gradient scheme</text>
+<circle class="fa" fill-opacity=".6" cx="346.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="326.9" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="321.7" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="242.4" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="296.8" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="239.2" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="334.3" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="321.2" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="493.6" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="472.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="339.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="440.9" cy="112" r="6"/>
+<text class="t" x="14.0" y="161.0" font-size="14" text-anchor="start">better interpolation</text>
+<circle class="fb" fill-opacity=".6" cx="362.3" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="342.2" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="381.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="369.6" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="395.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="375.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="368.0" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="364.6" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="410.5" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="436.8" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="385.5" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="447.2" cy="156" r="6"/>
+<text class="t" x="14.0" y="205.0" font-size="14" text-anchor="start">both</text>
+<circle class="fb" fill-opacity=".6" cx="393.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="331.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="424.7" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="385.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="457.2" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="449.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="404.6" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="417.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="380.7" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="489.4" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="430.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="493.9" cy="200" r="6"/>
+</svg>

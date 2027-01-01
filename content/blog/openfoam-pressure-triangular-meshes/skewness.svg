@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 500 250" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90.0 200.0L250.0 40.0L290.0 232.0ZM250.0 40.0L440.0 160.0L290.0 232.0" stroke-width="2"/>
+<path d="M210.0 157.3L326.7 144.0" stroke-dasharray="5 6" stroke-width="1.6"/>
+<circle cx="210.0" cy="157.3" r="5"/>
+<circle cx="326.7" cy="144.0" r="5"/>
+<circle class="acc" cx="270.0" cy="136.0" r="7" stroke="none"/>
+<path d="M266.9 144.1l12 12m0 -12l-12 12" stroke-width="2"/>
+<text class="m" x="198" y="181" font-size="14" text-anchor="middle">cell centre</text>
+<text class="m" x="335" y="168" font-size="14" text-anchor="middle">cell centre</text>
+<path d="M280.0 130.0L372 64" stroke-width="1"/>
+<text class="t" x="378" y="62" font-size="14" text-anchor="start">centre of the face:</text>
+<text class="t" x="378" y="80" font-size="14" text-anchor="start">value needed here</text>
+<path d="M274.9 162.1L330 250" stroke-width="1"/>
+<text class="t" x="336" y="254" font-size="14" text-anchor="start">linear gives it here</text>
+</svg>

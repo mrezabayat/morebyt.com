@@ -1,0 +1,269 @@
+problem,gradient,interpolation,coarsest_size,level,cells,velocity_error_l2,pressure_error_l2,pressure_error_max,pressure_force_error_percent,iterations
+couette,Gauss linear,linear,0.094,1,302,4.4818e-03,9.9717e-03,6.9636e-02,5.7823,106
+couette,Gauss linear,linear,0.094,2,1154,9.4821e-04,4.5210e-03,3.7039e-02,3.4756,106
+couette,Gauss linear,linear,0.094,3,4328,3.0473e-04,3.3661e-03,3.7022e-02,1.8428,233
+couette,Gauss linear,linear,0.094,4,17248,1.4209e-04,2.3383e-03,4.9742e-02,0.8342,727
+couette,Gauss linear,linear,0.097,1,294,4.1774e-03,9.0661e-03,5.7087e-02,6.2828,105
+couette,Gauss linear,linear,0.097,2,1028,1.0668e-03,4.1330e-03,3.4317e-02,3.7614,108
+couette,Gauss linear,linear,0.097,3,4126,3.3702e-04,3.5388e-03,3.4451e-02,1.9411,219
+couette,Gauss linear,linear,0.097,4,15988,6.4356e-05,1.2060e-03,1.8913e-02,0.9121,696
+couette,Gauss linear,linear,0.097,5,63146,5.0096e-05,8.3842e-04,2.1446e-02,0.4842,2459
+couette,Gauss linear,linear,0.1,1,244,4.9028e-03,9.1915e-03,5.3160e-02,6.9273,103
+couette,Gauss linear,linear,0.1,2,944,1.2259e-03,5.1365e-03,4.4099e-02,3.6407,105
+couette,Gauss linear,linear,0.1,3,3706,3.3298e-04,3.3061e-03,3.6667e-02,1.8361,205
+couette,Gauss linear,linear,0.1,4,14770,1.1038e-04,2.3047e-03,3.6247e-02,1.0771,652
+couette,Gauss linear,linear,0.1,5,59314,6.3756e-05,1.7336e-03,3.6291e-02,0.4642,2192
+couette,Gauss linear,linear,0.103,1,246,5.2106e-03,1.0090e-02,6.4582e-02,6.8287,105
+couette,Gauss linear,linear,0.103,2,942,1.1761e-03,5.1409e-03,4.0306e-02,3.7788,104
+couette,Gauss linear,linear,0.103,3,3548,3.6550e-04,3.4756e-03,3.5791e-02,2.0889,203
+couette,Gauss linear,linear,0.103,4,14086,1.1251e-04,2.3008e-03,3.3945e-02,0.9727,624
+couette,Gauss linear,skewCorrected linear,0.094,1,302,4.1302e-03,8.5090e-03,7.0220e-02,6.1018,117
+couette,Gauss linear,skewCorrected linear,0.094,2,1154,8.6670e-04,3.2704e-03,3.7774e-02,3.4019,109
+couette,Gauss linear,skewCorrected linear,0.094,3,4328,2.7780e-04,1.5956e-03,2.0474e-02,1.7974,242
+couette,Gauss linear,skewCorrected linear,0.094,4,17248,1.2454e-04,8.2320e-04,1.6956e-02,0.9595,750
+couette,Gauss linear,skewCorrected linear,0.097,1,294,4.0305e-03,7.9261e-03,5.2306e-02,6.6107,106
+couette,Gauss linear,skewCorrected linear,0.097,2,1028,1.0114e-03,3.4909e-03,3.1621e-02,3.8305,110
+couette,Gauss linear,skewCorrected linear,0.097,3,4126,2.9234e-04,1.7312e-03,2.6552e-02,1.9185,231
+couette,Gauss linear,skewCorrected linear,0.097,4,15988,6.4708e-05,6.1120e-04,1.1316e-02,0.9486,709
+couette,Gauss linear,skewCorrected linear,0.1,1,244,4.9072e-03,8.7937e-03,6.4495e-02,7.3683,105
+couette,Gauss linear,skewCorrected linear,0.1,2,944,1.1484e-03,3.7377e-03,4.0331e-02,3.7712,107
+couette,Gauss linear,skewCorrected linear,0.1,3,3706,3.3129e-04,1.7571e-03,2.5395e-02,1.7887,211
+couette,Gauss linear,skewCorrected linear,0.1,4,14770,1.0756e-04,8.9539e-04,1.8848e-02,1.0687,674
+couette,Gauss linear,skewCorrected linear,0.103,1,246,5.2109e-03,9.0633e-03,5.7994e-02,7.2585,106
+couette,Gauss linear,skewCorrected linear,0.103,2,942,1.0720e-03,3.7637e-03,4.3394e-02,3.7118,106
+couette,Gauss linear,skewCorrected linear,0.103,3,3548,3.3791e-04,1.7444e-03,2.2152e-02,2.0524,206
+couette,Gauss linear,skewCorrected linear,0.103,4,14086,1.2854e-04,9.2280e-04,1.6880e-02,0.9265,645
+couette,pointCellsLeastSquares,linear,0.094,1,302,3.4430e-03,8.3382e-03,5.8444e-02,6.8746,101
+couette,pointCellsLeastSquares,linear,0.094,2,1154,6.3746e-04,3.8598e-03,2.9034e-02,4.1234,104
+couette,pointCellsLeastSquares,linear,0.094,3,4328,2.0065e-04,2.8775e-03,2.7997e-02,2.2166,236
+couette,pointCellsLeastSquares,linear,0.094,4,17248,6.0988e-05,2.0809e-03,4.6034e-02,1.0247,728
+couette,pointCellsLeastSquares,linear,0.097,1,294,3.3189e-03,7.5221e-03,4.4408e-02,7.3648,101
+couette,pointCellsLeastSquares,linear,0.097,2,1028,8.0580e-04,3.3618e-03,2.4983e-02,4.5982,105
+couette,pointCellsLeastSquares,linear,0.097,3,4126,1.9710e-04,3.0775e-03,2.9743e-02,2.2959,221
+couette,pointCellsLeastSquares,linear,0.097,4,15988,4.4595e-05,1.0284e-03,1.5082e-02,1.1029,696
+couette,pointCellsLeastSquares,linear,0.1,1,244,3.9208e-03,7.4580e-03,4.1806e-02,8.3363,99
+couette,pointCellsLeastSquares,linear,0.1,2,944,8.4310e-04,4.3280e-03,3.7854e-02,4.3824,102
+couette,pointCellsLeastSquares,linear,0.1,3,3706,2.1998e-04,2.8084e-03,2.9862e-02,2.2500,207
+couette,pointCellsLeastSquares,linear,0.1,4,14770,7.3903e-05,1.9952e-03,3.1586e-02,1.2443,656
+couette,pointCellsLeastSquares,linear,0.103,1,246,4.2882e-03,8.1898e-03,5.1959e-02,8.3343,100
+couette,pointCellsLeastSquares,linear,0.103,2,942,8.4873e-04,4.2826e-03,2.8749e-02,4.5772,102
+couette,pointCellsLeastSquares,linear,0.103,3,3548,2.2350e-04,2.9329e-03,2.6840e-02,2.4613,206
+couette,pointCellsLeastSquares,linear,0.103,4,14086,7.3458e-05,1.9656e-03,2.5758e-02,1.2319,628
+couette,pointCellsLeastSquares,skewCorrected linear,0.094,1,302,3.2377e-03,7.8651e-03,6.9164e-02,7.0994,106
+couette,pointCellsLeastSquares,skewCorrected linear,0.094,2,1154,5.6245e-04,2.6509e-03,3.5338e-02,4.1246,107
+couette,pointCellsLeastSquares,skewCorrected linear,0.094,3,4328,1.5082e-04,1.1250e-03,2.2067e-02,2.2012,246
+couette,pointCellsLeastSquares,skewCorrected linear,0.094,4,17248,4.4423e-05,5.2904e-04,1.3397e-02,1.1304,756
+couette,pointCellsLeastSquares,skewCorrected linear,0.097,1,294,3.2596e-03,6.6371e-03,4.4501e-02,7.8063,102
+couette,pointCellsLeastSquares,skewCorrected linear,0.097,2,1028,7.7843e-04,2.6693e-03,2.4294e-02,4.6382,107
+couette,pointCellsLeastSquares,skewCorrected linear,0.097,3,4126,1.7220e-04,1.3932e-03,3.6305e-02,2.2694,235
+couette,pointCellsLeastSquares,skewCorrected linear,0.097,4,15988,3.8060e-05,4.1941e-04,6.1444e-03,1.1119,712
+couette,pointCellsLeastSquares,skewCorrected linear,0.097,5,63146,3.5268e-05,2.0116e-04,4.2626e-03,0.5783,2492
+couette,pointCellsLeastSquares,skewCorrected linear,0.1,1,244,3.7468e-03,7.6162e-03,5.8931e-02,8.7426,102
+couette,pointCellsLeastSquares,skewCorrected linear,0.1,2,944,7.4808e-04,3.2014e-03,3.6069e-02,4.5170,105
+couette,pointCellsLeastSquares,skewCorrected linear,0.1,3,3706,1.8106e-04,1.3194e-03,2.2973e-02,2.2153,214
+couette,pointCellsLeastSquares,skewCorrected linear,0.1,4,14770,4.4959e-05,5.4747e-04,1.5466e-02,1.2603,683
+couette,pointCellsLeastSquares,skewCorrected linear,0.1,5,59314,3.3868e-05,2.6889e-04,1.2588e-02,0.5812,2328
+couette,pointCellsLeastSquares,skewCorrected linear,0.103,1,246,4.1687e-03,7.5441e-03,4.9054e-02,8.6546,102
+couette,pointCellsLeastSquares,skewCorrected linear,0.103,2,942,7.0735e-04,3.0486e-03,3.5468e-02,4.5253,104
+couette,pointCellsLeastSquares,skewCorrected linear,0.103,3,3548,1.8418e-04,1.2453e-03,2.3843e-02,2.4821,210
+couette,pointCellsLeastSquares,skewCorrected linear,0.103,4,14086,5.3045e-05,5.3259e-04,1.5648e-02,1.1823,654
+kovasznay,Gauss linear,linear,0.091,1,300,1.2971e-02,2.6122e-02,1.3610e-01,3.6237,109
+kovasznay,Gauss linear,linear,0.091,2,1154,2.9329e-03,1.1840e-02,8.2957e-02,1.9114,115
+kovasznay,Gauss linear,linear,0.091,3,4514,9.6498e-04,7.9223e-03,7.6449e-02,0.9604,203
+kovasznay,Gauss linear,linear,0.091,4,18006,3.5368e-04,5.1142e-03,8.5892e-02,0.4917,567
+kovasznay,Gauss linear,linear,0.0925,1,296,1.3744e-02,2.6594e-02,1.3483e-01,3.8659,108
+kovasznay,Gauss linear,linear,0.0925,2,1158,2.7717e-03,1.0888e-02,7.2226e-02,2.1146,113
+kovasznay,Gauss linear,linear,0.0925,3,4526,9.8489e-04,7.6858e-03,8.1395e-02,0.9780,173
+kovasznay,Gauss linear,linear,0.0925,4,17590,3.7775e-04,5.3663e-03,8.0229e-02,0.5871,544
+kovasznay,Gauss linear,linear,0.094,1,296,1.3084e-02,2.5329e-02,1.3985e-01,3.9959,108
+kovasznay,Gauss linear,linear,0.094,2,1158,2.8864e-03,1.1317e-02,8.2210e-02,2.0941,114
+kovasznay,Gauss linear,linear,0.094,3,4326,9.0730e-04,7.3939e-03,7.2828e-02,1.0498,200
+kovasznay,Gauss linear,linear,0.094,4,17258,3.5435e-04,5.3245e-03,8.8169e-02,0.4999,552
+kovasznay,Gauss linear,linear,0.094,5,67806,1.0612e-04,1.7063e-03,3.0445e-02,0.2696,1677
+kovasznay,Gauss linear,linear,0.0955,1,298,1.3472e-02,2.6584e-02,1.3648e-01,3.5819,107
+kovasznay,Gauss linear,linear,0.0955,2,1034,3.7685e-03,1.4004e-02,8.9853e-02,1.9668,113
+kovasznay,Gauss linear,linear,0.0955,3,4140,1.0352e-03,8.4258e-03,9.2078e-02,0.9226,193
+kovasznay,Gauss linear,linear,0.0955,4,16354,4.9077e-04,8.1602e-03,1.4858e-01,0.5388,487
+kovasznay,Gauss linear,linear,0.097,1,296,1.2913e-02,2.5589e-02,1.2203e-01,4.0368,107
+kovasznay,Gauss linear,linear,0.097,2,1022,3.4011e-03,1.2710e-02,8.7524e-02,1.9541,112
+kovasznay,Gauss linear,linear,0.097,3,4142,8.1795e-04,6.8105e-03,7.1738e-02,0.9721,159
+kovasznay,Gauss linear,linear,0.097,4,15976,3.5698e-04,5.4984e-03,9.1554e-02,0.3786,511
+kovasznay,Gauss linear,linear,0.097,5,63146,2.1932e-04,4.0804e-03,9.0153e-02,0.2167,1618
+kovasznay,Gauss linear,linear,0.0985,1,298,1.3261e-02,2.6716e-02,1.2244e-01,3.9913,107
+kovasznay,Gauss linear,linear,0.0985,2,1028,3.5223e-03,1.2703e-02,7.6625e-02,2.3702,113
+kovasznay,Gauss linear,linear,0.0985,3,3954,6.7172e-04,5.3214e-03,4.1663e-02,1.0473,150
+kovasznay,Gauss linear,linear,0.0985,4,15634,4.0032e-04,5.5757e-03,9.0121e-02,0.5591,507
+kovasznay,Gauss linear,linear,0.1,1,244,1.5509e-02,2.5999e-02,1.5485e-01,4.1583,104
+kovasznay,Gauss linear,linear,0.1,2,940,3.3422e-03,1.3091e-02,6.8265e-02,2.0495,110
+kovasznay,Gauss linear,linear,0.1,3,3718,1.0417e-03,7.8215e-03,7.3886e-02,1.0901,148
+kovasznay,Gauss linear,linear,0.1,4,14788,4.1285e-04,5.5403e-03,7.8014e-02,0.4910,481
+kovasznay,Gauss linear,linear,0.1,5,59332,2.4014e-04,5.7713e-03,1.7016e-01,0.2620,1481
+kovasznay,Gauss linear,linear,0.1015,1,248,1.5134e-02,2.6115e-02,1.3907e-01,4.4142,105
+kovasznay,Gauss linear,linear,0.1015,2,944,4.2821e-03,1.4739e-02,1.0055e-01,2.4458,111
+kovasznay,Gauss linear,linear,0.1015,3,3706,1.0234e-03,7.5676e-03,8.2012e-02,0.9746,164
+kovasznay,Gauss linear,linear,0.1015,4,14572,4.0153e-04,5.7208e-03,8.3422e-02,0.5374,485
+kovasznay,Gauss linear,linear,0.103,1,246,1.6161e-02,2.6435e-02,1.2678e-01,4.9252,106
+kovasznay,Gauss linear,linear,0.103,2,944,4.3448e-03,1.5319e-02,8.2384e-02,2.4950,112
+kovasznay,Gauss linear,linear,0.103,3,3552,1.2580e-03,8.3620e-03,6.9600e-02,1.2720,178
+kovasznay,Gauss linear,linear,0.103,4,14066,1.9441e-04,2.9355e-03,3.5689e-02,0.5342,429
+kovasznay,Gauss linear,linear,0.103,5,56254,2.1459e-04,3.9830e-03,1.0073e-01,0.3593,1461
+kovasznay,Gauss linear,linear,0.1045,1,242,1.6635e-02,3.0470e-02,1.4186e-01,4.1913,106
+kovasznay,Gauss linear,linear,0.1045,2,946,4.6637e-03,1.6402e-02,1.0953e-01,2.0656,111
+kovasznay,Gauss linear,linear,0.1045,3,3554,1.6138e-03,1.3378e-02,1.6026e-01,0.9072,151
+kovasznay,Gauss linear,linear,0.1045,4,13754,4.4795e-04,5.6692e-03,7.2696e-02,0.5495,445
+kovasznay,Gauss linear,linear,0.106,1,246,1.6689e-02,2.8904e-02,1.5361e-01,4.0676,104
+kovasznay,Gauss linear,linear,0.106,2,850,3.9613e-03,1.2942e-02,9.1336e-02,2.6056,111
+kovasznay,Gauss linear,linear,0.106,3,3362,1.1090e-03,8.0363e-03,7.2499e-02,1.0793,157
+kovasznay,Gauss linear,linear,0.106,4,13410,4.0664e-04,5.5141e-03,8.2316e-02,0.5616,449
+kovasznay,Gauss linear,linear,0.109,1,246,1.6160e-02,2.6436e-02,1.2668e-01,4.9234,106
+kovasznay,Gauss linear,linear,0.109,2,850,3.9856e-03,1.3602e-02,9.6491e-02,2.2314,111
+kovasznay,Gauss linear,linear,0.109,3,3228,1.5283e-03,1.2275e-02,1.7989e-01,0.6979,140
+kovasznay,Gauss linear,linear,0.109,4,12776,4.3026e-04,5.6533e-03,8.4607e-02,0.3171,444
+kovasznay,Gauss linear,skewCorrected linear,0.091,1,300,1.0912e-02,2.1902e-02,1.4409e-01,3.4766,115
+kovasznay,Gauss linear,skewCorrected linear,0.091,2,1154,2.4383e-03,7.8108e-03,6.4793e-02,1.9874,117
+kovasznay,Gauss linear,skewCorrected linear,0.091,3,4514,8.5272e-04,3.7133e-03,4.7156e-02,1.0049,206
+kovasznay,Gauss linear,skewCorrected linear,0.091,4,18006,4.8423e-04,2.2724e-03,6.2207e-02,0.5096,586
+kovasznay,Gauss linear,skewCorrected linear,0.0925,1,296,1.1391e-02,1.9552e-02,7.3020e-02,3.9415,110
+kovasznay,Gauss linear,skewCorrected linear,0.0925,2,1158,2.3476e-03,7.3781e-03,4.6954e-02,2.1318,116
+kovasznay,Gauss linear,skewCorrected linear,0.0925,3,4526,8.4079e-04,3.6675e-03,4.1334e-02,1.0136,179
+kovasznay,Gauss linear,skewCorrected linear,0.0925,4,17590,4.8075e-04,2.4629e-03,7.2443e-02,0.6186,571
+kovasznay,Gauss linear,skewCorrected linear,0.094,1,296,1.0916e-02,2.0996e-02,1.3611e-01,4.0233,112
+kovasznay,Gauss linear,skewCorrected linear,0.094,2,1158,2.3163e-03,7.2584e-03,4.0498e-02,2.1339,117
+kovasznay,Gauss linear,skewCorrected linear,0.094,3,4326,8.1144e-04,3.8650e-03,6.1512e-02,1.0751,200
+kovasznay,Gauss linear,skewCorrected linear,0.094,4,17258,4.7407e-04,2.1765e-03,3.7036e-02,0.4696,578
+kovasznay,Gauss linear,skewCorrected linear,0.0955,1,298,1.0795e-02,2.0588e-02,9.7840e-02,3.4339,112
+kovasznay,Gauss linear,skewCorrected linear,0.0955,2,1034,2.9519e-03,8.7074e-03,6.0298e-02,2.0192,116
+kovasznay,Gauss linear,skewCorrected linear,0.0955,3,4140,8.8346e-04,4.4731e-03,5.9774e-02,0.8950,195
+kovasznay,Gauss linear,skewCorrected linear,0.0955,4,16354,3.4086e-04,2.6641e-03,4.2382e-02,0.5752,487
+kovasznay,Gauss linear,skewCorrected linear,0.097,1,296,1.1182e-02,1.9508e-02,7.9746e-02,4.1229,113
+kovasznay,Gauss linear,skewCorrected linear,0.097,2,1022,2.8867e-03,8.3189e-03,5.9261e-02,2.0319,116
+kovasznay,Gauss linear,skewCorrected linear,0.097,3,4142,7.0322e-04,4.2846e-03,3.3570e-02,0.9887,158
+kovasznay,Gauss linear,skewCorrected linear,0.097,4,15976,5.0483e-04,2.3090e-03,4.4823e-02,0.3848,527
+kovasznay,Gauss linear,skewCorrected linear,0.0985,1,298,1.1178e-02,1.9646e-02,7.9565e-02,4.0997,113
+kovasznay,Gauss linear,skewCorrected linear,0.0985,2,1028,2.9699e-03,8.2560e-03,6.9525e-02,2.4280,117
+kovasznay,Gauss linear,skewCorrected linear,0.0985,3,3954,6.0201e-04,4.2192e-03,3.0432e-02,1.0501,150
+kovasznay,Gauss linear,skewCorrected linear,0.0985,4,15634,5.0212e-04,2.4461e-03,7.8843e-02,0.5946,533
+kovasznay,Gauss linear,skewCorrected linear,0.1,1,244,1.2885e-02,2.3830e-02,1.5262e-01,4.0052,114
+kovasznay,Gauss linear,skewCorrected linear,0.1,2,940,2.7722e-03,9.6067e-03,5.1168e-02,2.0808,113
+kovasznay,Gauss linear,skewCorrected linear,0.1,3,3718,9.0143e-04,4.1181e-03,5.1996e-02,1.1304,150
+kovasznay,Gauss linear,skewCorrected linear,0.1,4,14788,5.2834e-04,2.4631e-03,4.1951e-02,0.4884,498
+kovasznay,Gauss linear,skewCorrected linear,0.1015,1,248,1.2872e-02,2.1838e-02,9.0797e-02,4.2737,113
+kovasznay,Gauss linear,skewCorrected linear,0.1015,2,944,3.3230e-03,8.6812e-03,4.7643e-02,2.6157,116
+kovasznay,Gauss linear,skewCorrected linear,0.1015,3,3706,8.7974e-04,4.0566e-03,5.9047e-02,0.9375,165
+kovasznay,Gauss linear,skewCorrected linear,0.1015,4,14572,5.0278e-04,2.4717e-03,4.2377e-02,0.5338,502
+kovasznay,Gauss linear,skewCorrected linear,0.103,1,246,1.4004e-02,2.2000e-02,8.4100e-02,4.8229,114
+kovasznay,Gauss linear,skewCorrected linear,0.103,2,944,3.3622e-03,8.6462e-03,4.2488e-02,2.6516,114
+kovasznay,Gauss linear,skewCorrected linear,0.103,3,3552,9.9713e-04,4.0524e-03,4.3414e-02,1.3300,179
+kovasznay,Gauss linear,skewCorrected linear,0.103,4,14066,1.5042e-04,2.0288e-03,2.0193e-02,0.5342,429
+kovasznay,Gauss linear,skewCorrected linear,0.1045,1,242,1.3496e-02,2.5515e-02,1.4982e-01,4.0485,114
+kovasznay,Gauss linear,skewCorrected linear,0.1045,2,946,3.3519e-03,9.1466e-03,6.0596e-02,2.2078,114
+kovasznay,Gauss linear,skewCorrected linear,0.1045,3,3554,9.8898e-04,5.2511e-03,5.2302e-02,1.0067,151
+kovasznay,Gauss linear,skewCorrected linear,0.1045,4,13754,5.1256e-04,2.3839e-03,3.7143e-02,0.5629,462
+kovasznay,Gauss linear,skewCorrected linear,0.106,1,246,1.3542e-02,2.3344e-02,8.1804e-02,3.8966,110
+kovasznay,Gauss linear,skewCorrected linear,0.106,2,850,3.3870e-03,8.6528e-03,4.9982e-02,2.7090,115
+kovasznay,Gauss linear,skewCorrected linear,0.106,3,3362,9.2868e-04,4.2341e-03,4.8703e-02,1.0591,161
+kovasznay,Gauss linear,skewCorrected linear,0.106,4,13410,5.3803e-04,2.3480e-03,4.3841e-02,0.5683,465
+kovasznay,Gauss linear,skewCorrected linear,0.109,1,246,1.4001e-02,2.1984e-02,8.4081e-02,4.8232,115
+kovasznay,Gauss linear,skewCorrected linear,0.109,2,850,3.4025e-03,9.6673e-03,8.4364e-02,2.3658,114
+kovasznay,Gauss linear,skewCorrected linear,0.109,3,3228,1.0826e-03,5.7316e-03,5.5508e-02,0.7035,140
+kovasznay,Gauss linear,skewCorrected linear,0.109,4,12776,4.9115e-04,2.4585e-03,5.6082e-02,0.3341,460
+kovasznay,pointCellsLeastSquares,linear,0.091,1,300,1.1732e-02,2.3728e-02,1.4920e-01,4.7076,101
+kovasznay,pointCellsLeastSquares,linear,0.091,2,1154,2.3211e-03,1.0538e-02,8.4073e-02,2.3781,111
+kovasznay,pointCellsLeastSquares,linear,0.091,3,4514,6.2438e-04,6.9475e-03,6.9138e-02,1.1972,206
+kovasznay,pointCellsLeastSquares,linear,0.091,4,18006,2.0508e-04,4.5554e-03,7.6351e-02,0.5888,567
+kovasznay,pointCellsLeastSquares,linear,0.0925,1,296,1.2577e-02,2.2940e-02,1.3637e-01,5.1209,100
+kovasznay,pointCellsLeastSquares,linear,0.0925,2,1158,2.2730e-03,9.8845e-03,7.3381e-02,2.5278,110
+kovasznay,pointCellsLeastSquares,linear,0.0925,3,4526,6.5032e-04,6.7370e-03,7.4773e-02,1.2165,177
+kovasznay,pointCellsLeastSquares,linear,0.0925,4,17590,2.3026e-04,4.8227e-03,7.6031e-02,0.6682,546
+kovasznay,pointCellsLeastSquares,linear,0.094,1,296,1.2045e-02,2.3126e-02,1.5167e-01,5.1215,100
+kovasznay,pointCellsLeastSquares,linear,0.094,2,1158,2.2882e-03,1.0201e-02,8.4170e-02,2.5706,110
+kovasznay,pointCellsLeastSquares,linear,0.094,3,4326,6.3170e-04,6.5999e-03,7.3200e-02,1.2765,198
+kovasznay,pointCellsLeastSquares,linear,0.094,4,17258,2.0370e-04,4.7983e-03,7.9365e-02,0.6084,549
+kovasznay,pointCellsLeastSquares,linear,0.0955,1,298,1.2604e-02,2.4169e-02,1.4241e-01,4.6624,103
+kovasznay,pointCellsLeastSquares,linear,0.0955,2,1034,2.9995e-03,1.2713e-02,9.6392e-02,2.5192,109
+kovasznay,pointCellsLeastSquares,linear,0.0955,3,4140,6.9209e-04,7.4942e-03,8.7452e-02,1.1492,192
+kovasznay,pointCellsLeastSquares,linear,0.0955,4,16354,4.0340e-04,7.6290e-03,1.1974e-01,0.6803,487
+kovasznay,pointCellsLeastSquares,linear,0.097,1,296,1.2143e-02,2.2458e-02,1.2894e-01,5.1057,100
+kovasznay,pointCellsLeastSquares,linear,0.097,2,1022,2.6972e-03,1.1348e-02,8.1089e-02,2.4800,108
+kovasznay,pointCellsLeastSquares,linear,0.097,3,4142,6.0742e-04,6.0360e-03,6.1450e-02,1.1909,153
+kovasznay,pointCellsLeastSquares,linear,0.097,4,15976,2.1084e-04,4.9035e-03,8.3429e-02,0.4929,510
+kovasznay,pointCellsLeastSquares,linear,0.0985,1,298,1.2319e-02,2.3385e-02,1.2894e-01,5.1161,100
+kovasznay,pointCellsLeastSquares,linear,0.0985,2,1028,2.8360e-03,1.1747e-02,8.3754e-02,2.8256,108
+kovasznay,pointCellsLeastSquares,linear,0.0985,3,3954,5.6729e-04,4.7410e-03,4.2605e-02,1.2871,148
+kovasznay,pointCellsLeastSquares,linear,0.0985,4,15634,2.2382e-04,4.8914e-03,7.6635e-02,0.6663,516
+kovasznay,pointCellsLeastSquares,linear,0.1,1,244,1.4428e-02,2.4207e-02,1.7211e-01,5.2815,100
+kovasznay,pointCellsLeastSquares,linear,0.1,2,940,3.0321e-03,1.2147e-02,7.3444e-02,2.5411,107
+kovasznay,pointCellsLeastSquares,linear,0.1,3,3718,7.4802e-04,7.1429e-03,6.9908e-02,1.3177,148
+kovasznay,pointCellsLeastSquares,linear,0.1,4,14788,2.2128e-04,4.9273e-03,7.3008e-02,0.6068,482
+kovasznay,pointCellsLeastSquares,linear,0.1015,1,248,1.4173e-02,2.3572e-02,1.4088e-01,5.7000,100
+kovasznay,pointCellsLeastSquares,linear,0.1015,2,944,3.5136e-03,1.3096e-02,8.6933e-02,2.9826,107
+kovasznay,pointCellsLeastSquares,linear,0.1015,3,3706,7.1184e-04,6.9444e-03,7.4005e-02,1.1901,164
+kovasznay,pointCellsLeastSquares,linear,0.1015,4,14572,2.1318e-04,5.0763e-03,7.1273e-02,0.6471,487
+kovasznay,pointCellsLeastSquares,linear,0.103,1,246,1.4597e-02,2.3743e-02,1.3804e-01,6.1146,99
+kovasznay,pointCellsLeastSquares,linear,0.103,2,944,3.5660e-03,1.3970e-02,8.6096e-02,3.0457,107
+kovasznay,pointCellsLeastSquares,linear,0.103,3,3552,8.4787e-04,7.3895e-03,6.8068e-02,1.5522,179
+kovasznay,pointCellsLeastSquares,linear,0.103,4,14066,1.5039e-04,2.6051e-03,3.0378e-02,0.6651,430
+kovasznay,pointCellsLeastSquares,linear,0.1045,1,242,1.5085e-02,2.7241e-02,1.5553e-01,5.4105,99
+kovasznay,pointCellsLeastSquares,linear,0.1045,2,946,3.7692e-03,1.4617e-02,1.1310e-01,2.7099,106
+kovasznay,pointCellsLeastSquares,linear,0.1045,3,3554,1.2227e-03,1.2757e-02,1.4159e-01,1.1765,154
+kovasznay,pointCellsLeastSquares,linear,0.1045,4,13754,2.1907e-04,5.0031e-03,7.6307e-02,0.6741,449
+kovasznay,pointCellsLeastSquares,linear,0.106,1,246,1.6253e-02,2.6439e-02,1.5207e-01,5.4666,102
+kovasznay,pointCellsLeastSquares,linear,0.106,2,850,3.3052e-03,1.1974e-02,8.9008e-02,3.1073,106
+kovasznay,pointCellsLeastSquares,linear,0.106,3,3362,7.9099e-04,7.2977e-03,7.0548e-02,1.3198,155
+kovasznay,pointCellsLeastSquares,linear,0.106,4,13410,2.2442e-04,4.9278e-03,8.1022e-02,0.6833,448
+kovasznay,pointCellsLeastSquares,linear,0.109,1,246,1.4601e-02,2.3710e-02,1.3768e-01,6.1145,99
+kovasznay,pointCellsLeastSquares,linear,0.109,2,850,3.3202e-03,1.2415e-02,9.0802e-02,2.7708,106
+kovasznay,pointCellsLeastSquares,linear,0.109,3,3228,1.1006e-03,1.1502e-02,1.5018e-01,0.9599,131
+kovasznay,pointCellsLeastSquares,linear,0.109,4,12776,2.4309e-04,5.0668e-03,7.4583e-02,0.4416,448
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.091,1,300,9.2117e-03,1.8932e-02,1.1257e-01,4.6812,110
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.091,2,1154,1.8146e-03,6.4578e-03,5.8504e-02,2.4732,114
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.091,3,4514,4.8568e-04,2.9612e-03,5.8067e-02,1.2113,205
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.091,4,18006,1.3120e-04,1.5853e-03,6.2452e-02,0.5974,592
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0925,1,296,9.5461e-03,1.6667e-02,6.1462e-02,5.1390,107
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0925,2,1158,1.7802e-03,6.1808e-03,3.9186e-02,2.6149,113
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0925,3,4526,4.8612e-04,2.8300e-03,3.6721e-02,1.2197,182
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0925,4,17590,1.4752e-04,1.9852e-03,1.0170e-01,0.6971,576
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.094,1,296,9.1291e-03,1.8679e-02,1.1464e-01,5.1329,109
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.094,2,1158,1.7724e-03,6.0196e-03,3.9392e-02,2.5994,113
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.094,3,4326,4.6839e-04,3.0995e-03,7.5455e-02,1.2897,199
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.094,4,17258,1.1690e-04,1.4553e-03,4.1413e-02,0.5648,582
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.094,5,67806,9.6307e-05,8.1514e-04,1.0182e-02,0.3183,1677
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0955,1,298,9.3988e-03,1.7808e-02,6.9182e-02,4.5453,109
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0955,2,1034,2.1991e-03,7.5082e-03,5.7871e-02,2.5267,112
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0955,3,4140,5.0291e-04,3.6646e-03,6.5490e-02,1.1165,193
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0955,4,16354,1.3453e-04,2.0383e-03,5.1599e-02,0.6543,487
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.097,1,296,9.5191e-03,1.7652e-02,6.5191e-02,5.1147,108
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.097,2,1022,2.1731e-03,7.1320e-03,5.8319e-02,2.5483,112
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.097,3,4142,4.4874e-04,3.7613e-03,3.2188e-02,1.2260,155
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.097,4,15976,1.3532e-04,1.5728e-03,5.2242e-02,0.4739,531
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.097,5,63146,8.1318e-05,1.1110e-03,7.6861e-02,0.2928,1665
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0985,1,298,9.5280e-03,1.7684e-02,6.5235e-02,5.1341,108
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0985,2,1028,2.2373e-03,7.3211e-03,6.2728e-02,2.9095,113
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0985,3,3954,4.6388e-04,3.9080e-03,3.1588e-02,1.2913,149
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.0985,4,15634,1.5024e-04,1.6591e-03,7.5500e-02,0.6865,541
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1,1,244,1.1271e-02,2.0291e-02,1.3130e-01,5.2502,110
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1,2,940,2.2876e-03,8.9560e-03,5.1029e-02,2.6077,109
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1,3,3718,5.6075e-04,3.4093e-03,5.2302e-02,1.3620,150
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1,4,14788,1.5398e-04,1.7458e-03,5.3871e-02,0.5923,503
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1,5,59332,1.0397e-04,1.2832e-03,6.4492e-02,0.3235,1484
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1015,1,248,1.1622e-02,1.7965e-02,6.3802e-02,5.5367,107
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1015,2,944,2.4591e-03,7.4205e-03,4.5798e-02,3.1497,111
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1015,3,3706,5.5201e-04,3.5596e-03,6.3605e-02,1.1758,164
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1015,4,14572,1.4169e-04,1.7345e-03,5.4328e-02,0.6335,508
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.103,1,246,1.2056e-02,1.8784e-02,5.8746e-02,6.0186,108
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.103,2,944,2.5053e-03,7.7592e-03,5.2055e-02,3.1583,110
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.103,3,3552,6.1096e-04,3.2294e-03,3.7523e-02,1.5648,178
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.103,4,14066,1.2022e-04,1.8330e-03,1.7155e-02,0.6683,429
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.103,5,56254,8.5747e-05,1.0552e-03,8.3206e-02,0.4002,1508
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1045,1,242,1.1533e-02,2.1144e-02,1.2775e-01,5.3490,108
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1045,2,946,2.4656e-03,7.7829e-03,5.9669e-02,2.8005,110
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1045,3,3554,6.0335e-04,4.4189e-03,5.4260e-02,1.2579,155
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.1045,4,13754,1.4983e-04,1.6131e-03,4.9280e-02,0.6631,468
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.106,1,246,1.2241e-02,1.9132e-02,6.8793e-02,5.2767,107
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.106,2,850,2.6658e-03,7.7180e-03,4.9082e-02,3.2164,111
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.106,3,3362,6.0452e-04,3.4827e-03,5.1852e-02,1.3038,159
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.106,4,13410,1.5376e-04,1.5936e-03,5.4242e-02,0.6731,469
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.109,1,246,1.2059e-02,1.8726e-02,5.8734e-02,6.0189,108
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.109,2,850,2.7202e-03,8.4112e-03,6.5884e-02,2.9000,110
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.109,3,3228,6.2170e-04,4.9279e-03,5.5682e-02,0.9459,131
+kovasznay,pointCellsLeastSquares,skewCorrected linear,0.109,4,12776,1.6241e-04,1.7358e-03,5.2646e-02,0.4579,467

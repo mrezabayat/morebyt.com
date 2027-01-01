@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function(){var r=document.documentElement;r.classList.add('js');
+try{var t=localStorage.getItem('morebyt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
+r.dataset.themeNow=r.dataset.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
+</script>
+<title>The OpenFOAM setting that controls pressure error on triangular meshes | Mohammad Reza Bayat</title>
+<meta name="description" content="On triangular meshes, OpenFOAM can give a good velocity and a much worse pressure. I tested its settings one line at a time on two flows with exact solutions, and one line made most of the difference to the pressure.">
+<meta property="og:title" content="The OpenFOAM setting that controls pressure error on triangular meshes | Mohammad Reza Bayat">
+<meta property="og:description" content="On triangular meshes, OpenFOAM can give a good velocity and a much worse pressure. I tested its settings one line at a time on two flows with exact solutions, and one line made most of the difference to the pressure.">
+<meta property="og:url" content="https://morebyt.com/blog/openfoam-pressure-triangular-meshes/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://morebyt.com/blog/openfoam-pressure-triangular-meshes/">
+<meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=22168a1a">
+<meta property="og:image" content="https://morebyt.com/blog/openfoam-pressure-triangular-meshes/og-49d845cc8223.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The OpenFOAM setting that controls pressure error on triangular meshes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://morebyt.com/blog/openfoam-pressure-triangular-meshes/og-49d845cc8223.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The OpenFOAM setting that controls pressure error on triangular meshes","description":"On triangular meshes, OpenFOAM can give a good velocity and a much worse pressure. I tested its settings one line at a time on two flows with exact solutions, and one line made most of the difference to the pressure.","image":"https://morebyt.com/blog/openfoam-pressure-triangular-meshes/og-49d845cc8223.png","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Mohammad Reza Bayat","url":"https://morebyt.com/"},"mainEntityOfPage":"https://morebyt.com/blog/openfoam-pressure-triangular-meshes/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<style>
+.post header{margin-bottom:var(--s5)}
+.post h1{font-size:clamp(30px,5vw,46px);margin-bottom:var(--s3)}
+.prose{font-size:19px;line-height:1.7}
+.prose h2{font-size:clamp(23px,3vw,28px);margin:var(--s6) 0 var(--s3)}
+.prose h3{font-size:20px;margin:var(--s5) 0 var(--s2)}
+.prose p,.prose ul,.prose ol,.prose table,.prose blockquote,.prose pre{margin:0 0 var(--s4)}
+.prose li{margin-bottom:6px}
+.prose img{display:block;margin:var(--s4) auto;max-height:560px;background:#fff;border-radius:14px;padding:8px}
+.prose figure.diagram{margin:var(--s4) 0}
+.prose figure.diagram picture{display:block}
+.prose figure.diagram img{max-height:none;height:auto;padding:0;background:none}
+.prose figure.drawing{margin:var(--s4) 0;padding:var(--s3);background:var(--panel);border-radius:18px;color:var(--line)}
+.prose figure.drawing svg{display:block;width:100%;height:auto}
+.prose figure.drawing .acc{fill:var(--amber)}
+.prose figure.drawing path.acc{stroke:var(--amber)}
+.prose figure.drawing .t{fill:var(--ink);stroke:none;font-family:var(--mono)}
+.prose figure.drawing .m{fill:var(--ink-2);stroke:none;font-family:var(--mono)}
+.prose figure.diagram a{display:block}
+.prose figure.diagram figcaption{font:13px var(--sans);color:var(--ink-2);margin-top:6px}
+@media (min-width:641px){.prose figure.diagram figcaption{display:none}}
+.prose blockquote{border-left:3px solid var(--line);padding:2px 0 2px var(--s3);color:var(--ink-2)}
+.prose table{border-collapse:collapse;width:100%;font-size:16px;display:block;overflow-x:auto}
+.prose th,.prose td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+.prose th{font:600 14px var(--sans);color:var(--ink-2);border-bottom-color:var(--rule-2)}
+.prose :not(pre)>code{font-size:.84em;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.05em .3em;overflow-wrap:anywhere}
+.prose pre{font:15px/1.55 var(--mono);background:var(--panel);border-radius:18px;padding:var(--s3);overflow-x:auto;tab-size:4}
+.prose hr{border:0;border-top:1px solid var(--rule);margin:var(--s5) 0}
+.video{position:relative;aspect-ratio:16/9;margin:0 0 var(--s5);border-radius:18px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.after{margin-top:var(--s6)}
+/* code colours: variables in site.css follow the theme */
+.hl .k,.hl .kd,.hl .kt,.hl .kr,.hl .kn,.hl .cp{color:var(--hl-kw)}
+.hl .s,.hl .s1,.hl .s2,.hl .sc,.hl .cpf{color:var(--hl-str)}
+.hl .c,.hl .c1,.hl .cm{color:var(--hl-com);font-style:italic}
+.hl .m,.hl .mi,.hl .mf,.hl .mh{color:var(--hl-num)}
+.hl .nf,.hl .nc{color:var(--hl-fn)}
+</style>
+<style>
+@media (max-width:1099px){.post{margin:0 auto}}
+.post-grid{display:block}
+.post{--panel:var(--read-in);background:var(--read);grid-column:1;max-width:876px;min-width:0}
+.cover{overflow:hidden;margin:0 0 var(--s4);background:var(--panel);border-radius:18px;aspect-ratio:16/9;color:var(--line);position:relative}
+.cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover .acc,.thumb .acc{fill:var(--amber)}
+.post header{margin-bottom:var(--s5)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:14px/1.6 var(--sans);color:var(--ink-2);margin:0}
+.toc-side{display:none}
+.toc-top{margin:0 0 var(--s5);border-radius:18px;background:var(--panel)}
+.toc-top summary{cursor:pointer;padding:12px 16px;font:600 15px var(--sans);list-style-position:inside}
+.toc-top nav{padding:0 16px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:2px solid var(--rule);color:var(--ink-2);text-decoration:none;font:14px/1.4 var(--sans)}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--line)}
+.toc-title{font:600 14px var(--sans);color:var(--ink);margin:0 0 10px}
+@media (min-width:1100px){
+  .post-grid{display:grid;grid-template-columns:minmax(0,876px) 260px;gap:40px;justify-content:center}
+  .post-grid:not(:has(.toc-side)){grid-template-columns:minmax(0,876px)}
+  .toc-side{display:block;position:sticky;top:calc(var(--head) + 8px);align-self:start;max-height:calc(100vh - var(--head) - 24px);overflow:auto;padding-top:4px}
+  .toc-top{display:none}
+}
+</style><header class="site-head"><div class="wrap">
+  <a class="mark" href="/"><svg class="logo" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="#EE7B30" d="M12.00 7.80Q12.37 3.95 16.95 1.84A11.3 11.3 0 0 1 21.79 6.35Q15.75 5.22 14.14 8.38z"/><path fill="currentColor" d="M14.97 9.03Q17.95 6.57 22.68 8.32A11.3 11.3 0 0 1 22.91 14.92Q19.45 9.85 16.07 10.96z"/><path fill="currentColor" d="M16.20 12.00Q20.05 12.37 22.16 16.95A11.3 11.3 0 0 1 17.65 21.79Q18.78 15.75 15.62 14.14z"/><path fill="currentColor" d="M14.97 14.97Q17.43 17.95 15.68 22.68A11.3 11.3 0 0 1 9.08 22.91Q14.15 19.45 13.04 16.07z"/><path fill="currentColor" d="M12.00 16.20Q11.63 20.05 7.05 22.16A11.3 11.3 0 0 1 2.21 17.65Q8.25 18.78 9.86 15.62z"/><path fill="currentColor" d="M9.03 14.97Q6.05 17.43 1.32 15.68A11.3 11.3 0 0 1 1.09 9.08Q4.55 14.15 7.93 13.04z"/><path fill="currentColor" d="M7.80 12.00Q3.95 11.63 1.84 7.05A11.3 11.3 0 0 1 6.35 2.21Q5.22 8.25 8.38 9.86z"/><path fill="currentColor" d="M9.03 9.03Q6.57 6.05 8.32 1.32A11.3 11.3 0 0 1 14.92 1.09Q9.85 4.55 10.96 7.93z"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>Mohammad Reza Bayat</a>
+  <div class="head-right"><button class="theme-toggle" type="button" aria-label="Switch colour theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button><nav class="nav" id="nav" aria-label="Main"><a href="/omsys/">OMSYS</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div>
+</div></header>
+<main id="main"><div class="wrap post-wrap"><div class="post-grid">
+<article class="post t">
+  <header>
+    <div class="cover"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 190 230 40 262 220z M230 40 262 220 400 150z"/>
+<path d="M90 190 60 90 230 40M90 190l60 56 112-26M400 150l20-90-190-20M400 150l-30 86-108-16" stroke-width="1.2"/>
+<path d="M194 150 297.3 136.7" stroke-dasharray="4 6"/>
+<circle cx="194" cy="150" r="5"/><circle cx="297.3" cy="136.7" r="5"/>
+<circle class="acc" cx="246" cy="130" r="7" stroke="none"/><path d="M241 137.5l12 13M253 137.5l-12 13" stroke-width="1.2"/>
+</svg></div>
+    <h1>The OpenFOAM setting that controls pressure error on triangular meshes</h1>
+    <p class="meta"><span>Mohammad Reza Bayat</span><time datetime="2027-01-01">1 January 2027</time><span>10 min read</span></p>
+  </header>
+  <details class="toc toc-top"><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#three-openfoam-words">Three OpenFOAM words</a></li><li><a href="#the-problem">The problem</a></li><li><a href="#what-was-already-known">What was already known</a></li><li><a href="#the-test">The test</a></li><li><a href="#gradient-for-velocity-interpolation-for-pressure">Gradient for velocity, interpolation for pressure</a></li><li><a href="#down-to-one-line">Down to one line</a></li><li><a href="#is-it-the-mesh-or-the-boundary">Is it the mesh or the boundary?</a></li><li><a href="#two-things-that-surprised-me">Two things that surprised me</a></li><li><a href="#what-i-would-use">What I would use</a></li><li><a href="#what-this-doesnt-show">What this doesn't show</a></li><li><a href="#data">Data</a></li></ol></nav></details>
+  
+  <div class="prose">
+<p>A flow simulation gives you two things: the velocity of the fluid and its pressure. On a triangular mesh, OpenFOAM can get the velocity nicely right while the pressure lags behind, and nothing warns you. The solver converges and the mesh check says OK.</p>
+<p>The common advice is to change how gradients are computed. I tried that on two flows whose exact solution is known. It improved the velocity a lot and cut the pressure error by only about 11 to 14 %. Changing one other line in the settings, by itself, cut it by 30 to 61 %:</p>
+<div class="hl"><pre><span></span><code><span class="n">interpolationSchemes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="n">skewCorrected</span><span class="w"> </span><span class="n">linear</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>The rest of this post explains what that line does and how I tested it.</p>
+<h2 id="three-openfoam-words">Three OpenFOAM words</h2>
+<p><a href="https://www.openfoam.com" target="_blank" rel="noopener">OpenFOAM</a> is a free, open-source package for simulating flows. You need three of its words here:</p>
+<ul>
+<li><strong><code>simpleFoam</code></strong> is one of its solvers, the one for steady flow of a fluid whose density doesn't change. The name comes from SIMPLE, the algorithm it uses.</li>
+<li><strong><code>fvSchemes</code></strong> is a small text file in every OpenFOAM case. It says how each term of the equations is approximated on the mesh. "fv" stands for finite volume.</li>
+<li><strong><code>checkMesh</code></strong> is the tool that looks for bad cells in a mesh.</li>
+</ul>
+<p>The finite volume method balances what flows in and out of each cell. OpenFOAM stores one velocity and one pressure at the centre of each cell, but the balance needs the values on the cell's faces. In 2D, a face is just an edge of the triangle. So the solver keeps asking one question: I know the values at two cell centres, what is the value on the face between them? The line above is one answer to that question.</p>
+<h2 id="the-problem">The problem</h2>
+<p>For steady, incompressible, laminar flow, the velocity <strong>u</strong> and the pressure <em>p</em> satisfy two equations:</p>
+<div class="hl"><pre><span></span><code>mass:       ∇·u = 0
+momentum:   ρ (u·∇)u = −∇p + μ ∇²u
+</code></pre></div>
+
+<p>Here ρ is the density and μ the viscosity. The first says that no fluid appears or disappears. The second is Newton's second law: the left side is mass times acceleration, and the right side is the pressure and friction forces.</p>
+<p>The pressure has no equation of its own. It is whatever makes the velocity satisfy the first equation. <code>simpleFoam</code> has to build a pressure equation from the flow through the faces, which is why the value on the face matters so much for it.</p>
+<p>I solved two flows with known exact solutions, so the error can be computed directly:</p>
+<p><img loading="lazy" alt="Two schematics. Left: Kovasznay flow in a 1 m square, with streamlines running from left to right and two small loops of backflow at the left side. Right: circular Couette flow between a turning inner cylinder and a fixed outer wall, with the 1 m square I solve lying between them. In both, the exact velocity is given on all four sides, and shading shows the exact pressure: it rises from left to right in Kovasznay flow and outwards in Couette flow" src="two-flows.svg" /></p>
+<p>The shading is the exact pressure. It changes by 2.2 Pa across the Kovasznay square and by 0.74 Pa across the Couette one.</p>
+<ul>
+<li><strong>Kovasznay flow</strong> is an exact solution that looks like the flow behind a row of obstacles. Its Reynolds number, which compares inertia with friction, is 40.</li>
+<li><strong>Circular Couette flow</strong> is the fluid between a turning cylinder and a fixed outer one. The fluid moves in circles, and the pressure grows outwards to hold it on its path. I solve only a square cut out of it.</li>
+</ul>
+<p>The boundary conditions are the same for both:</p>
+<ul>
+<li><strong>Velocity:</strong> the exact velocity on all four sides.</li>
+<li><strong>Pressure:</strong> nothing physical is given. OpenFOAM still needs a condition, and I used its usual one: the pressure doesn't change in the direction normal to the side. That isn't quite true for these flows.</li>
+</ul>
+<p>With no pressure given anywhere, the pressure is only known up to a constant, so I remove the average of its error before measuring it.</p>
+<p>Then the question is simple. Refine the mesh, compare with the exact solution, and see how fast each error falls.</p>
+<h2 id="what-was-already-known">What was already known</h2>
+<p>That the pressure can go wrong like this isn't new. "Order" below is how fast the error falls: at second order, halving the cell size divides it by four; at first order, by two; at zeroth order, it doesn't fall.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2501.00450" target="_blank" rel="noopener">Cortellessa, Giacomini and Huerta (2025)</a> ran <code>simpleFoam</code> on triangular meshes of a ring-shaped Couette flow. The velocity was reasonable, but the pressure error stopped falling.</li>
+<li><a href="https://arxiv.org/abs/1606.05556" target="_blank" rel="noopener">Syrakos and co-authors (2017)</a> showed that the <code>Gauss linear</code> gradient is zeroth order on general unstructured meshes, and that <code>leastSquares</code> restores second order for a Poisson problem.</li>
+<li><a href="https://ideas.repec.org/a/eee/matcom/v147y2018icp172-193.html" target="_blank" rel="noopener">Noriega and co-authors (2018)</a> traced a drop from second to first order to the boundary conditions. I've only read the abstract.</li>
+</ul>
+<p>I couldn't find in them which setting matters for the pressure in <code>simpleFoam</code>, so I changed the settings separately.</p>
+<h2 id="the-test">The test</h2>
+<p>I ran OpenFOAM v2512 on triangular meshes made with Gmsh, from about 250 to 18,000 cells. A single series of meshes can be lucky or unlucky, so I used 12 families of meshes for Kovasznay flow and 4 for Couette flow.</p>
+<p>Each family starts from a slightly different cell size and is refined three times, halving the cell size each time. The settings compared are below. <code>gradSchemes</code> says how gradients are computed, <code>interpolationSchemes</code> how values are carried to the faces, and <code>div(phi,U)</code> does the same for the term (u·∇)u:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th><code>gradSchemes</code></th>
+<th><code>interpolationSchemes</code> and <code>div(phi,U)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain</td>
+<td><code>Gauss linear</code></td>
+<td><code>linear</code></td>
+</tr>
+<tr>
+<td>better gradient scheme</td>
+<td><code>pointCellsLeastSquares</code></td>
+<td><code>linear</code></td>
+</tr>
+<tr>
+<td>better interpolation</td>
+<td><code>Gauss linear</code></td>
+<td><code>skewCorrected linear</code></td>
+</tr>
+<tr>
+<td>both</td>
+<td><code>pointCellsLeastSquares</code></td>
+<td><code>skewCorrected linear</code></td>
+</tr>
+</tbody>
+</table>
+<p>Errors are measured at the cell centres and combined over the area (an L2 norm). The pressure errors look small, about 0.3 % of the pressure range with plain settings at 15,000 cells. The trouble is how slowly they fall.</p>
+<h2 id="gradient-for-velocity-interpolation-for-pressure">Gradient for velocity, interpolation for pressure</h2>
+<p>The chart shows the pressure error, which is how far the computed pressure is from the exact one. Lower is better, and a steeper line means it falls faster as the mesh is refined.</p>
+<figure class="drawing"><svg role="img" aria-label="Median pressure error against number of cells for Kovasznay and Couette flow. In both, the errors with the plain settings and with the better gradient scheme fall slowly and stay close together, while those with better interpolation and with both fall faster" xmlns="http://www.w3.org/2000/svg" class="fig-conv" viewBox="0 0 560 662" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.fig-conv .a{stroke:#D9483A}.fig-conv .b{stroke:#2C45C4}.fig-conv .fa{fill:#D9483A}.fig-conv .fb{fill:#2C45C4}.fig-conv .g{stroke:var(--rule-2,#8D95B5);stroke-opacity:.35;stroke-width:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig-conv .a{stroke:#E8705F}:root:not([data-theme="light"]) .fig-conv .b{stroke:#6C88F2}:root:not([data-theme="light"]) .fig-conv .fa{fill:#E8705F}:root:not([data-theme="light"]) .fig-conv .fb{fill:#6C88F2}}
+:root[data-theme="dark"] .fig-conv .a{stroke:#E8705F}:root[data-theme="dark"] .fig-conv .b{stroke:#6C88F2}:root[data-theme="dark"] .fig-conv .fa{fill:#E8705F}:root[data-theme="dark"] .fig-conv .fb{fill:#6C88F2}</style>
+<text class="t" x="14.0" y="32.0" font-size="16" text-anchor="start" font-weight="600">Kovasznay flow</text>
+<text class="m" x="14.0" y="52.0" font-size="14" text-anchor="start">error compared with the exact pressure</text>
+<path class="g" d="M62 260.4H344"/>
+<text class="m" x="54.0" y="265.4" font-size="14" text-anchor="end">0.002</text>
+<path class="g" d="M62 205.0H344"/>
+<text class="m" x="54.0" y="210.0" font-size="14" text-anchor="end">0.005</text>
+<path class="g" d="M62 163.0H344"/>
+<text class="m" x="54.0" y="168.0" font-size="14" text-anchor="end">0.01</text>
+<path class="g" d="M62 121.1H344"/>
+<text class="m" x="54.0" y="126.1" font-size="14" text-anchor="end">0.02</text>
+<path class="g" d="M62 79.1H344"/>
+<text class="m" x="54.0" y="84.1" font-size="14" text-anchor="end">0.04</text>
+<text class="m" x="68.2" y="304.0" font-size="14" text-anchor="middle">200</text>
+<text class="m" x="162.6" y="304.0" font-size="14" text-anchor="middle">1,000</text>
+<text class="m" x="257.1" y="304.0" font-size="14" text-anchor="middle">5,000</text>
+<text class="m" x="338.4" y="304.0" font-size="14" text-anchor="middle">20,000</text>
+<text class="m" x="203.0" y="326.0" font-size="14" text-anchor="middle">cells</text>
+<path class="a" stroke-width="2" d="M86.2 104.2L161.7 147.1L241.5 177.5L322.3 198.9"/>
+<circle class="fa" cx="86.2" cy="104.2" r="4"/>
+<circle class="fa" cx="161.7" cy="147.1" r="4"/>
+<circle class="fa" cx="241.5" cy="177.5" r="4"/>
+<circle class="fa" cx="322.3" cy="198.9" r="4"/>
+<path class="a" stroke-width="2" stroke-dasharray="7 6" d="M86.2 110.8L161.7 151.7L241.5 184.2L322.3 206.0"/>
+<circle class="fa" cx="86.2" cy="110.8" r="4"/>
+<circle class="fa" cx="161.7" cy="151.7" r="4"/>
+<circle class="fa" cx="241.5" cy="184.2" r="4"/>
+<circle class="fa" cx="322.3" cy="206.0" r="4"/>
+<path class="b" stroke-width="2" d="M86.2 115.7L161.7 171.8L241.5 216.0L322.3 249.0"/>
+<circle class="fb" cx="86.2" cy="115.7" r="4"/>
+<circle class="fb" cx="161.7" cy="171.8" r="4"/>
+<circle class="fb" cx="241.5" cy="216.0" r="4"/>
+<circle class="fb" cx="322.3" cy="249.0" r="4"/>
+<path class="b" stroke-width="2" stroke-dasharray="7 6" d="M86.2 125.1L161.7 180.7L241.5 226.2L322.3 270.4"/>
+<circle class="fb" cx="86.2" cy="125.1" r="4"/>
+<circle class="fb" cx="161.7" cy="180.7" r="4"/>
+<circle class="fb" cx="241.5" cy="226.2" r="4"/>
+<circle class="fb" cx="322.3" cy="270.4" r="4"/>
+<path class="a" stroke-width="1" d="M330.3 198.9L344.3 198.9"/>
+<text class="t" x="350.3" y="203.9" font-size="14" text-anchor="start">plain</text>
+<path class="a" stroke-width="1" d="M330.3 206.0L344.3 216.9"/>
+<text class="t" x="350.3" y="221.9" font-size="14" text-anchor="start">better gradient scheme</text>
+<path class="b" stroke-width="1" d="M330.3 249.0L344.3 249.0"/>
+<text class="t" x="350.3" y="254.0" font-size="14" text-anchor="start">better interpolation</text>
+<path class="b" stroke-width="1" d="M330.3 270.4L344.3 270.4"/>
+<text class="t" x="350.3" y="275.4" font-size="14" text-anchor="start">both</text>
+<text class="t" x="14.0" y="354.0" font-size="16" text-anchor="start" font-weight="600">Couette flow</text>
+<text class="m" x="14.0" y="374.0" font-size="14" text-anchor="start">error compared with the exact pressure</text>
+<path class="g" d="M62 590.8H344"/>
+<text class="m" x="54.0" y="595.8" font-size="14" text-anchor="end">0.0005</text>
+<path class="g" d="M62 549.9H344"/>
+<text class="m" x="54.0" y="554.9" font-size="14" text-anchor="end">0.001</text>
+<path class="g" d="M62 508.9H344"/>
+<text class="m" x="54.0" y="513.9" font-size="14" text-anchor="end">0.002</text>
+<path class="g" d="M62 454.8H344"/>
+<text class="m" x="54.0" y="459.8" font-size="14" text-anchor="end">0.005</text>
+<path class="g" d="M62 413.9H344"/>
+<text class="m" x="54.0" y="418.9" font-size="14" text-anchor="end">0.01</text>
+<text class="m" x="68.2" y="626.0" font-size="14" text-anchor="middle">200</text>
+<text class="m" x="162.6" y="626.0" font-size="14" text-anchor="middle">1,000</text>
+<text class="m" x="257.1" y="626.0" font-size="14" text-anchor="middle">5,000</text>
+<text class="m" x="338.4" y="626.0" font-size="14" text-anchor="middle">20,000</text>
+<text class="m" x="203.0" y="648.0" font-size="14" text-anchor="middle">cells</text>
+<path class="a" stroke-width="2" d="M85.8 416.4L161.8 456.9L242.7 477.2L323.0 500.6"/>
+<circle class="fa" cx="85.8" cy="416.4" r="4"/>
+<circle class="fa" cx="161.8" cy="456.9" r="4"/>
+<circle class="fa" cx="242.7" cy="477.2" r="4"/>
+<circle class="fa" cx="323.0" cy="500.6" r="4"/>
+<path class="a" stroke-width="2" stroke-dasharray="7 6" d="M85.8 428.1L161.8 467.0L242.7 486.9L323.0 509.5"/>
+<circle class="fa" cx="85.8" cy="428.1" r="4"/>
+<circle class="fa" cx="161.8" cy="467.0" r="4"/>
+<circle class="fa" cx="242.7" cy="486.9" r="4"/>
+<circle class="fa" cx="323.0" cy="509.5" r="4"/>
+<path class="b" stroke-width="2" d="M85.8 422.4L161.8 474.0L242.7 517.2L323.0 558.8"/>
+<circle class="fb" cx="85.8" cy="422.4" r="4"/>
+<circle class="fb" cx="161.8" cy="474.0" r="4"/>
+<circle class="fb" cx="242.7" cy="517.2" r="4"/>
+<circle class="fb" cx="323.0" cy="558.8" r="4"/>
+<path class="b" stroke-width="2" stroke-dasharray="7 6" d="M85.8 430.2L161.8 487.8L242.7 535.2L323.0 587.3"/>
+<circle class="fb" cx="85.8" cy="430.2" r="4"/>
+<circle class="fb" cx="161.8" cy="487.8" r="4"/>
+<circle class="fb" cx="242.7" cy="535.2" r="4"/>
+<circle class="fb" cx="323.0" cy="587.3" r="4"/>
+<path class="a" stroke-width="1" d="M331.0 500.6L345.0 500.6"/>
+<text class="t" x="351.0" y="505.6" font-size="14" text-anchor="start">plain</text>
+<path class="a" stroke-width="1" d="M331.0 509.5L345.0 518.6"/>
+<text class="t" x="351.0" y="523.6" font-size="14" text-anchor="start">better gradient scheme</text>
+<path class="b" stroke-width="1" d="M331.0 558.8L345.0 558.8"/>
+<text class="t" x="351.0" y="563.8" font-size="14" text-anchor="start">better interpolation</text>
+<path class="b" stroke-width="1" d="M331.0 587.3L345.0 587.3"/>
+<text class="t" x="351.0" y="592.3" font-size="14" text-anchor="start">both</text>
+</svg></figure>
+
+<p>The lines pair up by interpolation, not by gradient, and the gap grows as the mesh gets finer. At about 15,000 cells, the median error relative to the plain settings is:</p>
+<table>
+<thead>
+<tr>
+<th>Settings</th>
+<th>Pressure, Kovasznay</th>
+<th>Pressure, Couette</th>
+<th>Velocity, Kovasznay</th>
+<th>Velocity, Couette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>better gradient scheme</td>
+<td>0.89</td>
+<td>0.86</td>
+<td>0.57</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>better interpolation</td>
+<td>0.43</td>
+<td>0.39</td>
+<td>1.26</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>both</td>
+<td>0.30</td>
+<td>0.23</td>
+<td>0.37</td>
+<td>0.44</td>
+</tr>
+</tbody>
+</table>
+<p>So each setting mostly fixes a different variable: least squares helps the velocity, and the interpolation helps the pressure. On its own, the interpolation made the velocity worse in 10 of the 12 Kovasznay families, so you want both.</p>
+<p>Even then the pressure isn't second order. From about 250 to 15,000 cells, its median order goes from 0.78 to 1.20 on Kovasznay flow and from 0.72 to 1.32 on Couette flow. The pressure condition on the boundary may be one reason; I didn't measure its share.</p>
+<p>Here is the pressure error on one Kovasznay mesh of 14,788 cells, before and after the interpolation change:</p>
+<p><img loading="lazy" alt="Maps of the pressure error on the same mesh with plain settings and with better interpolation. The error is concentrated in a thin band along the left, right and top sides. An enlarged corner shows that the triangles there are irregular, while those further in are equilateral with almost no error. The band is clearly weaker with the better interpolation" src="pressure-error-map.png" /></p>
+<p>The worst cell with plain settings is off by 0.078 Pa, about 3.5 % of the whole pressure change. Most of the error sits near the boundary, where Gmsh's triangles are irregular. They cover 9 % of the area but hold 86 % of the squared pressure error (I counted a triangle as irregular if its longest side is more than 5 % longer than its shortest). In the middle the triangles are nearly equilateral and the error stays small, though the change makes it slightly larger in places.</p>
+<h2 id="down-to-one-line">Down to one line</h2>
+<p>"Interpolation" above means two lines, so I split them. I used two meshes for each flow, A and B, with about 14,000 to 16,000 cells. They differ slightly in cell size, which is enough for Gmsh to arrange the triangles differently. The numbers are the pressure error relative to plain: 1.00 means no change, and 0.45 means the error fell to 45 %.</p>
+<table>
+<thead>
+<tr>
+<th><code>skewCorrected linear</code> used in</th>
+<th>Kovasznay, mesh A</th>
+<th>Kovasznay, mesh B</th>
+<th>Couette, mesh A</th>
+<th>Couette, mesh B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>div(phi,U)</code> only</td>
+<td>1.00</td>
+<td>1.01</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><code>interpolationSchemes</code> only</td>
+<td>0.45</td>
+<td>0.70</td>
+<td>0.39</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>both lines</td>
+<td>0.44</td>
+<td>0.69</td>
+<td>0.39</td>
+<td>0.51</td>
+</tr>
+</tbody>
+</table>
+<p>The convection scheme does nothing for the pressure here. The whole gain comes from <code>interpolationSchemes</code>. How big it is depends on the mesh, but all four agree on which line matters.</p>
+<p>That fits what the line does: in <code>simpleFoam</code>, it sets the flow through each face that the pressure equation has to balance.</p>
+<p>The likely mechanism is geometric:</p>
+<figure class="drawing"><svg role="img" aria-label="Two neighbouring triangles. The line between their cell centres crosses the shared face slightly away from the middle of the face, so linear interpolation gives the value at the wrong point" xmlns="http://www.w3.org/2000/svg" viewBox="60 20 500 250" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90.0 200.0L250.0 40.0L290.0 232.0ZM250.0 40.0L440.0 160.0L290.0 232.0" stroke-width="2"/>
+<path d="M210.0 157.3L326.7 144.0" stroke-dasharray="5 6" stroke-width="1.6"/>
+<circle cx="210.0" cy="157.3" r="5"/>
+<circle cx="326.7" cy="144.0" r="5"/>
+<circle class="acc" cx="270.0" cy="136.0" r="7" stroke="none"/>
+<path d="M266.9 144.1l12 12m0 -12l-12 12" stroke-width="2"/>
+<text class="m" x="198" y="181" font-size="14" text-anchor="middle">cell centre</text>
+<text class="m" x="335" y="168" font-size="14" text-anchor="middle">cell centre</text>
+<path d="M280.0 130.0L372 64" stroke-width="1"/>
+<text class="t" x="378" y="62" font-size="14" text-anchor="start">centre of the face:</text>
+<text class="t" x="378" y="80" font-size="14" text-anchor="start">value needed here</text>
+<path d="M274.9 162.1L330 250" stroke-width="1"/>
+<text class="t" x="336" y="254" font-size="14" text-anchor="start">linear gives it here</text>
+</svg></figure>
+
+<p><code>linear</code> interpolates along the line between two cell centres. In a mesh of irregular triangles, that line misses the centre of the face. This offset is called skewness, and <code>skewCorrected</code> uses the gradient to correct for it.</p>
+<p>Refinement doesn't remove it. In one family, the maximum skewness reported by <code>checkMesh</code> over four levels was 0.20, 0.30, 0.22 and 0.26. Every mesh passed the check.</p>
+<h2 id="is-it-the-mesh-or-the-boundary">Is it the mesh or the boundary?</h2>
+<p>The map leaves a doubt. The irregular triangles are also the ones near the boundary, and more than 0.1 m away from it none of the settings changed the pressure error by more than 22 %. Perhaps the line only repairs something at the boundary.</p>
+<p>So I made the middle irregular too: I took one mesh family for each flow, moved every interior node in a random direction by up to 20 % of the cell size, and ran it again. These are the pressure errors more than 0.1 m away from the boundary:</p>
+<table>
+<thead>
+<tr>
+<th>Kovasznay flow</th>
+<th>about 1,000 cells</th>
+<th>about 4,000</th>
+<th>about 15,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>plain</td>
+<td>0.029</td>
+<td>0.026</td>
+<td>0.026</td>
+</tr>
+<tr>
+<td>better gradient scheme</td>
+<td>0.030</td>
+<td>0.028</td>
+<td>0.029</td>
+</tr>
+<tr>
+<td><code>interpolationSchemes</code> only</td>
+<td>0.014</td>
+<td>0.0076</td>
+<td>0.0060</td>
+</tr>
+<tr>
+<td>better gradient scheme and <code>interpolationSchemes</code></td>
+<td>0.015</td>
+<td>0.0066</td>
+<td>0.0034</td>
+</tr>
+</tbody>
+</table>
+<p>Couette flow does the same: from the coarsest to the finest mesh, the error goes from 0.0044 to 0.0037 with plain settings, and from 0.0018 to 0.0004 with both changes.</p>
+<p>It's the mesh. When the triangles are irregular everywhere, the pressure error with plain settings almost stops falling, much as Cortellessa and co-authors reported, and least squares alone doesn't help. With the interpolation line it falls again, and with both changes at about first order. On an ordinary mesh this is easy to miss, because Gmsh fills the middle of a simple square with nearly perfect triangles.</p>
+<h2 id="two-things-that-surprised-me">Two things that surprised me</h2>
+<p><strong>One mesh study can tell you almost anything.</strong> This is the pressure order you would report from the last refinement alone, for each of the 12 Kovasznay families:</p>
+<figure class="drawing"><svg role="img" aria-label="Pressure order from the last refinement for 12 mesh families. Plain settings and the better gradient scheme range from about -0.1 to 1.5; better interpolation ranges from 0.6 to 1.2 and both from 0.5 to 1.5" xmlns="http://www.w3.org/2000/svg" class="fig-order" viewBox="0 0 560 256" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.fig-order .a{stroke:#D9483A}.fig-order .b{stroke:#2C45C4}.fig-order .fa{fill:#D9483A}.fig-order .fb{fill:#2C45C4}.fig-order .g{stroke:var(--rule-2,#8D95B5);stroke-opacity:.35;stroke-width:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig-order .a{stroke:#E8705F}:root:not([data-theme="light"]) .fig-order .b{stroke:#6C88F2}:root:not([data-theme="light"]) .fig-order .fa{fill:#E8705F}:root:not([data-theme="light"]) .fig-order .fb{fill:#6C88F2}}
+:root[data-theme="dark"] .fig-order .a{stroke:#E8705F}:root[data-theme="dark"] .fig-order .b{stroke:#6C88F2}:root[data-theme="dark"] .fig-order .fa{fill:#E8705F}:root[data-theme="dark"] .fig-order .fb{fill:#6C88F2}</style>
+<text class="t" x="14.0" y="28.0" font-size="16" text-anchor="start" font-weight="600">Pressure order, last refinement (12 families)</text>
+<path class="g" d="M246.6 48V222"/>
+<text class="m" x="246.6" y="244.0" font-size="14" text-anchor="middle">0</text>
+<path class="g" d="M328.1 48V222"/>
+<text class="m" x="328.1" y="244.0" font-size="14" text-anchor="middle">0.5</text>
+<path class="g" d="M409.6 48V222"/>
+<text class="m" x="409.6" y="244.0" font-size="14" text-anchor="middle">1</text>
+<path class="g" d="M491.1 48V222"/>
+<text class="m" x="491.1" y="244.0" font-size="14" text-anchor="middle">1.5</text>
+<text class="t" x="14.0" y="73.0" font-size="14" text-anchor="start">plain</text>
+<circle class="fa" fill-opacity=".6" cx="349.7" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="332.9" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="324.0" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="254.2" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="298.3" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="235.5" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="328.0" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="313.2" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="494.6" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="453.4" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="335.4" cy="68" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="430.3" cy="68" r="6"/>
+<text class="t" x="14.0" y="117.0" font-size="14" text-anchor="start">better gradient scheme</text>
+<circle class="fa" fill-opacity=".6" cx="346.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="326.9" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="321.7" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="242.4" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="296.8" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="239.2" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="334.3" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="321.2" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="493.6" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="472.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="339.1" cy="112" r="6"/>
+<circle class="fa" fill-opacity=".6" cx="440.9" cy="112" r="6"/>
+<text class="t" x="14.0" y="161.0" font-size="14" text-anchor="start">better interpolation</text>
+<circle class="fb" fill-opacity=".6" cx="362.3" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="342.2" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="381.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="369.6" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="395.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="375.9" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="368.0" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="364.6" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="410.5" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="436.8" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="385.5" cy="156" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="447.2" cy="156" r="6"/>
+<text class="t" x="14.0" y="205.0" font-size="14" text-anchor="start">both</text>
+<circle class="fb" fill-opacity=".6" cx="393.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="331.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="424.7" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="385.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="457.2" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="449.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="404.6" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="417.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="380.7" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="489.4" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="430.8" cy="200" r="6"/>
+<circle class="fb" fill-opacity=".6" cx="493.9" cy="200" r="6"/>
+</svg></figure>
+
+<p>With plain settings it runs from −0.07 to 1.52, so one family says the pressure has stopped converging and another says it converges at order 1.5. They differ only in a starting cell size between 0.091 and 0.109 m.</p>
+<p><strong>A better pressure didn't give a better pressure force.</strong> I added up the pressure along the whole boundary and compared the net force with the exact one. With both changes, its error was about 20 % <em>larger</em> than with plain settings, on both flows, though always below 1.3 % of the force. The least-squares gradient causes that; the interpolation change alone moved it by about 2 %. If force is what you need, check force, not the pressure field.</p>
+<p>Using <code>Gauss skewCorrected linear</code> as the gradient instead avoids most of the penalty, with a similar pressure error and a somewhat larger velocity error.</p>
+<h2 id="what-i-would-use">What I would use</h2>
+<p>For steady laminar flow on triangles, I'd start with:</p>
+<div class="hl"><pre><span></span><code><span class="n">gradSchemes</span><span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="n">pointCellsLeastSquares</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">interpolationSchemes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="n">skewCorrected</span><span class="w"> </span><span class="n">linear</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>I tested exactly this pair, with <code>div(phi,U)</code> left at <code>Gauss linear</code>, on the same four meshes. The pressure error was 0.24 to 0.64 of plain and the velocity error 0.42 to 0.64. On the shaken meshes of about 15,000 cells, the pressure error was 0.18 of plain for both flows.</p>
+<p>Then check it on your own case, on more than one family of meshes, and look at the quantity you'll actually report.</p>
+<h2 id="what-this-doesnt-show">What this doesn't show</h2>
+<ul>
+<li>Only triangles in 2D, laminar flow, and the velocity given on the whole boundary. I didn't test quadrilaterals, 3D, turbulence or a flow with an outlet.</li>
+<li>I used central convection schemes, not upwind ones.</li>
+<li>Iteration error isn't the cause: on the four meshes, a residual tolerance of 1e-9 instead of 1e-6 changed the pressure error by less than 0.2 %, and some velocity errors by up to about 15 %. The mesh families ran at 1e-6, the other tests at 1e-9.</li>
+<li>The shaken meshes are one family per flow and one random pattern.</li>
+</ul>
+<h2 id="data">Data</h2>
+<p>I generated the cases with <a href="https://github.com/omsys-project/omsys" target="_blank" rel="noopener">omsys</a>, the open-source tool I'm building, and changed the scheme lines in a modified copy, because omsys has no option for them. Its own OpenFOAM settings are the ones called "both" above.</p>
+<ul>
+<li><a href="mesh-study.csv">mesh-study.csv</a>: every run of the mesh families, including a few at about 60,000 cells</li>
+<li><a href="scheme-lines.csv">scheme-lines.csv</a>: the runs that split the lines</li>
+<li><a href="shaken-meshes.csv">shaken-meshes.csv</a>: the runs on the irregular meshes, with errors over the whole square</li>
+<li><a href="kovasznay.case.yaml">kovasznay.case.yaml</a> and <a href="couette.case.yaml">couette.case.yaml</a>: the two cases for omsys</li>
+</ul>
+<p>If you know of earlier work that separates these settings for the pressure, please tell me and I'll add it here.</p>
+  </div>
+  <div class="after sheet">
+    <h2 style="font-size:20px">Get the next post by email</h2>
+    <form class="signup" action="https://app.kit.com/forms/10219372/subscriptions" method="post">
+  <label for="email-post">Your email</label>
+  <div class="row">
+    <input id="email-post" name="email_address" type="email" autocomplete="email" required placeholder="you@example.com">
+    <button class="btn btn-primary" type="submit">Join the list</button>
+  </div>
+  <p class="fine">Free. You get the one-page C++ Roadmap 2027 checklist, then an email when a new video or post is out. Unsubscribe any time.</p>
+</form>
+  </div>
+</article>
+<aside class="toc toc-side"><nav aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#three-openfoam-words">Three OpenFOAM words</a></li><li><a href="#the-problem">The problem</a></li><li><a href="#what-was-already-known">What was already known</a></li><li><a href="#the-test">The test</a></li><li><a href="#gradient-for-velocity-interpolation-for-pressure">Gradient for velocity, interpolation for pressure</a></li><li><a href="#down-to-one-line">Down to one line</a></li><li><a href="#is-it-the-mesh-or-the-boundary">Is it the mesh or the boundary?</a></li><li><a href="#two-things-that-surprised-me">Two things that surprised me</a></li><li><a href="#what-i-would-use">What I would use</a></li><li><a href="#what-this-doesnt-show">What this doesn't show</a></li><li><a href="#data">Data</a></li></ol></nav></aside>
+</div></div></main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc-side a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function set(id){links.forEach(function(a){a.removeAttribute('aria-current');});if(map[id])map[id].setAttribute('aria-current','true');}
+  var io=new IntersectionObserver(function(){
+    var cur=heads[0];heads.forEach(function(h){if(h.getBoundingClientRect().top<140)cur=h;});set(cur.id);
+  },{rootMargin:'0px 0px -60% 0px',threshold:[0,1]});
+  heads.forEach(function(h){io.observe(h);});
+  window.addEventListener('scroll',function(){var cur=heads[0];heads.forEach(function(h){if(h.getBoundingClientRect().top<140)cur=h;});set(cur.id);},{passive:true});
+})();
+</script>
+<footer class="site-foot"><div class="wrap"><div class="foot">
+  <div><h2>Contact</h2><a class="mail" href="mailto:hello@morebyt.com">hello@morebyt.com</a></div>
+  <nav aria-label="Profiles"><a href="https://github.com/mrezabayat" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=ei1tcbsAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/mrbayat" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@morebyt" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav aria-label="More on this site"><a href="/career/cpp-roadmap/">C++ Roadmap 2027</a><a href="/career/">Career guides</a><a href="/consulting/">C++ consulting</a><a href="/feed.xml">RSS feed</a></nav>
+</div></div></footer>
+<script>
+(function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),
+mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
+function now(){return r.dataset.theme||(mq.matches?'dark':'light');}
+function apply(){var n=now();r.dataset.themeNow=n;
+[].forEach.call(document.querySelectorAll('picture source[data-dark]'),function(s){
+s.media=r.dataset.theme?(r.dataset.theme==='dark'?'all':'not all'):'(prefers-color-scheme: dark)';});
+if(b){b.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');}}
+if(b)b.addEventListener('click',function(){var next=now()==='dark'?'light':'dark';r.dataset.theme=next;
+try{localStorage.setItem('morebyt-theme',next);}catch(e){}apply();});
+if(mq.addEventListener)mq.addEventListener('change',apply);apply();
+var m=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+if(m&&n){var set=function(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Close menu':'Open menu');};
+m.addEventListener('click',function(){set(m.getAttribute('aria-expanded')!=='true');});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(!n.contains(e.target)&&!m.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus();}});}
+})();
+</script>
+</body>
+</html>
