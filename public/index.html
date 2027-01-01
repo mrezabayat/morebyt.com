@@ -92,7 +92,7 @@ figcaption{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:16px}
 
 <section class="t t5 yellow om" id="omsys">
   <h2>OMSYS: engineering simulation that an AI agent can run</h2>
-  <p>A language model can describe a physics problem, but it shouldn&#x27;t be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn&#x27;t balance.</p><dl><div><dt>Working today</dt><dd>Heat conduction and linear elasticity, on FEniCSx and MFEM</dd></div><div><dt>Built to be checked</dt><dd>Published benchmarks run in CI on every engine</dd></div><div><dt>Next</dt><dd>Fluid flow with OpenFOAM, then coupled multiphysics through preCICE</dd></div></dl>
+  <p>A language model can describe a physics problem, but it shouldn&#x27;t be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn&#x27;t pass its checks.</p><dl><div><dt>Working today</dt><dd>Heat conduction and linear elasticity on FEniCSx and MFEM, and steady laminar flow in 2D on OpenFOAM</dd></div><div><dt>Built to be checked</dt><dd>Published benchmarks run in CI on every engine</dd></div><div><dt>Next</dt><dd>A fluid and a solid that heat each other, coupled through preCICE</dd></div></dl>
   <p class="actions"><a href="/omsys/">More about OMSYS</a><a href="https://github.com/omsys-project/omsys" target="_blank" rel="noopener">See it on GitHub</a></p>
 </section>
 

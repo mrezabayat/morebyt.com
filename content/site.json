@@ -69,11 +69,11 @@
   "omsys": {
     "title": "OMSYS: engineering simulation that an AI agent can run",
     "url": "https://github.com/omsys-project/omsys",
-    "text": "A language model can describe a physics problem, but it shouldn't be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn't balance.",
+    "text": "A language model can describe a physics problem, but it shouldn't be trusted to make up the answer. OMSYS gives the agent a real solver. The agent writes one problem file; OMSYS checks it, picks an engine, runs it, and fails the run if the result doesn't pass its checks.",
     "facts": [
       [
         "Working today",
-        "Heat conduction and linear elasticity, on FEniCSx and MFEM"
+        "Heat conduction and linear elasticity on FEniCSx and MFEM, and steady laminar flow in 2D on OpenFOAM"
       ],
       [
         "Built to be checked",
@@ -81,7 +81,7 @@
       ],
       [
         "Next",
-        "Fluid flow with OpenFOAM, then coupled multiphysics through preCICE"
+        "A fluid and a solid that heat each other, coupled through preCICE"
       ]
     ],
     "site": "https://omsys-project.github.io/omsys/",
@@ -124,7 +124,7 @@
           "The engine can really run this case, and if not, which one can",
           "The part is held in place, so it can't slide or rotate away",
           "The solver converged",
-          "Energy or force balances, or the run fails"
+          "For heat and elasticity: energy or force balances, or the run fails"
         ]
       },
       "engines": {
@@ -141,18 +141,18 @@
           ],
           [
             "OpenFOAM",
-            "Next: fluid flow"
+            "Steady, laminar, incompressible flow in 2D. I wrote up [what I learned about its pressure error](/blog/openfoam-pressure-triangular-meshes/)."
           ],
           [
             "preCICE",
-            "Later: coupling a fluid to a solid"
+            "Next: coupling a fluid to a solid"
           ]
         ]
       },
       "roadmap": {
         "title": "Where it's going",
         "text": "Each step ends with a test case that has to pass in CI.",
-        "done": 3,
+        "done": 4,
         "items": [
           [
             "First solve",
@@ -168,7 +168,7 @@
           ],
           [
             "Fluid flow",
-            "Incompressible flow on OpenFOAM"
+            "Incompressible flow on OpenFOAM, within 1% of the lid speed of a published cavity benchmark"
           ],
           [
             "Coupled physics",
@@ -398,7 +398,7 @@
       "name": "OMSYS",
       "status": "Open source (Apache 2.0), in early development",
       "icon": "mesh",
-      "text": "Engineering simulation that an AI agent can run. You or the agent write one problem file; OMSYS checks it, picks an engine, runs it and tests the result. Heat conduction and linear elasticity work today on FEniCSx and MFEM.",
+      "text": "Engineering simulation that an AI agent can run. You or the agent write one problem file; OMSYS checks it, picks an engine, runs it and tests the result. Heat conduction and linear elasticity work today on FEniCSx and MFEM, and steady laminar flow in 2D on OpenFOAM.",
       "links": [
         {
           "label": "Documentation",

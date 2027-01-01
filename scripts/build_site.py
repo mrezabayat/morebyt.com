@@ -436,7 +436,7 @@ def omsys():
     steps = "".join(f'<li><p class="ask"><span class="who">Agent</span>{escape(a)}</p>'
                     f'<p class="reply{" no" if b.startswith("Refused") else ""}"><span class="who">OMSYS</span>{escape(b)}</p></li>' for a, b in p["session"]["steps"])
     checks = "".join(f"<li>{escape(x)}</li>" for x in p["checks"]["items"])
-    engines = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in p["engines"]["rows"])
+    engines = "".join(f"<div><dt>{escape(a)}</dt><dd>{md_links(b)}</dd></div>" for a, b in p["engines"]["rows"])
     done = p["roadmap"]["done"]
     road = "".join(f'<li{" class=\"done\"" if n < done else ""}><i>{"Done" if n < done else "Next" if n == done else "Later"}</i>'
                    f"<div><b>{escape(a)}</b><span>{escape(b)}</span></div></li>" for n, (a, b) in enumerate(p["roadmap"]["items"]))
