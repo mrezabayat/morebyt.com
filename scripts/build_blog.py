@@ -178,7 +178,9 @@ def render_md(body):
 
 
 def minutes(body):
-    words = len(re.findall(r"\w+", re.sub(r"```.*?```", "", body, flags=re.S)))
+    # code blocks and inlined drawings are not reading text
+    text = re.sub(r"```.*?```|<svg\b.*?</svg>", "", body, flags=re.S)
+    words = len(re.findall(r"\w+", text))
     return max(1, round(words / 230))
 
 
