@@ -1,6 +1,7 @@
 ---
 title: The OpenFOAM setting that controls pressure error on triangular meshes
-description: On triangular meshes, OpenFOAM can give a good velocity and a much worse pressure. I tested its settings one line at a time on two flows with exact solutions, and one line made most of the difference to the pressure.
+seo_title: Cutting OpenFOAM pressure error on triangular meshes
+description: One line in OpenFOAM's fvSchemes cut the pressure error on triangular meshes by 30 to 61 %. I tested it on two flows with exact solutions; here is how it works.
 date: 2027-01-01
 tags: OpenFOAM, CFD, verification
 ---

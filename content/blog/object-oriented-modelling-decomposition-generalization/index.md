@@ -1,5 +1,6 @@
 ---
 title: "Object-oriented modelling, part 2: decomposition and generalization"
+seo_title: Decomposition and generalization in C++, with UML examples
 description: How to split a system into parts with association, aggregation and composition, how inheritance generalizes shared behaviour, and how each one maps to C++ ownership.
 date: 2023-03-13
 updated: 2026-11-20

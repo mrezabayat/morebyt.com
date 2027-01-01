@@ -6,6 +6,7 @@
 Each post folder holds index.md and its images. Front matter (between --- lines):
 
     title: How a CPU actually works
+    seo_title: Shorter title      (optional; used as is for search results and link previews, without the site name)
     description: One sentence for search results and link previews.
     date: 2025-01-17
     updated: 2026-11-21          (optional; only for real content changes)
@@ -394,7 +395,7 @@ def post_page(slug, meta, body):
           f'"datePublished":"{meta["date"]}","dateModified":"{meta.get("updated") or meta["date"]}",'
           f'"author":{{"@type":"Person","name":"Mohammad Reza Bayat","url":"{BASE}/"}},'
           f'"mainEntityOfPage":"{BASE}{url}"}}</script>')
-    head = site.head(f'{meta["title"]} | {site.NAME}', meta["description"], url,
+    head = site.head(meta.get("seo_title") or f'{meta["title"]} | {site.NAME}', meta["description"], url,
                      og_image=f"{url}{og}", og_image_alt=meta.get("cover_alt") or meta["title"], og_type="article")
     head = head.replace("</head>", ld + "\n</head>")
     return (head + POST_CSS + LAYOUT_CSS + COMMENT_CSS + site.header("/blog") + f"""
@@ -483,7 +484,7 @@ def index_page(posts):
         f'<p class="meta"><time datetime="{m["date"]}">{nice(m["date"])}</time>'
         f'{"<span>" + escape(", ".join(m["tags"])) + "</span>" if m["tags"] else ""}</p></div></li>'
         for slug, m, _ in posts)
-    return (site.head(f"Blog | {site.NAME}",
+    return (site.head(f"Blog: C++, AI agents and software design | {site.NAME}",
                       "Posts by Mohammad Reza Bayat on software design, C++, AI agents and how computers work underneath.",
                       "/blog/") + LIST_CSS + site.header("/blog") + f"""
 <main id="main"><div class="wrap tiles">

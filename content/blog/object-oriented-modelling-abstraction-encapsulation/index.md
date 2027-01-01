@@ -1,5 +1,6 @@
 ---
 title: "Object-oriented modelling, part 1: abstraction and encapsulation"
+seo_title: Abstraction and encapsulation in C++, with UML examples
 description: What abstraction and encapsulation mean in practice, how programming languages arrived at them, and how to show them in C++ code and UML class diagrams.
 date: 2023-03-10
 updated: 2026-11-20
