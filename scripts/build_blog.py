@@ -455,6 +455,11 @@ def admin_page():
     <button class="btn btn-primary" type="submit">Open</button>
   </form>
   <p id="status" class="c-status bad" role="status"></p>
+  <div id="one" hidden>
+    <h2></h2>
+    <ol class="c-list"></ol>
+    <p><a href="/comments-admin/">All comments</a></p>
+  </div>
   <div id="out" hidden>
     <h2>Waiting (<span id="pending-n">0</span>)</h2>
     <ol class="c-list" id="pending"></ol>

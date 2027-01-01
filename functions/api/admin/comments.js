@@ -1,13 +1,7 @@
 // Used by /comments-admin/. Every request needs "Authorization: Bearer <ADMIN_KEY>".
 // GET  /api/admin/comments   all comments, waiting ones first
 // POST /api/admin/comments   {id, action: "approve" | "hide" | "delete"}
-import { isAdmin, json, readJson, withTable } from "../../../lib/comments.js";
-
-const ACTIONS = {
-  approve: "UPDATE comments SET status = 'approved' WHERE id = ?",
-  hide: "UPDATE comments SET status = 'pending' WHERE id = ?",
-  delete: "DELETE FROM comments WHERE id = ?",
-};
+import { ACTIONS, isAdmin, json, readJson, withTable } from "../../../lib/comments.js";
 
 export async function onRequest({ request, env }) {
   if (!(await isAdmin(request, env))) return json({ error: "Wrong key." }, 401);

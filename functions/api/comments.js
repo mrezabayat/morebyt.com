@@ -1,6 +1,7 @@
 // GET  /api/comments?post=<slug>  approved comments of one post
 // POST /api/comments              {post, name, body, token}; saved as pending
 import { MAX_BODY, MAX_NAME, MAX_PENDING, configured, json, readJson, withTable } from "../../lib/comments.js";
+import { notify } from "../../lib/notify.js";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const validSlug = (s) => typeof s === "string" && s.length <= 120 && SLUG.test(s);
@@ -15,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   return json({ enabled: true, siteKey: env.TURNSTILE_SITE_KEY, comments: results });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!configured(env)) return json({ error: "Comments are off at the moment." }, 503);
   const data = await readJson(request);
   if (!data) return json({ error: "That comment could not be read." }, 400);
@@ -38,6 +39,8 @@ export async function onRequestPost({ request, env }) {
        WHERE (SELECT COUNT(*) FROM comments WHERE status = 'pending') < ?`)
       .bind(data.post, name, body, new Date().toISOString(), MAX_PENDING).run());
   if (!saved.meta.changes) return json({ error: "Too many comments are waiting for approval. Please try again later." }, 503);
+  // Sent after the reader has had their answer.
+  waitUntil(notify(env, new URL(request.url).origin, { id: saved.meta.last_row_id, post: data.post, name, body }));
   return json({ ok: true }, 201);
 }
 
